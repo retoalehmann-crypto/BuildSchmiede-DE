@@ -1,0 +1,18 @@
+en;de
+# BuildSchmiede DE - Oberflaechentexte
+# Format: englischer Originaltext; deutsche Uebersetzung
+# Trennzeichen: erstes Semikolon. Farbcodes (^7) am Anfang nicht angeben.
+# Zeilen mit # sind Kommentare. Fehlende Eintraege bleiben englisch.
+
+# Seitenleiste (Reiter)
+Import/Export Build;Import/Export
+Notes;Notizen
+Configuration;Konfiguration
+Tree;Fertigkeitenbaum
+Skills;Fertigkeiten
+Items;Items
+Calcs;Berechnungen
+Party;Gruppe
+Compare;Vergleich
+Main Skill:;Hauptfertigkeit:
+Unnamed build;Unbenannter Build
