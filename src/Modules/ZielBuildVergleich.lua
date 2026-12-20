@@ -245,6 +245,12 @@ function zielBuild.BaumVergleich(eigenSpec, zielSpec)
 	return ergebnis
 end
 
+-- PoB setzt gem.name beim Laden nicht, der Name steht in den Gem-Daten (gemData.name)
+local function gemName(gem)
+	return gem.name or (gem.gemData and gem.gemData.name)
+end
+zielBuild.GemName = gemName
+
 local function gemListe(skillsTab)
 	local liste = { }
 	if not skillsTab or not skillsTab.socketGroupList then
@@ -252,13 +258,13 @@ local function gemListe(skillsTab)
 	end
 	for _, gruppe in ipairs(skillsTab.socketGroupList) do
 		for _, gem in ipairs(gruppe.gemList) do
+			local name = gemName(gem)
 			-- Gemmen ohne Namen sind noch nicht zugeordnet (z. B. aeltere Daten)
-			if gem.enabled and gem.name then
-				local schluessel = gem.name
-				local eintrag = liste[schluessel] or { name = gem.name, zielStufe = 0, zielQualitaet = 0 }
+			if gem.enabled and name then
+				local eintrag = liste[name] or { name = name, zielStufe = 0, zielQualitaet = 0 }
 				eintrag.zielStufe = m_max(eintrag.zielStufe, gem.level or 0)
 				eintrag.zielQualitaet = m_max(eintrag.zielQualitaet, gem.quality or 0)
-				liste[schluessel] = eintrag
+				liste[name] = eintrag
 			end
 		end
 	end
