@@ -39,7 +39,7 @@ pruefe("Mehrzeilig", L("Are you sure you want to delete build:\n%s\nThis cannot 
 
 -- 2. Rueckfall
 pruefe("Fehlt: L('nicht vorhanden')", L("nicht vorhanden"), "nicht vorhanden")
-pruefe("Fehlt mit Format: L('Level %d', 5)", L("Level %d", 5), "Level 5")
+pruefe("Fehlt mit Format: L('Level %d chars', 5)", L("Level %d chars", 5), "Level 5 chars")
 
 -- 3. Build-Modus: Seitenleiste und obere Leiste
 newBuild()

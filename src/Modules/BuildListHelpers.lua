@@ -17,7 +17,9 @@ local buildSortDropList = {
 local function ReadBuildHeader(fullFileName)
 	local fileHnd = io.open(fullFileName, "r")
 	if not fileHnd then return { } end
-	local headerText = fileHnd:read(2048)
+	-- BuildSchmiede DE: mehr lesen, damit auch die Kennwerte (<PlayerStat>)
+	-- und die Fertigkeiten (<Skills>) fuer das Startfenster gelesen werden
+	local headerText = fileHnd:read(65536)
 	fileHnd:close()
 	if not headerText then
 		main:OpenCloudErrorPopup(fullFileName)
@@ -27,11 +29,47 @@ local function ReadBuildHeader(fullFileName)
 	local buildTag = headerText:match("<Build%s+[^>]->")
 	if not buildTag then return { } end
 
-	return {
+	local header = {
 		level = tonumber(buildTag:match('level="([^"]+)"')),
 		className = buildTag:match('className="([^"]+)"'),
 		ascendClassName = buildTag:match('ascendClassName="([^"]+)"'),
+		mainSocketGroup = tonumber(buildTag:match('mainSocketGroup="([^"]+)"')),
 	}
+
+	-- Kennwerte der Hauptfertigkeit (erster Block nach <Build>)
+	header.stats = { }
+	for stat, val in headerText:gmatch('<PlayerStat%s+stat="([^"]+)"%s+value="([^"]-)"') do
+		if header.stats[stat] == nil then
+			header.stats[stat] = tonumber(val)
+		end
+	end
+
+	-- Hauptfertigkeit: n-te aktive Fertigkeitsgruppe (mainSocketGroup)
+	local skills = headerText:match("<Skills[^>]*>(.-)</Skills>")
+	if skills then
+		local gruppe = 0
+		for skillTag, inhalt in skills:gmatch("<Skill%s+([^>]*)>(.-)</Skill>") do
+			if not skillTag:find('enabled="false"') then
+				gruppe = gruppe + 1
+					if gruppe == (header.mainSocketGroup or 1) then
+						header.mainSkill = skillTag:match('label="([^"]*)"')
+						-- erste aktive Fertigkeit (kein Support), sonst erste Gem
+						for gemTag in inhalt:gmatch("<Gem%s+[^>]*") do
+							local spec = gemTag:match('nameSpec="([^"]+)"')
+							if spec then
+								header.mainSkillGem = header.mainSkillGem or spec
+								if gemTag:find('gemId="Metadata/Items/Gems/SkillGem', 1, true) then
+									header.mainSkillGem = spec
+									break
+								end
+							end
+						end
+						break
+					end
+			end
+		end
+	end
+	return header
 end
 
 local function ReadBuild(subPath, fileName, modified)
@@ -47,6 +85,10 @@ local function ReadBuild(subPath, fileName, modified)
 		level = header.level,
 		className = header.className,
 		ascendClassName = header.ascendClassName,
+		mainSocketGroup = header.mainSocketGroup,
+		mainSkill = header.mainSkill,
+		mainSkillGem = header.mainSkillGem,
+		stats = header.stats,
 	}
 end
 
@@ -225,5 +267,6 @@ return {
 	FilterList = FilterList,
 	RefreshBuild = RefreshBuild,
 	ScanFolder = ScanFolder,
+	ReadBuildHeader = ReadBuildHeader, -- BuildSchmiede DE: fuer Startfenster-Hub und Tests
 	SortList = SortList,
 }

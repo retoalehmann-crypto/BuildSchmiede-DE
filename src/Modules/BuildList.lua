@@ -10,6 +10,8 @@ local t_insert = table.insert
 local buildListHelpers = require("Modules.BuildListHelpers")
 -- BuildSchmiede DE: offene Builds als Tabs
 local charakterTabs = require("Modules.CharakterTabs")
+-- BuildSchmiede DE: Detailkarte mit Kennwerten (Startfenster-Hub)
+local startHub = require("Modules.StartHub")
 local buildSortDropList = buildListHelpers.buildSortDropList
 
 local listMode = new("ControlHost"):ControlHost()
@@ -37,6 +39,7 @@ function listMode:Init(selBuildName, subPath)
 		self.controls.buildList:SelByFullFileName(selBuildName and main.buildPath..self.subPath..selBuildName..".xml")
 		self:SelectControl(self.controls.buildList)
 		charakterTabs:ListeControls(self)
+		startHub:Aktiviere(self)
 		return
 	end
 
@@ -119,6 +122,7 @@ function listMode:Init(selBuildName, subPath)
 
 	-- BuildSchmiede DE: offene Builds als Zeile ueber der Build-Liste
 	charakterTabs:ListeControls(self)
+	startHub:Aktiviere(self)
 
 	self.initialised = true
 end

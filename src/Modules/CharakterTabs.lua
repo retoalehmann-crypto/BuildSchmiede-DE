@@ -15,13 +15,25 @@ local t_insert = table.insert
 local t_remove = table.remove
 local m_min = math.min
 
+local m_floor = math.floor
+local m_max = math.max
+
 local tabs = { }
 
 tabs.HOEHE = 30 -- Hoehe der Tab-Leiste oben (0 = Leiste aus)
 tabs.liste = { }
 tabs.aktiv = 1
+tabs._wunsch = { }
+tabs.scroll = 0
 
 local MAX_BREITE = 190
+tabs.MINDEST_BREITE = 76 -- kleinste Tabbreite beim Zusammendruecken
+local PLUS_BREITE = 24
+local RAND_RECHTS = 4
+local LUECKE = 12 -- Abstand zwischen Tabs und "+"
+local PFEIL_BREITE = 18
+local PFEIL_ABSTAND = 4
+local SCROLL_SCHRITT = 60
 
 -- Zweizeiliger Hinweis fuer OpenSavePopup (Texte einzeln uebersetzbar)
 local function unsavedHinweis(zeile2)
@@ -33,6 +45,91 @@ local function breiteVon(eintrag)
 		return 0
 	end
 	return m_min(DrawStringWidth(16, "VAR", eintrag.name or "") + 44, MAX_BREITE)
+end
+
+-- Passt der Text nicht in maxBreite, wird er mit "..." gekuerzt
+-- (Mehrbyte-Zeichen werden nicht angeschnitten)
+local kuerzCache = { }
+local function kuerze(text, maxBreite)
+	if DrawStringWidth(16, "VAR", text) <= maxBreite then
+		return text
+	end
+	local schluessel = text .. "|" .. maxBreite
+	if kuerzCache[schluessel] then
+		return kuerzCache[schluessel]
+	end
+	local ergebnis = "..."
+	local i = 0
+	while i < #text do
+		local byte = text:byte(i + 1)
+		local n = (byte >= 0xF0 and 4) or (byte >= 0xE0 and 3) or (byte >= 0xC0 and 2) or 1
+		local teil = text:sub(1, i + n) .. "..."
+		if DrawStringWidth(16, "VAR", teil) > maxBreite then
+			break
+		end
+		ergebnis = teil
+		i = i + n
+	end
+	if #kuerzCache > 200 then
+		kuerzCache = { }
+	end
+	kuerzCache[schluessel] = ergebnis
+	return ergebnis
+end
+tabs.kuerze = kuerze
+
+-- Berechnet Breiten und Scrollzustand der Tab-Leiste fuer die Fensterbreite.
+-- Passt alles: Tabs bekommen ihre Wunschbreite. Wird es zu eng, werden alle
+-- zusammengedrueckt (bis MINDEST_BREITE). Reicht auch das nicht, erscheinen
+-- "<"- und ">"-Knoepfe und die Leiste laesst sich scrollen.
+function tabs:layout()
+	local n = #self.liste
+	local breiteOhne = m_max(main.screenW - 4 - PLUS_BREITE - PFEIL_ABSTAND - LUECKE, 0)
+	local summe = 0
+	local signatur = n .. ":" .. main.screenW
+	for i = 1, n do
+		local w = m_max(self.MINDEST_BREITE, breiteVon(self.liste[i]))
+		self._wunsch[i] = w
+		summe = summe + w
+		signatur = signatur .. ":" .. w
+	end
+	if self._layout and self._layoutKey == signatur then
+		return self._layout
+	end
+	local l = { breiten = { }, scrollbar = false, verfuegbar = breiteOhne, maxScroll = 0 }
+	if n > 0 then
+		local raum = breiteOhne - 4 * (n + 1)
+		local faktor = summe > 0 and raum / summe or 0
+		local mindSumme = 0
+		for i = 1, n do
+			-- nie breiter als gewuenscht, nie schmaler als die Mindestbreite
+			local w = faktor >= 1 and self._wunsch[i] or m_max(self.MINDEST_BREITE, m_floor(self._wunsch[i] * faktor))
+			l.breiten[i] = w
+			mindSumme = mindSumme + w
+		end
+		if faktor < 1 and mindSumme > raum then
+			-- selbst Mindestbreiten passen nicht: scrollen
+			l.scrollbar = true
+			l.verfuegbar = m_max(breiteOhne - 2 * (PFEIL_BREITE + PFEIL_ABSTAND), 0)
+			local gesamt = 4
+			for i = 1, n do
+				l.breiten[i] = self._wunsch[i]
+				gesamt = gesamt + l.breiten[i] + 4
+			end
+			l.maxScroll = m_max(0, gesamt - l.verfuegbar - 4)
+		end
+	end
+	self._layoutKey = signatur
+	self._layout = l
+	if self.scroll > l.maxScroll then
+		self.scroll = l.maxScroll
+	end
+	return l
+end
+
+-- Entwertet das zwischengespeicherte Layout (z. B. in Tests nach Fensterwechsel)
+function tabs:LayoutNeu()
+	self._layoutKey = nil
 end
 
 function tabs:indexVon(eintrag)
@@ -51,20 +148,88 @@ function tabs:indexVonDatei(datei)
 	end
 end
 
+-- x-Position eines Tabs (Bildschirmkoordinaten, inkl. Scrollversatz)
 function tabs:xVon(i)
-	local x = 4
+	local l = self:layout()
+	local x = 4 - (l.scrollbar and self.scroll or 0)
 	for k = 1, i - 1 do
-		x = x + breiteVon(self.liste[k]) + 4
+		x = x + l.breiten[k] + 4
 	end
 	return x
 end
 
+function tabs:breiteVon(i)
+	return self:layout().breiten[i] or 0
+end
+
 function tabs:xPlus()
-	local n = #self.liste
-	if n == 0 then
-		return 4
+	return main.screenW - RAND_RECHTS - PLUS_BREITE
+end
+
+function tabs:xPfeil(links)
+	local xPlus = self:xPlus()
+	if links then
+		return xPlus - PFEIL_ABSTAND - PFEIL_BREITE * 2 - PFEIL_ABSTAND
 	end
-	return self:xVon(n) + breiteVon(self.liste[n]) + 10
+	return xPlus - PFEIL_ABSTAND - PFEIL_BREITE
+end
+
+-- Rechter Rand des sichtbaren Tab-Bereichs
+function tabs:xEndeInhalt()
+	local l = self:layout()
+	return 4 + l.verfuegbar
+end
+
+-- Mindestens teilweise sichtbar?
+function tabs:istSichtbar(i)
+	local l = self:layout()
+	if not l.scrollbar then
+		return true
+	end
+	local x = self:xVon(i)
+	return x < self:xEndeInhalt() and x + l.breiten[i] > 0
+end
+
+-- Scrollt die Leiste so, dass der aktive Tab vollstaendig sichtbar ist
+function tabs:aktiviereAnsicht()
+	local l = self:layout()
+	if not l.scrollbar then
+		self.scroll = 0
+		return
+	end
+	local x = 4
+	for k = 1, (self.aktiv or 1) - 1 do
+		x = x + l.breiten[k] + 4
+	end
+	local w = l.breiten[self.aktiv or 1] or 0
+	local links, rechts = 4, self:xEndeInhalt()
+	if x - self.scroll < links then
+		self.scroll = x - links
+	elseif x - self.scroll + w > rechts then
+		self.scroll = x + w - rechts
+	end
+	self.scroll = m_max(0, m_min(self.scroll, l.maxScroll))
+end
+
+-- Mausrad ueber der Tab-Leiste (richtung -1 = nach links)
+function tabs:scrollen(richtung)
+	local l = self:layout()
+	if not l.scrollbar then
+		return false
+	end
+	self.scroll = m_max(0, m_min(self.scroll + richtung * SCROLL_SCHRITT, l.maxScroll))
+	return true
+end
+
+function tabs:ueberMaus()
+	if not self.liste[1] then
+		return false
+	end
+	local cursorX, cursorY = GetCursorPos()
+	if not cursorX or not cursorY then
+		return false
+	end
+	return cursorY >= 0 and cursorY < self.HOEHE and cursorX >= 0 and cursorX < self:xPfeil(true) + PFEIL_BREITE * 2 + PFEIL_ABSTAND
 end
 
 -- Normiert den Dateinamen eines Builds (nil/false/"" = unbenannter Build)
@@ -272,70 +437,123 @@ end
 
 -- Erzeugt die Tab-Knoepfe im BUILD-Modus neu (nach jeder Listen-Aenderung)
 function tabs:ErneuereControls()
-	local bm = main.modes.BUILD
-	if not bm or not bm.controls then
-		return
-	end
-	for k in pairs(bm.controls) do
-		if type(k) == "string" and k:sub(1, 5) == "ctTab" then
-			bm.controls[k] = nil
-		end
-	end
-	bm.controls.ctPlus = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xPlus() end, 3, 24, 24}, "+", function()
-		tabs:neuOeffnen()
-	end)
-	bm.controls.ctPlus.tooltipText = L("Open or create another build (the current one stays open)")
-	for i = 1, #self.liste do
-		local idx = i
-		local knopf = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xVon(idx) end, 3, function() return breiteVon(tabs.liste[idx]) - 20 end, 24}, "", function()
-			tabs:wechseln(idx)
-		end)
-		knopf.label = function()
-			local e = tabs.liste[idx]
-			if not e then
-				return ""
-			end
-			return (idx == tabs.aktiv and "^7" or "^8") .. e.name
-		end
-		knopf.tooltipText = function()
-			local e = tabs.liste[idx]
-			if not e then
-				return nil
-			end
-			return "Build: " .. e.name .. "\n" .. string.format(L("Path: %s"), e.datei or L("(not saved yet)")) .. "\n" .. L("Switch builds with Ctrl+Tab")
-		end
-		local zu = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xVon(idx) + breiteVon(tabs.liste[idx]) - 18 end, 7, 16, 16}, "x", function()
-			tabs:schliessen(idx)
-		end)
-		zu.tooltipText = L("Close this tab")
-		bm.controls["ctTab" .. idx] = knopf
-		bm.controls["ctTab" .. idx .. "x"] = zu
-	end
+local bm = main.modes.BUILD
+if not bm or not bm.controls then
+return
+end
+for k in pairs(bm.controls) do
+if type(k) == "string" and k:sub(1, 5) == "ctTab" then
+bm.controls[k] = nil
+elseif k == "ctPlus" or k == "ctScrollL" or k == "ctScrollR" then
+bm.controls[k] = nil
+end
+end
+bm.controls.ctPlus = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xPlus() end, 3, PLUS_BREITE, 24}, "+", function()
+tabs:neuOeffnen()
+end)
+bm.controls.ctPlus.tooltipText = L("Open or create another build (the current one stays open)")
+local scrollL = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xPfeil(true) end, 5, PFEIL_BREITE, 20}, "<", function()
+tabs:scrollen(-1)
+end)
+scrollL.tooltipText = L("Scroll the tab bar (or use the mouse wheel)")
+scrollL.IsShown = function()
+return tabs:layout().scrollbar
+end
+scrollL.enabled = function()
+return tabs.scroll > 0
+end
+bm.controls.ctScrollL = scrollL
+local scrollR = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xPfeil(false) end, 5, PFEIL_BREITE, 20}, ">", function()
+tabs:scrollen(1)
+end)
+scrollR.tooltipText = scrollL.tooltipText
+scrollR.IsShown = scrollL.IsShown
+scrollR.enabled = function()
+local l = tabs:layout()
+return tabs.scroll < l.maxScroll
+end
+bm.controls.ctScrollR = scrollR
+for i = 1, #self.liste do
+local idx = i
+local knopf = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xVon(idx) end, 3, function() return tabs:breiteVon(idx) - 20 end, 24}, "", function()
+tabs:wechseln(idx)
+end)
+knopf.label = function()
+local e = tabs.liste[idx]
+if not e then
+return ""
+end
+return (idx == tabs.aktiv and "^7" or "^8") .. kuerze(e.name, tabs:breiteVon(idx) - 24)
+end
+knopf.tooltipText = function()
+local e = tabs.liste[idx]
+if not e then
+return nil
+end
+return "Build: " .. e.name .. "\n" .. string.format(L("Path: %s"), e.datei or L("(not saved yet)")) .. "\n" .. L("Switch builds with Ctrl+Tab")
+end
+knopf.IsShown = function()
+return tabs:istSichtbar(idx)
+end
+-- Text nicht ueber "<", ">" und "+" laufen lassen
+local originalDraw = knopf.Draw
+knopf.Draw = function(btn, viewPort, noTooltip)
+SetViewport(0, 0, tabs:xEndeInhalt() + 4, tabs.HOEHE)
+originalDraw(btn, viewPort, noTooltip)
+SetViewport()
+end
+local zu = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {function() return tabs:xVon(idx) + tabs:breiteVon(idx) - 18 end, 7, 16, 16}, "x", function()
+tabs:schliessen(idx)
+end)
+zu.tooltipText = L("Close this tab")
+zu.IsShown = function()
+local l = tabs:layout()
+if not l.scrollbar then
+return true
+end
+local x = tabs:xVon(idx)
+return x >= 0 and x + tabs:breiteVon(idx) <= tabs:xEndeInhalt() + 4
+end
+bm.controls["ctTab" .. idx] = knopf
+bm.controls["ctTab" .. idx .. "x"] = zu
+end
+self:aktiviereAnsicht()
 end
 
 -- Hintergrund der Tab-Leiste (im Layer der oberen Leiste von Build.lua zeichnen)
 function tabs:zeichne()
-	if not self.liste[1] then
-		return
-	end
-	local o = self.HOEHE
-	SetDrawColor(0.12, 0.12, 0.12)
-	DrawImage(nil, 0, 0, main.screenW, o)
-	for i, eintrag in ipairs(self.liste) do
-		local x = self:xVon(i)
-		local w = breiteVon(eintrag)
-		if i == self.aktiv then
-			SetDrawColor(0.33, 0.33, 0.33)
-			DrawImage(nil, x - 1, 2, w + 2, o - 4)
-			SetDrawColor(0.78, 0.64, 0.36)
-			DrawImage(nil, x - 1, o - 6, w + 2, 3)
-		else
-			SetDrawColor(0.08, 0.08, 0.08)
-			DrawImage(nil, x, 4, w, o - 8)
-		end
-	end
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, o - 2, main.screenW, 2)
+if not self.liste[1] then
+return
+end
+local o = self.HOEHE
+local l = self:layout()
+local endeInhalt = self:xEndeInhalt()
+SetDrawColor(0.12, 0.12, 0.12)
+DrawImage(nil, 0, 0, main.screenW, o)
+-- Flaeche rechts (Knoepfe) etwas heller abheben
+if l.scrollbar then
+SetDrawColor(0.17, 0.17, 0.17)
+DrawImage(nil, endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
+end
+SetViewport(0, 0, endeInhalt + 4, o)
+for i, eintrag in ipairs(self.liste) do
+local x = self:xVon(i)
+local w = l.breiten[i]
+if x + w > 0 and x < endeInhalt + 4 then
+if i == self.aktiv then
+SetDrawColor(0.33, 0.33, 0.33)
+DrawImage(nil, x - 1, 2, w + 2, o - 4)
+SetDrawColor(0.78, 0.64, 0.36)
+DrawImage(nil, x - 1, o - 6, w + 2, 3)
+else
+SetDrawColor(0.08, 0.08, 0.08)
+DrawImage(nil, x, 4, w, o - 8)
+end
+end
+end
+SetViewport()
+SetDrawColor(0.85, 0.85, 0.85)
+DrawImage(nil, 0, o - 2, main.screenW, 2)
 end
 
 -- Offene Builds als Zeile in der Build-Liste (Startbildschirm)
