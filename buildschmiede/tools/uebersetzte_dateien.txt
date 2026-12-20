@@ -1,6 +1,7 @@
 # Dateien, deren Oberflaechentexte vollstaendig durch L() laufen (Issue #3)
 src/Classes/BuildListControl.lua
 src/Modules/CharakterTabs.lua
+src/Modules/StartHub.lua
 src/Classes/BuildSetListControl.lua
 src/Classes/CalcsTab.lua
 src/Classes/CompareBuySimilar.lua

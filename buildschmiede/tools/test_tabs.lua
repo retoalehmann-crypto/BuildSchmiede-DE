@@ -156,6 +156,57 @@ neu2:Vormerken({ elem = "OffeneBuilds", attrib = { aktiv = "1" }, { elem = "Buil
 m.newMode = nil
 pruefe("Laden LIST: Liste direkt", #neu2.liste, 1)
 
+-- Teil 8b: Tab-Ueberlauf (viele offene Builds)
+do
+	local altW = m.screenW
+	local altListe = tabs.liste
+	local viele = { }
+	for i = 1, 30 do
+		viele[i] = { datei = "/b/Build" .. i .. ".xml", name = "Build " .. i }
+	end
+	tabs.liste = viele
+	tabs.aktiv = 1
+	tabs:LayoutNeu()
+	tabs.scroll = 0
+	tabs:ErneuereControls()
+	local l = tabs:layout()
+	pruefe("Ueberlauf: 30 Tabs scrollbar", l.scrollbar, true)
+	pruefe("Ueberlauf: Scrollbereich > 0", l.maxScroll > 0, true)
+	pruefe("Ueberlauf: Pfeile vorhanden", bm.controls.ctScrollL ~= nil and bm.controls.ctScrollR ~= nil, true)
+	pruefe("Ueberlauf: Pfeile sichtbar", bm.controls.ctScrollL:IsShown() and bm.controls.ctScrollR:IsShown(), true)
+	pruefe("Ueberlauf: linker Pfeil am Anfang aus", bm.controls.ctScrollL:IsEnabled(), false)
+	pruefe("Ueberlauf: erster Tab sichtbar", bm.controls.ctTab1:IsShown(), true)
+	pruefe("Ueberlauf: letzter Tab ausgeblendet", bm.controls.ctTab30:IsShown(), false)
+	pruefe("Ueberlauf: Scrollen", tabs:scrollen(1), true)
+	pruefe("Ueberlauf: Scrollschritt", tabs.scroll, 60)
+	for _ = 1, 100 do
+		tabs:scrollen(1)
+	end
+	pruefe("Ueberlauf: begrenzt auf maxScroll", tabs.scroll, l.maxScroll)
+	pruefe("Ueberlauf: rechter Pfeil am Ende aus", bm.controls.ctScrollR:IsEnabled(), false)
+	pruefe("Ueberlauf: erster Tab links weg", bm.controls.ctTab1:IsShown(), false)
+	pruefe("Ueberlauf: letzter Tab rechts sichtbar", bm.controls.ctTab30:IsShown(), true)
+	tabs.aktiv = 30
+	tabs:aktiviereAnsicht()
+	local x30 = tabs:xVon(30)
+	pruefe("Ueberlauf: aktiver Tab ganz sichtbar", x30 >= 4 and x30 + tabs:breiteVon(30) <= tabs:xEndeInhalt(), true)
+	tabs.aktiv = 1
+	tabs:aktiviereAnsicht()
+	pruefe("Ueberlauf: Tab 1 wieder links", tabs:xVon(1), 4)
+	pruefe("Ueberlauf: Scroll zurueckgesetzt", tabs.scroll, 0)
+	pruefe("Ueberlauf: Plus-Knopf am rechten Rand", tabs:xPlus(), altW - 28)
+	pruefe("Ueberlauf: zeichne laeuft", pcall(function() tabs:zeichne() end), true)
+	tabs:LayoutNeu()
+	-- wenig Tabs: keine Scrollknoepfe
+	tabs.liste = altListe
+	tabs.aktiv = 1
+	tabs:ErneuereControls()
+	pruefe("Ueberlauf: wenige Tabs ohne Scrollbar", tabs:layout().scrollbar, false)
+	pruefe("Ueberlauf: Pfeile ausgeblendet", bm.controls.ctScrollL:IsShown(), false)
+	pruefe("Ueberlauf: ohne Scroll kein Scrollen", tabs:scrollen(1), false)
+	pruefe("Ueberlauf: Wunschbreite nicht ueberschritten", tabs:breiteVon(1) <= 190, true)
+end
+
 -- Teil 9: Rundlauf ueber Settings.xml
 do
 local altUser = m.userPath

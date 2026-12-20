@@ -1621,3 +1621,14 @@ Do you want to save them before updating?;Vor dem Aktualisieren speichern?
 Save them before switching to "%s"?;Vor dem Wechsel zu „%s“ speichern?
 Save them before closing this tab?;Vor dem Schließen dieses Tabs speichern?
 Save them before opening another build?;Vor dem Öffnen eines anderen Builds speichern?
+# Startfenster-Hub (Detailkarte, Module/StartHub.lua)
+Open build;Build öffnen
+Level %d;Stufe %d
+Main skill: %s;Hauptfertigkeit: %s
+Damage per second;Schaden (DPS)
+Last edited: %s;Zuletzt bearbeitet: %s
+Select a build on the left.;Wähle links einen Build aus.
+Then its key values appear here.;Dann siehst du hier seine Kennwerte.
+Folder: double-click to open it.;Ordner: Doppelklick zum Öffnen
+# Tab-Leiste (Ueberlauf)
+Scroll the tab bar (or use the mouse wheel);Tab-Leiste scrollen (oder Mausrad)

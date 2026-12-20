@@ -1400,6 +1400,10 @@ function buildMode:OnFrame(inputEvents)
 					inputEvents[id] = nil
 				end
 			end
+		elseif (event.key == "WHEELUP" or event.key == "WHEELDOWN") and self.charakterTabs:ueberMaus() then
+			-- BuildSchmiede DE: Tab-Leiste mit dem Mausrad scrollen
+			self.charakterTabs:scrollen(event.key == "WHEELUP" and -1 or 1)
+			inputEvents[id] = nil
 		end
 	end
 
