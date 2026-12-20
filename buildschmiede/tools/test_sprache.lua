@@ -250,5 +250,56 @@ pruefe("Englisch: L('  ^9(Current)')", L("  ^9(Current)"), "  ^9(Current)")
 pruefe("Englisch: L('Implicits')", L("Implicits"), "Implicits")
 pruefe("Englisch: L('Rarity:')", L("Rarity:"), "Rarity:")
 
+-- Teil 9: Kennwerte-Seitenleiste (Modules/BuildDisplayStats.lua, Issue #3 / Schritt 3)
+local bdsOk, bds = pcall(require, "Modules.BuildDisplayStats")
+pruefe("Kennwerte: Modul laedt", bdsOk, true)
+if bdsOk then
+	local labels = {}
+	for _, ds in ipairs(bds.displayStats) do
+		if ds.stat then
+			labels[ds.stat] = ds.label
+		end
+	end
+	local minLabels = {}
+	for _, ds in ipairs(bds.minionDisplayStats) do
+		if ds.stat then
+			minLabels[ds.stat] = ds.label
+		end
+	end
+	pruefe("Kennwerte: Leben", labels.Life, "Maximales Leben")
+	pruefe("Kennwerte: Energieschild", labels.EnergyShield, "Energieschild")
+	pruefe("Kennwerte: Mana", labels.Mana, "Maximales Mana")
+	pruefe("Kennwerte: Staerke", labels.Str, "Stärke")
+	pruefe("Kennwerte: Geschicklichkeit", labels.Dex, "Geschicklichkeit")
+	pruefe("Kennwerte: Intelligenz", labels.Int, "Intelligenz")
+	pruefe("Kennwerte: Ruestung", labels.Armour, "Rüstung")
+	pruefe("Kennwerte: Feuerwiderstand", labels.FireResist, "Feuerwiderstand")
+	pruefe("Kennwerte: Blockchance", labels.EffectiveBlockChance, "Blockchance")
+	pruefe("Kennwerte: Bewegungstempo", labels.EffectiveMovementSpeedMod, "Bewegungstempo-Modifikator")
+	pruefe("Kennwerte: Treffer", labels.AverageHit, "Ø Treffer")
+	pruefe("Kennwerte: Gesamt-DPS", labels.FullDPS, "Gesamt-DPS")
+	pruefe("Kennwerte: eHP", labels.TotalEHP, "Verkraftbarer Schaden")
+	pruefe("Kennwerte: Kreaturleben", minLabels.Life, "Maximales Leben")
+	end
+sprache:setzeSprache("en")
+package.loaded["Modules.BuildDisplayStats"] = nil -- wie Neustart: Modul neu auswerten
+if bdsOk then
+	local enLabels = {}
+	for _, ds in ipairs(require("Modules.BuildDisplayStats").displayStats) do
+		if ds.stat then
+			enLabels[ds.stat] = ds.label
+		end
+	end
+	pruefe("Englisch: Kennwerte Leben", enLabels.Life, "Total Life")
+	pruefe("Englisch: Kennwerte Gesamt-DPS", enLabels.FullDPS, "Full DPS")
+	pruefe("Englisch: Kennwerte Geschicklichkeit", enLabels.Dex, "Dexterity")
+end
+pruefe("Englisch: Immun-Suffix", L("Immune"), "Immune")
+pruefe("Englisch: Waechter-Suffix", L("Guard"), "Guard")
+sprache:setzeSprache("de")
+pruefe("Kennwerte: Immun-Suffix", L("Immune"), "Immun")
+pruefe("Kennwerte: Waechter-Suffix", L("Guard"), "Wächter")
+pruefe("Kennwerte: Warnhinweis Stärke", L("You do not meet the Strength requirement of ") .. "Gem", "Anforderung Stärke nicht erfüllt: Gem")
+
 print(fehler == 0 and "Alle Tests bestanden." or ("%d Fehler."):format(fehler))
 os.exit(fehler == 0 and 0 or 1)
