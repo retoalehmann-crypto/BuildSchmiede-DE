@@ -29,7 +29,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: LuaJIT installieren
-        run: sudo apt-get update -q && sudo apt-get install -y -q luajit
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q luajit luarocks liblua5.1-0-dev
+          # PoB braucht lua-utf8 (auf Windows als lua-utf8.dll in runtime/)
+          sudo luarocks --lua-version 5.1 install luautf8 0.3.0-1
 
       - name: Uebersetzungsdateien pruefen
         run: |
@@ -55,7 +59,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: LuaJIT installieren
-        run: sudo apt-get update -q && sudo apt-get install -y -q luajit
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q luajit luarocks liblua5.1-0-dev
+          # PoB braucht lua-utf8 (auf Windows als lua-utf8.dll in runtime/)
+          sudo luarocks --lua-version 5.1 install luautf8 0.3.0-1
 
       - name: Windows-Paket bauen
         run: python3 buildschmiede/tools/windows_paket.py --ziel dist
