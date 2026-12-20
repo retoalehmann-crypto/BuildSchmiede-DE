@@ -13,6 +13,7 @@ docs/Windows-Build.md):
   - uebersetzungen/ (de.csv, glossar.csv, sprache.cfg)
   - BuildSchmiede-Version.txt (aus buildschmiede/version.txt)
   - SIMPLEGRAPHIC-LICENSE.txt (buildschmiede/lizenzen/)
+  - BuildSchmiede-DE.ico (eigenes Programm-Icon, buildschmiede/windows/)
   - README-BuildSchmiede-DE.txt (buildschmiede/windows/)
 
 Nicht enthalten: PoB-Entwicklungswerkzeuge (src/Export), HeadlessWrapper.lua,
@@ -62,7 +63,8 @@ def kopiere_dateien(quelle, ziel, ausschluss=(), ausschluss_ordner=()):
 def pruefe_repo():
     pflicht = ["src/Launch.lua", "src", "runtime", "uebersetzungen", "uebersetzungen/de.csv",
                "buildschmiede/version.txt", "buildschmiede/lizenzen/SimpleGraphic-LICENSE.txt",
-               "buildschmiede/windows/README-BuildSchmiede-DE.txt"]
+               "buildschmiede/windows/README-BuildSchmiede-DE.txt",
+               "buildschmiede/windows/BuildSchmiede-DE.ico"]
     fehlt = [p for p in pflicht if not os.path.exists(os.path.join(WURZEL, p))]
     if fehlt:
         sys.exit("Fehlende Dateien: " + ", ".join(fehlt))
@@ -90,8 +92,9 @@ def baue(ziel, version):
         shutil.copy2(os.path.join(WURZEL, f), os.path.join(ordner, f))
         n += 1
     shutil.copy2(os.path.join(WURZEL, "buildschmiede/lizenzen/SimpleGraphic-LICENSE.txt"), ordner)
+    shutil.copy2(os.path.join(WURZEL, "buildschmiede/windows/BuildSchmiede-DE.ico"), ordner)
     with open(os.path.join(ordner, "README-BuildSchmiede-DE.txt"), "w", encoding="utf-8") as f:
-        with open(os.path.join(WURZEL, "buildschmiede/windows/README-BuildSchmiede-DE.txt"), encoding="utf-8") as q:
+        with open(os.path.join(WURZEL, "buildschmiede/windows/README-BuildSchmiede-DE.txt"), encoding="utf-8-sig") as q:
             f.write(q.read().replace("{VERSION}", version))
     with open(os.path.join(ordner, "BuildSchmiede-Version.txt"), "w", encoding="utf-8") as f:
         f.write(version + "\n")
