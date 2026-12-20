@@ -17,6 +17,7 @@ Am ersten Tag wurde die Ausgangslage geprüft und die ersten Werkzeuge gebaut. D
 | Werkzeug oder Ergebnis | Datei | Zweck |
 | --- | --- | --- |
 | Baseline-Test | `tools/headless_bench.lua` | Lädt Test-Builds, rechnet sie durch, schreibt Lade- und Rechenzeiten in eine CSV |
+| Test Ziel-Build-Vergleich | `tools/test_zielbuild.lua` | Prüft Code, Links, Baumvergleich, Gemmen, Kennwerte und Reiter (54 Prüfungen; braucht `lua-zlib`) |
 | Baseline-Messung ARM64 | `baseline/baseline_arm64_sandbox.csv` | Vergleichswerte für Pi 5 und x86 (Rechnen 0,06–0,08 s je Build) |
 | Textextraktion | `tools/extrahiere_texte.py` | Liest alle Textbausteine aus dem Lua-Code, sortiert nach Übersetzungsrelevanz |
 | Startglossar | `uebersetzungen/glossar.csv` | Verbindliche Begriffsübersetzungen (Quelle PoE-DE) |
