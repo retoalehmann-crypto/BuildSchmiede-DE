@@ -8,3 +8,11 @@ src/Classes/ItemListControl.lua
 src/Classes/ItemSetListControl.lua
 src/Classes/SharedItemListControl.lua
 src/Classes/SharedItemSetListControl.lua
+src/Modules/Main.lua
+src/Modules/Build.lua
+src/Classes/ImportTab.lua
+src/Classes/BuildSetListControl.lua
+src/Classes/ConfigSetListControl.lua
+src/Classes/NotesTab.lua
+src/Classes/GemTooltip.lua
+src/Modules/ToastNotification.lua

@@ -135,7 +135,7 @@ local function addCommonGemInfo(tooltip, build, gemInstance, grantedEffect, addL
 				tooltip:AddLine(fontSizeBig, string.format("^x7F7F7FCast Time: ^7%.2f sec", grantedEffect.castTime),
 					"FONTIN SC")
 			else
-				tooltip:AddLine(fontSizeBig, "^x7F7F7FCast Time: ^7Instant", "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, L("^x7F7F7FCast Time: ^7Instant"), "FONTIN SC")
 			end
 		end
 		if grantedEffectLevel.critChance then

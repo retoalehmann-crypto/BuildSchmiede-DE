@@ -173,7 +173,7 @@ function ToastNotification:Render()
 			toast.start = GetTime()
 			toast.dismissButton = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", anchorMain, "BOTTOMLEFT" },
 				{ 4, 0, 80, 20 },
-				"Dismiss",
+				L("Dismiss"),
 				function()
 					dismissedIds[toast.id] = true
 					toast.mode = "HIDING"
