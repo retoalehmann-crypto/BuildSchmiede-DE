@@ -16,6 +16,17 @@ local m_floor = math.floor
 local m_abs = math.abs
 local s_format = string.format
 
+-- BuildSchmiede DE: Menueeintraege des Loadout-Menues zentral und uebersetzt.
+-- Die Eintraege dienen zugleich als Wert (value) im DropDownControl, deshalb
+-- werden dieselben Konstanten auch bei den Vergleichen in den Callbacks genutzt.
+local loadoutMenue = {
+	ueberschrift = "^7^7" .. L("Loadouts:"),
+	trenner = "^7^7-----",
+	verwalten = "^7^7" .. L("Manage"),
+	sync = "^7^7" .. L("Sync"),
+	hilfe = "^7^7" .. L("Help >>"),
+}
+
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
 ---@field powerBuilderProgressCallback fun(progress: number)?
@@ -124,20 +135,20 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 
 	-- Controls: top bar, left side
 	self.anchorTopBarLeft = new("Control"):Control(nil, {4, 4, 0, 20})
-	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 60, 20}, "<< Back", function()
+	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 76, 20}, L("<< Back"), function()
 		if self.unsaved then
 			self:OpenSavePopup("LIST")
 		else
 			self:CloseBuild()
 		end
 	end)
-	self.controls.save = new("ButtonControl"):ButtonControl({"LEFT",self.controls.back,"RIGHT"}, {8, 0, 50, 20}, "Save", function()
+	self.controls.save = new("ButtonControl"):ButtonControl({"LEFT",self.controls.back,"RIGHT"}, {8, 0, 76, 20}, L("Save"), function()
 		self:SaveDBFile()
 	end)
 	self.controls.save.enabled = function()
 		return not self.dbFileName or self.unsaved
 	end
-	self.controls.saveAs = new("ButtonControl"):ButtonControl({"LEFT",self.controls.save,"RIGHT"}, {8, 0, 70, 20}, "Save As", function()
+	self.controls.saveAs = new("ButtonControl"):ButtonControl({"LEFT",self.controls.save,"RIGHT"}, {8, 0, 104, 20}, L("Save As"), function()
 		self:OpenSaveAsPopup()
 	end)
 	self.controls.saveAs.enabled = function()
@@ -168,7 +179,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		DrawImage(nil, x + 92, y + 1, self.strWidth + 4, 18)
 		SetDrawColor(1, 1, 1)
 		SetViewport(x, y + 2, self.strWidth + 94, 16)
-		DrawString(0, 0, "LEFT", 16, "VAR", "Current build:  "..self.buildName)
+		DrawString(0, 0, "LEFT", 16, "VAR", L("Current build:  ")..self.buildName)
 		SetViewport()
 		if control:IsMouseInBounds() then
 			SetDrawLayer(nil, 10)
@@ -216,25 +227,25 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 			SetDrawLayer(nil, 0)
 		end
 	end
-	self.controls.levelScalingButton = new("ButtonControl"):ButtonControl({"LEFT",self.controls.pointDisplay,"RIGHT"}, {7, 0, 50, 20}, self.characterLevelAutoMode and "Auto" or "Manual", function()
+	self.controls.levelScalingButton = new("ButtonControl"):ButtonControl({"LEFT",self.controls.pointDisplay,"RIGHT"}, {7, 0, 60, 20}, self.characterLevelAutoMode and L("Auto") or L("Manual"), function()
 		self.characterLevelAutoMode = not self.characterLevelAutoMode
-		self.controls.levelScalingButton.label = self.characterLevelAutoMode and "Auto" or "Manual"
+		self.controls.levelScalingButton.label = self.characterLevelAutoMode and L("Auto") or L("Manual")
 		self.configTab:BuildModList()
 		self.modFlag = true
 		self.buildFlag = true
 	end)
-	self.controls.characterLevel = new("EditControl"):EditControl({"LEFT",self.controls.levelScalingButton,"RIGHT"}, {5, 0, 106, 20}, "", "Level", "%D", 3, function(buf)
+	self.controls.characterLevel = new("EditControl"):EditControl({"LEFT",self.controls.levelScalingButton,"RIGHT"}, {5, 0, 106, 20}, "", L("Level"), "%D", 3, function(buf)
 		self.characterLevel = m_min(m_max(tonumber(buf) or 1, 1), 100)
 		self.configTab:BuildModList()
 		self.modFlag = true
 		self.buildFlag = true
 		self.characterLevelAutoMode = false
-		self.controls.levelScalingButton.label = "Manual"
+		self.controls.levelScalingButton.label = L("Manual")
 	end)
 	self.controls.characterLevel:SetText(self.characterLevel)
 	self.controls.characterLevel.tooltipFunc = function(tooltip)
 		if tooltip:CheckForUpdate(self.characterLevel) then
-			tooltip:AddLine(16, "Experience multiplier:")
+			tooltip:AddLine(16, L("Experience multiplier:"))
 			local playerLevel = self.characterLevel
 			local safeZone = 3 + m_floor(playerLevel / 16)
 			for level, expLevel in ipairs(self.data.monsterExperienceLevelMap) do
@@ -268,12 +279,12 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 				self.spec:SetWindowTitleWithBuildClass()
 				self.buildFlag = true
 			else
-				main:OpenConfirmPopup("Class Change", "Changing class to "..value.label.." will reset your passive tree.\nThis can be avoided by connecting one of the "..value.label.." starting nodes to your tree.", "Continue", function()
+				main:OpenConfirmPopup(L("Class Change"), L("Changing class to %s will reset your passive tree.\nThis can be avoided by connecting one of the %s starting nodes to your tree.", value.label, value.label), L("Continue"), function()
 					self.spec:SelectClass(value.classId)
 					self.spec:AddUndoState()
 					self.spec:SetWindowTitleWithBuildClass()
 					self.buildFlag = true
-				end, "Connect Path", function()
+				end, L("Connect Path"), function()
 					if self.spec:ConnectToClass(value.classId) then
 						self.spec:SelectClass(value.classId)
 						self.spec:AddUndoState()
@@ -307,21 +318,21 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.controls.secondaryAscendDrop:SelByValue(initialSecondarySelection, "ascendClassId")
 
 	self.controls.buildLoadouts = new("DropDownControl"):DropDownControl({"LEFT",self.controls.secondaryAscendDrop,"RIGHT"}, {4, 0, 190, 20}, {}, function(index, value)
-		if value == "^7^7Loadouts:" or value == "^7^7-----" then
+		if value == loadoutMenue.ueberschrift or value == loadoutMenue.trenner then
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Sync" then
+		if value == loadoutMenue.sync then
 			self:SyncLoadouts()
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Help >>" then
+		if value == loadoutMenue.hilfe then
 			main:OpenAboutPopup(7)
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Manage" then
+		if value == loadoutMenue.verwalten then
 			self:OpenBuildSetManagePopup()
 		end
 
@@ -685,7 +696,7 @@ function buildMode:SyncLoadouts()
 	self.controls.buildLoadouts.list = {"No Loadouts"}
 	self.loadoutsList = { }
 
-	local filteredList = {"^7^7Loadouts:"}
+	local filteredList = {loadoutMenue.ueberschrift}
 	local filteredSpecs = {}
 	local treeList = {}
 	local itemList = {}
@@ -778,10 +789,10 @@ function buildMode:SyncLoadouts()
 		end
 	end
 	-- giving the options unique formatting so it can not match with user-created sets
-	t_insert(filteredList, "^7^7-----")
-	t_insert(filteredList, "^7^7Manage")
-	t_insert(filteredList, "^7^7Sync")
-	t_insert(filteredList, "^7^7Help >>")
+	t_insert(filteredList, loadoutMenue.trenner)
+	t_insert(filteredList, loadoutMenue.verwalten)
+	t_insert(filteredList, loadoutMenue.sync)
+	t_insert(filteredList, loadoutMenue.hilfe)
 
 	if #filteredList > 0 then
 		self.controls.buildLoadouts.list = filteredList

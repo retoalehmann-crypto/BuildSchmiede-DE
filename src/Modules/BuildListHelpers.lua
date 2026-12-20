@@ -8,10 +8,10 @@
 local t_insert = table.insert
 
 local buildSortDropList = {
-	{ label = "Sort by Name", sortMode = "NAME" },
-	{ label = "Sort by Class", sortMode = "CLASS" },
-	{ label = "Sort by Last Edited", sortMode = "EDITED"},
-	{ label = "Sort by Level", sortMode = "LEVEL"},
+	{ label = L("Sort by Name"), sortMode = "NAME" },
+	{ label = L("Sort by Class"), sortMode = "CLASS" },
+	{ label = L("Sort by Last Edited"), sortMode = "EDITED"},
+	{ label = L("Sort by Level"), sortMode = "LEVEL"},
 }
 
 local function ReadBuildHeader(fullFileName)

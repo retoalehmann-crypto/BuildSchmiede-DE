@@ -45,6 +45,19 @@ end
 
 -- Zeilen verarbeiten: Kopfzeile "en;de" wird uebersprungen, Zeilen mit # sind
 -- Kommentare, Trennzeichen ist das Semikolon, das erste Semikolon trennt.
+-- Zeilenumbrueche und Backslashes werden wie im Lua-Code als \n bzw. \\
+-- geschrieben und hier in echte Zeichen umgewandelt.
+local function escapesUmsetzen(text)
+	return (text:gsub("\\(.)", function(c)
+		if c == "n" then
+			return "\n"
+		elseif c == "\\" then
+			return "\\"
+		end
+		return c
+	end))
+end
+
 function sprache:verarbeiten(inhalt)
 	local nummer = 0
 	for zeile in (inhalt .. "\n"):gmatch("([^\r\n]*)\r?\n") do
@@ -53,7 +66,7 @@ function sprache:verarbeiten(inhalt)
 			if zeile ~= "" and zeile:sub(1, 1) ~= "#" then
 				local en, de = zeile:match("^(.-);(.*)$")
 				if en and de and de ~= "" then
-					self.tabelle[en] = de
+					self.tabelle[escapesUmsetzen(en)] = escapesUmsetzen(de)
 				end
 			end
 		end

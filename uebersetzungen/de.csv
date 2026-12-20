@@ -3,6 +3,15 @@ en;de
 # Format: englischer Originaltext; deutsche Uebersetzung
 # Trennzeichen: erstes Semikolon. Farbcodes (^7) am Anfang nicht angeben.
 # Zeilen mit # sind Kommentare. Fehlende Eintraege bleiben englisch.
+# Zeilenumbrueche im Text werden als \n geschrieben (zwei Zeichen, wie im Lua-Code).
+
+# Allgemein
+Error;Fehler
+Save;Speichern
+Cancel;Abbrechen
+Delete;Löschen
+Continue;Fortfahren
+Unnamed build;Unbenannter Build
 
 # Seitenleiste (Reiter)
 Import/Export Build;Import/Export
@@ -15,4 +24,51 @@ Calcs;Berechnungen
 Party;Gruppe
 Compare;Vergleich
 Main Skill:;Hauptfertigkeit:
-Unnamed build;Unbenannter Build
+
+# Build-Auswahl
+New;Neu
+New Folder;Neuer Ordner
+Open;Öffnen
+Copy;Kopieren
+Rename;Umbenennen
+Search;Suchen
+(e.g. class:assassin myfilename);(z. B. class:aszendent meinbuildname)
+A folder cannot be copied into itself.;Ein Ordner kann nicht in sich selbst kopiert werden.
+A folder cannot be moved into itself.;Ein Ordner kann nicht in sich selbst verschoben werden.
+Sort by Name;Nach Name sortieren
+Sort by Class;Nach Klasse sortieren
+Sort by Last Edited;Nach zuletzt bearbeitet sortieren
+Sort by Level;Nach Stufe sortieren
+^7Enter the new name for this folder:;^7Gib den neuen Namen für diesen Ordner ein:
+^7Enter the new name for this build:;^7Gib den neuen Namen für diesen Build ein:
+Copy Folder;Ordner kopieren
+Copy Build;Build kopieren
+Rename Folder;Ordner umbenennen
+Rename Build;Build umbenennen
+Couldn't rename '%s' to '%s': %s;'%s' konnte nicht in '%s' umbenannt werden: %s
+Couldn't copy build: %s;Build konnte nicht kopiert werden: %s
+Couldn't delete '%s': %s;'%s' konnte nicht gelöscht werden: %s
+Confirm Folder Delete;Ordner löschen bestätigen
+The folder is not empty.\nAre you sure you want to delete folder:\n%s\nThis cannot be undone.;Der Ordner ist nicht leer.\nSoll der Ordner wirklich gelöscht werden:\n%s\nDas kann nicht rückgängig gemacht werden.
+Confirm Delete;Löschen bestätigen
+Are you sure you want to delete build:\n%s\nThis cannot be undone.;Soll der Build wirklich gelöscht werden:\n%s\nDas kann nicht rückgängig gemacht werden.
+
+# Obere Leiste (Build-Modus)
+<< Back;<< Zurück
+Save As;Speichern unter
+Current build:  ;Aktueller Build:  
+Experience multiplier:;Erfahrungsmultiplikator:
+Auto;Auto
+Manual;Manuell
+
+# Charakter und Level
+Level;Stufe
+Class Change;Klassenwechsel
+Changing class to %s will reset your passive tree.\nThis can be avoided by connecting one of the %s starting nodes to your tree.;Beim Wechsel zu %s wird dein passiver Fertigkeitenbaum zurückgesetzt.\nDas lässt sich vermeiden, wenn du einen der Startknoten von %s mit deinem Baum verbindest.
+Connect Path;Pfad verbinden
+
+# Loadout-Menue
+Loadouts:;Loadouts:
+Manage;Verwalten
+Sync;Synchronisieren
+Help >>;Hilfe >>
