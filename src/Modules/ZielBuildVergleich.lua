@@ -251,10 +251,11 @@ local function gemName(gem)
 end
 zielBuild.GemName = gemName
 
+-- Rueckgabe: Zuordnung Name -> { Stufe, Qualitaet } und Anzahl PoB-unbekannter Gemmen
 local function gemListe(skillsTab)
-	local liste = { }
+	local liste, unbekannt = { }, 0
 	if not skillsTab or not skillsTab.socketGroupList then
-		return liste
+		return liste, unbekannt
 	end
 	for _, gruppe in ipairs(skillsTab.socketGroupList) do
 		for _, gem in ipairs(gruppe.gemList) do
@@ -265,17 +266,24 @@ local function gemListe(skillsTab)
 				eintrag.zielStufe = m_max(eintrag.zielStufe, gem.level or 0)
 				eintrag.zielQualitaet = m_max(eintrag.zielQualitaet, gem.quality or 0)
 				liste[name] = eintrag
+			elseif gem.enabled and not name then
+				-- PoB kennt die Gemme nicht (z. B. Gemmen einer neuen Liga)
+				unbekannt = unbekannt + 1
 			end
 		end
 	end
-	return liste
+	return liste, unbekannt
 end
 
 -- Gemmen: Ziel-Gemme, die fehlen oder niedrigere Stufe/Qualität haben.
+-- Rueckgabe: Liste der Abweichungen, Infotabelle mit Zaehlern PoB-unbekannter Gemmen
+-- (Zaehler nicht in die Liste legen, sonst stimmt der #-Operator nicht mehr)
 function zielBuild.GemmenVergleich(eigenSkills, zielSkills)
 	local ergebnis = { }
-	local eigenGemmen = gemListe(eigenSkills)
-	for _, ziel in pairs(gemListe(zielSkills)) do
+	local eigenGemmen, eigenUnbekannt = gemListe(eigenSkills)
+	local zielGemmen, zielUnbekannt = gemListe(zielSkills)
+	local info = { unbekanntEigen = eigenUnbekannt, unbekanntZiel = zielUnbekannt }
+	for _, ziel in pairs(zielGemmen) do
 		local eigen = eigenGemmen[ziel.name]
 		local status
 		if not eigen then
@@ -297,7 +305,7 @@ function zielBuild.GemmenVergleich(eigenSkills, zielSkills)
 		end
 		return a.name < b.name
 	end)
-	return ergebnis
+	return ergebnis, info
 end
 
 -- Kennwerte nebeneinander
@@ -309,6 +317,15 @@ function zielBuild.Kennwerte(output)
 		{ name = L("Mana"), wert = output.Mana },
 		{ name = L("Total DPS"), wert = output.FullDPS or output.CombinedDPS },
 	}
+end
+
+-- Hinweis, wenn ohne Hauptfertigkeit kein DPS verglichen werden kann (sonst nil)
+function zielBuild.DpsHinweis(eigenDps, zielDps)
+	if (zielDps or 0) <= 0 then
+		return L("^x7FB0E0No main skill selected in the target build: DPS is not compared.")
+	elseif (eigenDps or 0) <= 0 then
+		return L("^x7FB0E0No main skill selected in your build: right-click a skill group in the Skills tab.")
+	end
 end
 
 return zielBuild
