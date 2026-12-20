@@ -263,6 +263,16 @@ if stufeGeaendert then
 end
 local fehlendGemmen = zielBuild.GemmenVergleich(nil, ziel.skillsTab)
 pruefe(#fehlendGemmen > 0 and fehlendGemmen[1].status == "fehlt", "ohne eigene Gemmen: alle fehlen")
+-- So legt PoB Gemmen beim Laden an: Name nur in gemData, gem.name bleibt leer
+local gemDataGleich = { socketGroupList = { { gemList = { { enabled = true, level = 20, quality = 20, gemData = { name = "Vortex" } } } } } }
+local gemDataEigen = { socketGroupList = { { gemList = { { enabled = true, level = 19, quality = 20, gemData = { name = "Vortex" } } } } } }
+local gemDataZiel = { socketGroupList = { { gemList = { { enabled = true, level = 20, quality = 20, gemData = { name = "Vortex" } } } } } }
+local gGemData = zielBuild.GemmenVergleich(gemDataEigen, gemDataZiel)
+pruefe(#gGemData == 1 and gGemData[1].name == "Vortex" and gGemData[1].status == "abweichung" and gGemData[1].stufeEigen == 19,
+	"Gemmen-Name aus gemData wird erkannt")
+pruefe(zielBuild.GemName(gemDataGleich.socketGroupList[1].gemList[1]) == "Vortex", "GemName liefert gemData.name")
+local gGemGleich = zielBuild.GemmenVergleich(gemDataGleich, gemDataZiel)
+pruefe(#gGemGleich == 0, "gleiche Gemme ueber gemData: keine Abweichung")
 
 local kennEigen = zielBuild.Kennwerte(build.calcsTab.mainOutput)
 local kennZiel = zielBuild.Kennwerte(ziel:GetOutput())
@@ -285,9 +295,9 @@ pruefe(#tab.liste > 0, "Ergebnisliste gefuellt (" .. #tab.liste .. " Zeilen)")
 pruefe(#tab.zeilen > 0 and #tab.zeilen <= 22, "Ergebnisliste sichtbar (" .. #tab.zeilen .. " Zeilen)")
 if #tab.liste > 22 then
 	pruefe(tab.controls.weitere.shown, "Knopf 'Alle Knoten anzeigen' sichtbar")
-	tab.controls.weitere.callback()
+	tab.controls.weitere.onClick()
 	pruefe(#tab.zeilen == #tab.liste, "alle Zeilen nach Klick")
-	tab.controls.weitere.callback()
+	tab.controls.weitere.onClick()
 	pruefe(#tab.zeilen == 22, "wieder eingeklappt")
 end
 tab:Scrollen(2)
