@@ -204,6 +204,43 @@ pruefe("Config: Nein", L("No"), "Nein")
 pruefe("Gruppe: Kampf", L("Party"), "Gruppe")
 
 -- 6. Umschaltung
+pruefe("Sprachknopf vorhanden", __mainObject__.main.controls.language ~= nil, true)
+pruefe("Sprachknopf Beschriftung", __mainObject__.main.controls.language.label, "Menü: Deutsch")
+pruefe("Knopftext deutsch", sprache:knopfText(), "Menü: Deutsch")
+pruefe("wechseln -> en", sprache:wechseln(), "en")
+pruefe("Englisch: Knopftext", sprache:knopfText(), "Menu: English")
+pruefe("Englisch: Neustart-Hinweis", L("^7Language changed, restarting..."), "^7Language changed, restarting...")
+pruefe("Englisch: Sprachknopftext", sprache:knopfText(), "Menu: English")
+pruefe("wechseln -> de", sprache:wechseln(), "de")
+pruefe("Deutsch: Knopftext wieder", sprache:knopfText(), "Menü: Deutsch")
+pruefe("Deutsch: Neustart-Hinweis", L("^7Language changed, restarting..."), "^7Sprache geändert, Neustart läuft...")
+pruefe("setzeSprache ungueltig", sprache:setzeSprache("fr"), false)
+pruefe("Sprache nach ungueltig", sprache.aktiv, "de")
+
+-- 6b. Sprache in Settings.xml speichern und laden (Issue #4)
+local echtPfad = __mainObject__.main.userPath
+os.execute("mkdir -p /tmp/bstest")
+__mainObject__.main.userPath = "/tmp/bstest/"
+sprache:setzeSprache("en")
+local gespeichertOk = pcall(function()
+	__mainObject__.main:SaveSettings()
+end)
+local h = io.open("/tmp/bstest/Settings.xml", "r")
+local settingsInhalt = h and h:read("*a") or ""
+if h then
+	h:close()
+end
+pruefe("Settings: Speichern ohne Fehler", gespeichertOk, true)
+pruefe("Settings: Sprache gespeichert", settingsInhalt:find('language="en"', 1, true) ~= nil, true)
+sprache:setzeSprache("de")
+local geladenOk = pcall(function()
+	__mainObject__.main:LoadSettings(true)
+end)
+pruefe("Settings: Laden ohne Fehler", geladenOk, true)
+pruefe("Settings: Sprache geladen", sprache.aktiv, "en")
+__mainObject__.main.userPath = echtPfad
+os.remove("/tmp/bstest/Settings.xml")
+sprache:setzeSprache("de")
 sprache:setzeSprache("en")
 pruefe("Englisch: L('Calcs')", L("Calcs"), "Calcs")
 pruefe("Englisch: L('Sort by Class')", L("Sort by Class"), "Sort by Class")

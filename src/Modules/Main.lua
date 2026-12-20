@@ -248,6 +248,10 @@ function main:Init()
 	self.controls.about = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {72, 0, 68, 20}, L("About"), function()
 		self:OpenAboutPopup()
 	end)
+	-- BuildSchmiede DE: Menuesprache umschalten (Issue #4)
+	self.controls.language = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {144, 0, 110, 20}, sprache:knopfText(), function()
+		self:SpracheUmschalten()
+	end)
 	self.controls.applyUpdate = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {0, -24, 140, 20}, L("^x50E050Update Ready"), function()
 		self:OpenUpdatePopup()
 	end)
@@ -591,6 +595,9 @@ function main:LoadSettings(ignoreBuild)
 					end
 				end
 			elseif node.elem == "Misc" then
+				if node.attrib.language then
+					sprache:setzeSprache(node.attrib.language)
+				end
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
 				end
@@ -697,6 +704,15 @@ function main:LoadSettings(ignoreBuild)
 	end
 end
 
+-- BuildSchmiede DE: Menuesprache umschalten, speichern und Oberflaeche neu aufbauen.
+-- SaveSettings schreibt den aktuellen Build mit, nach dem Neustart ist alles
+-- in der neuen Sprache beschriftet und der Build wieder geladen.
+function main:SpracheUmschalten()
+	sprache:wechseln()
+	self:SaveSettings()
+	launch.doRestart = L("^7Language changed, restarting...")
+end
+
 function main:LoadSharedItems()
 	if self.errorReadingSettings then
 		return true
@@ -794,6 +810,7 @@ function main:SaveSettings()
 	end
 	t_insert(setXML, sharedItemList)
 	t_insert(setXML, { elem = "Misc", attrib = {
+		language = sprache.aktiv,
 		buildSortMode = self.buildSortMode,
 		connectionProtocol = tostring(launch.connectionProtocol),
 		proxyURL = launch.proxyURL,
