@@ -54,3 +54,22 @@ Timeless Jewel;Immerwährendes Juwel;PoE-DE;poedb.tw/de/Life: «Source Immerwäh
 Import;Importieren;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
 Configuration;Konfiguration;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
 Calcs;Berechnungen;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
+# Reiter Fertigkeiten (Issue #3, Teil 2, ergänzt am 20.12.2026)
+Helmet;Helm;PoE-DE;poedb.tw/de/Accuracy: «Handschuhe · Helm · Ring · Amulett»;
+Body Armour;Körperrüstung;PoE-DE;poedb.tw/de/Accuracy: 451 Belege im Prüfkorpus;
+Gloves;Handschuhe;PoE-DE;poedb.tw/de/Accuracy: «Handschuhe · Helm · Ring · Amulett»;
+Boots;Stiefel;PoE-DE;poedb.tw/de/Accuracy: 403 Belege im Prüfkorpus;
+Belt;Gürtel;PoE-DE;poedb.tw/de/Accuracy: 254 Belege im Prüfkorpus;
+Corrupted;Verderbt;PoE-DE;poedb.tw/de/Accuracy: «Verderbt»;
+Socket;Fassung;PoE-DE;poedb.tw/de/Accuracy: «-1 zu maximalen Fassungen»;Plural «Fassungen»
+Socketed;eingefasst;PoE-DE;poedb.tw/de/Accuracy: «Eingefasste Gemmen werden unterstützt»;klein geschrieben vor Gemmen
+Gem Quality;Gemmenqualität;PoE-DE;poedb.tw/de/Accuracy: «Unterstützungsgemme Qualität»;
+Awakened;Erweckt;PoE-DE;poedb.tw/de/Aura u. a.: «Erweckte Unterstützung:» (47 Belege);Adjektiv, z. B. «Erweckte Gemmen»
+Bleed;Bluten;PoE-DE;poedb.tw/de/Bleeding: «Bluten verursacht physischen Schaden über Zeit»;als Zustand auch «Blutung»
+Ignite;Entzündung;PoE-DE;poedb.tw/de/Ignite: «Feuerschadens pro Sekunde der verursachten Entzündung»;Verb «entzünden»
+Poison;Gift;PoE-DE;poedb.tw/de/Accuracy: «Schaden über Zeit für Gift»;Verb «vergiften»
+Shock;Schock;PoE-DE;poedb.tw/de/Shock: «Immunität gegen Schock»;
+DPS;DPS;Community;;Abkürzung bleibt, keine Schreibung «SPS»
+Hit DPS;Treffer-DPS;Community;;Ableitung aus Hit Damage (Trefferschaden) und DPS
+DoT DPS;Schaden über Zeit;Community;;«DPS» entfällt, weil «über Zeit» bereits je Sekunde meint
+Effective Hit Pool;Verkraftbarer Schaden;BuildSchmiede;;PoB-eigener Wert, entspricht der EHP-Anzeige im Charakter-Reiter

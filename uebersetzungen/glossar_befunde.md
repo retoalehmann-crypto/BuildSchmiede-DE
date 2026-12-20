@@ -52,3 +52,11 @@ Für PoB-eigene Begriffe gibt es keine Spielentwörter. Sie werden von uns festg
 ## Grundsatz für später
 
 Im Client ist der Plural oft anders gebildet als der Singular (Fertigkeitsgem → Fertigkeitsgemmen, Schlüsselfertigkeit → Schlüsselfertigkeiten, Kreatur → Kreaturen). Das Glossar enthält den Singular. Die Pluralform leitet man nach den Belegen oben ab.
+
+## Ergänzung Reiter Fertigkeiten (20.12.2026)
+
+Die Begriffe des Reiters Fertigkeiten wurden gegen denselben Prüfkorpus (38 Seiten von poedb.tw/de, Content-Updates 3.29 und 3.30, Patch Notes) gelegt. Neu im Glossar sind die Gegenstandsplätze (Helm, Körperrüstung, Handschuhe, Stiefel, Gürtel), Corrupted (Verderbt, 132 Belege), Socket (Fassung, 279 Belege für Einzahl und Mehrzahl), Socketed (eingefasst), Gem Quality (Gemmenqualität), Awakened (Erweckt, 47 Belege), die Schadenszustände Bluten, Entzündung, Gift und Schock sowie die PoB-Werte Hit DPS, DoT DPS und Effective Hit Pool.
+
+Besonders wichtig: PoB sprach bisher von «Socket Groups». Der deutsche Client nennt die Stellen in Gegenständen «Fassungen» und eingefasste Gemmen «eingefasst». Die PoB-Gruppe heißt in BuildSchmiede DE deshalb «Fertigkeitsgruppe» (Listenkopf «Fertigkeitsgruppen»), die Fassungen eines Gegenstands «Gegenstandsfassungen». So bleiben die Tipps zur Bedienung («Mit Strg+C und Strg+V kopierst du Fertigkeitsgruppen») eindeutig.
+
+«Erweckt» folgt dem Client; die frühere Community-Schreibweise «Erwacht» wurde nicht übernommen. «DoT DPS» wird als «Schaden über Zeit» übersetzt, weil die Verdopplung sonst entstünde. «Effective Hit Pool» heißt «Verkraftbarer Schaden», wie in der Charakteranzeige von BuildSchmiede DE festgelegt.

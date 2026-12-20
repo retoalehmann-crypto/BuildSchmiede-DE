@@ -19,25 +19,25 @@ function SkillSetListClass:SkillSetListControl(anchor, rect, skillsTab)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, skillsTab.skillSetOrderList)
 	self.skillsTab = skillsTab
 	self.skillsSetService = new("SkillsSetService"):SkillsSetService(skillsTab)
-	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, "Copy", function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 70, 18}, L("Copy"), function()
 		self:CopySkillSet(self.selValue)
 	end)
 	self.controls.copy.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {4, 0, 60, 18}, "Delete", function()
+	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {4, 0, 70, 18}, L("Delete"), function()
 		self:OnSelDelete(self.selIndex, self.selValue)
 	end)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, "Rename", function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 70, 18}, L("Rename"), function()
 		self:RenameSkillSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.new = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.rename,"LEFT"}, {-4, 0, 60, 18}, "New", function()
+	self.controls.new = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.rename,"LEFT"}, {-4, 0, 70, 18}, L("New"), function()
 		self:CreateSkillSet()
 	end)
 	return self
@@ -45,7 +45,7 @@ end
 
 function SkillSetListClass:CreateSkillSet()
 	local controls = {}
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7Enter name for new skill set:")
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, L("^7Enter name for new skill set:"))
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 350, 20}, "New Skill Set", nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
@@ -57,14 +57,14 @@ function SkillSetListClass:CreateSkillSet()
 	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, "Create Skill Set", controls, "save", "edit", "cancel")
+	main:OpenPopup(370, 100, L("Create Skill Set"), controls, "save", "edit", "cancel")
 end
 
 function SkillSetListClass:CopySkillSet(selValue)
 	local skillSet = self.skillsTab.skillSets[selValue]
 	local controls = {}
 	local skillSetName = skillSet.title or "Default"
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7Enter name for this skill set:")
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, L("^7Enter name for this skill set:"))
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 350, 20}, skillSetName, nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
@@ -76,14 +76,14 @@ function SkillSetListClass:CopySkillSet(selValue)
 	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, "Copy Skill Set", controls, "save", "edit", "cancel")
+	main:OpenPopup(370, 100, L("Copy Skill Set"), controls, "save", "edit", "cancel")
 end
 
 function SkillSetListClass:RenameSkillSet(selValue)
 	local skillSet = self.skillsTab.skillSets[selValue]
 	local controls = {}
 	local skillSetName = skillSet.title or "Default"
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7Enter name for this skill set:")
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, L("^7Enter name for this skill set:"))
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 350, 20}, skillSetName, nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
@@ -95,13 +95,13 @@ function SkillSetListClass:RenameSkillSet(selValue)
 	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, skillSetName and "Rename Skill Set" or "Set Name", controls, "save", "edit", "cancel")
+	main:OpenPopup(370, 100, skillSetName and L("Rename Skill Set") or L("Set Name"), controls, "save", "edit", "cancel")
 end
 
 function SkillSetListClass:GetRowValue(column, index, skillSetId)
 	local skillSet = self.skillsTab.skillSets[skillSetId]
 	if column == 1 then
-		return (skillSet.title or "Default") .. (skillSetId == self.skillsTab.activeSkillSetId and "  ^9(Current)" or "")
+		return (skillSet.title or "Default") .. (skillSetId == self.skillsTab.activeSkillSetId and L("  ^9(Current)") or "")
 	end
 end
 
