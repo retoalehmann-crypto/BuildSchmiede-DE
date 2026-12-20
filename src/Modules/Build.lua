@@ -659,6 +659,8 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 
 	self.abortSave = false
 	self.charakterTabs:ErneuereControls()
+	-- BuildSchmiede DE: einfache Ansicht / Expertenansicht
+	self.einfachModus:Aktiviere(self)
 	self:SyncLoadouts()
 end
 

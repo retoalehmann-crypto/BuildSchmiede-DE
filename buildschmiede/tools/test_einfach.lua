@@ -1,0 +1,177 @@
+-- BuildSchmiede DE - Test der einfachen Ansicht (headless)
+--
+-- Nutzung aus pob_src/src:
+--   luajit ../buildschmiede/tools/test_einfach.lua < /dev/null
+--
+-- Prueft Umschalter, ausgeblendete Seitenleisten-Knoepfe, Reihenfolge,
+-- "Build-Code kopieren", das Import-Popup und die Einstellung in Settings.xml.
+
+local ordner = arg[0]:match("^(.*)[/\\]") or "."
+if not ordner:find("/") then ordner = "." end
+dofile(ordner .. "/lua_lader.lua")
+dofile("HeadlessWrapper.lua")
+
+local fehler = 0
+local anzahl = 0
+local function pruefe(name, ist, soll)
+	anzahl = anzahl + 1
+	if ist == soll then
+		print(string.format("  ok    %s", name))
+	else
+		fehler = fehler + 1
+		if type(ist) == "string" or type(soll) == "string" then
+			print(string.format("  FEHLER %s: ist %q, soll %q", name, tostring(ist), tostring(soll)))
+		else
+			print(string.format("  FEHLER %s: ist %s, soll %s", name, tostring(ist), tostring(soll)))
+		end
+	end
+end
+
+local m = __mainObject__.main
+local bm = m.modes.BUILD
+local em = bm.einfachModus
+local c = bm.controls
+local frame = function() runCallback("OnFrame") end
+
+-- Teil 1: Standard = einfache Ansicht
+pruefe("Standard: einfache Ansicht", em.an, true)
+pruefe("Umschalter vorhanden", c.emToggle ~= nil, true)
+pruefe("Umschalter zeigt 'Experte'", c.emToggle.label(), "Experte")
+pruefe("Code-Knopf sichtbar", c.emCode:IsShown(), true)
+pruefe("Import-Knopf sichtbar", c.emImport:IsShown(), true)
+pruefe("Import/Export versteckt", c.modeImport:IsShown(), false)
+pruefe("Notizen versteckt", c.modeNotes:IsShown(), false)
+pruefe("Party versteckt", c.modeParty:IsShown(), false)
+pruefe("Vergleich versteckt", c.modeCompare:IsShown(), false)
+pruefe("Ziel-Build versteckt", c.modeZielBuild:IsShown(), false)
+for _, name in ipairs({ "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeConfig" }) do
+	pruefe("sichtbar: " .. name, c[name]:IsShown(), true)
+end
+do
+	local sideX, sideY = bm.anchorSideBar:GetPos()
+	local _, ty = c.modeTree:GetPos()
+	pruefe("Einfach: Baum in erster Reihe", ty, sideY)
+	local cx, cy = c.modeConfig:GetPos()
+	pruefe("Einfach: Konfiguration in zweiter Reihe links", cx, sideX)
+	pruefe("Einfach: Konfiguration unter dem Baum", cy, sideY + 26)
+	local codeX, codeY = c.emCode:GetPos()
+	pruefe("Einfach: Code-Knopf in zweiter Reihe", codeY, sideY + 26)
+	pruefe("Einfach: Code-Knopf rechts neben Konfiguration", codeX, cx + 110 + 4)
+	local impX, _ = c.emImport:GetPos()
+	pruefe("Einfach: Import rechts vom Code-Knopf", impX, codeX + 140 + 4)
+	local _, my = c.mainSkillLabel:GetPos()
+	pruefe("Einfach: Hauptfertigkeit nach zweiter Reihe", my, sideY + 52)
+	local okZ = pcall(function() frame() end)
+	pruefe("Einfach: Bild zeichnen laeuft", okZ, true)
+end
+
+-- Teil 2: Umschalten auf Experte
+c.emToggle.onClick()
+pruefe("Experte: an = false", em.an, false)
+pruefe("Experte: Umschalter zeigt 'Einfach'", c.emToggle.label(), "Einfach")
+pruefe("Experte: Import/Export sichtbar", c.modeImport:IsShown(), true)
+pruefe("Experte: Notizen sichtbar", c.modeNotes:IsShown(), true)
+pruefe("Experte: Party sichtbar", c.modeParty:IsShown(), true)
+pruefe("Experte: Vergleich sichtbar", c.modeCompare:IsShown(), true)
+pruefe("Experte: Ziel-Build sichtbar", c.modeZielBuild:IsShown(), true)
+pruefe("Experte: Code-Knopf versteckt", c.emCode:IsShown(), false)
+pruefe("Experte: Import-Knopf versteckt", c.emImport:IsShown(), false)
+do
+	local sideX, sideY = bm.anchorSideBar:GetPos()
+	local _, ty = c.modeTree:GetPos()
+	pruefe("Experte: Baum in zweiter Reihe (Original)", ty, sideY + 26)
+	local cx, cw = c.modeConfig:GetPos(), c.modeConfig:GetSize()
+	pruefe("Experte: Konfiguration rechts oben (Original)", cx + cw, sideX + 300)
+	local _, my = c.mainSkillLabel:GetPos()
+	pruefe("Experte: Hauptfertigkeit bei 80 (Original)", my, sideY + 80)
+end
+
+-- Teil 3: Umschalten blendet verdeckten Bereich aus
+bm.viewMode = "NOTES"
+c.emToggle.onClick()
+pruefe("Notizen + einfache Ansicht: zurueck zum Baum", bm.viewMode, "TREE")
+bm.viewMode = "CONFIG"
+c.emToggle.onClick()
+pruefe("Experte: Ansicht bleibt", bm.viewMode, "CONFIG")
+c.emToggle.onClick()
+pruefe("Einfach: Konfiguration bleibt", bm.viewMode, "CONFIG")
+pruefe("Wieder einfach", em.an, true)
+
+-- Teil 4: Build-Code kopieren (Headless: Deflate ist ein Stub, deshalb ersetzt)
+local altDeflate = Deflate
+Deflate = function(text)
+	return "gepackt"
+end
+pruefe("Kopieren liefert Code", em:KopiereCode(), true)
+Deflate = altDeflate
+pruefe("Kopierzeit gesetzt", em.kopierZeit > 0, true)
+pruefe("Status 'Code kopiert'", c.emStatus.label():find("kopiert", 1, true) ~= nil, true)
+pruefe("Exportfeld danach leer", bm.importTab.controls.generateCodeOut.buf, "")
+
+-- Teil 5: Import-Popup
+local popup
+local altOpen = m.OpenPopup
+m.OpenPopup = function(self, w, h, titel, controls)
+	popup = { controls = controls, titel = titel }
+	return popup
+end
+em:ImportPopup()
+pruefe("Popup: Titel", popup.titel, "Build importieren")
+pruefe("Popup: leer ohne Meldung", popup.controls.status.label, "")
+pruefe("Popup: leer, Import aus", popup.controls.ok:IsEnabled(), false)
+-- Headless: Inflate ist ein Stub (liefert ""), deshalb gilt jeder Text als Code.
+-- Den Fehlerfall deshalb direkt ueber den Statustext pruefen.
+do
+	local it = bm.importTab
+	local altValid = it.importCodeValid
+	it.importCodeValid = false
+	pruefe("Status: ungueltig", em:ImportStatus("kein code"), "^xDD0022Ungültige Eingabe - bitte einen Build-Code oder einen Link einfügen")
+	it.importCodeValid = altValid
+end
+popup.controls.eingabe:SetText("kein code", true)
+pruefe("Popup: Text akzeptiert (Headless-Inflate)", popup.controls.status.label, "^x33FF77Build-Code erkannt")
+popup.controls.eingabe:SetText("https://pobb.in/abc123", true)
+pruefe("Popup: Link erkannt", popup.controls.status.label, "^x33FF77Link erkannt: pobb.in")
+pruefe("Popup: Link, Import an", popup.controls.ok:IsEnabled(), true)
+-- Headless: Inflate ist ein Stub und liefert "", deshalb gilt jeder Text als Code
+popup.controls.eingabe:SetText("eNqTAAA", true)
+pruefe("Popup: Code erkannt", popup.controls.status.label, "^x33FF77Build-Code erkannt")
+-- den eigentlichen Import (Download/Init) nicht ausloesen, sondern pruefen,
+-- dass er mit "als neuer Build" aufgerufen wird
+local importGo = bm.importTab.controls.importCodeGo
+local altGo = importGo.onClick
+local gestartet = 0
+importGo.onClick = function() gestartet = gestartet + 1 end
+local geschlossen = false
+local altClose = m.ClosePopup
+m.ClosePopup = function() geschlossen = true end
+popup.controls.ok.onClick()
+importGo.onClick = altGo
+m.ClosePopup = altClose
+m.OpenPopup = altOpen
+pruefe("Import: Import ausgeloest", gestartet, 1)
+pruefe("Import: als neuer Build", bm.importTab.controls.importCodeMode.selIndex, 2)
+pruefe("Import: Popup geschlossen", geschlossen, true)
+pruefe("Import: Modus bleibt einfach", bm.einfachModus.an, true)
+
+-- Teil 6: Einstellung merken
+local neu = assert(loadfile("Modules/EinfachModus.lua"))()
+pruefe("Neue Instanz: Standard einfach", neu.an, true)
+neu:Vormerken({ elem = "EinfacheAnsicht", attrib = { an = "false" } })
+pruefe("Laden: Experte", neu.an, false)
+pruefe("Speichern: Attribut", neu:Speicherdaten().attrib.an, "false")
+pruefe("Speichern: Element", neu:Speicherdaten().elem, "EinfacheAnsicht")
+do
+	local altUser = m.userPath
+	m.userPath = "/tmp/buildschmiede_einfach/"
+	os.execute("mkdir -p " .. m.userPath)
+	m:SaveSettings()
+	m.userPath = altUser
+	local datei = io.open("/tmp/buildschmiede_einfach/Settings.xml", "r")
+	local inhalt = datei and datei:read("*a") or ""
+	if datei then datei:close() end
+	pruefe("Settings.xml: EinfacheAnsicht gespeichert", inhalt:find("<EinfacheAnsicht an=\"true\"", 1, true) ~= nil, true)
+end
+
+print(fehler == 0 and string.format("Alle %d Tests bestanden.", anzahl) or string.format("%d von %d Tests fehlgeschlagen.", fehler, anzahl))
+os.exit(fehler == 0 and 0 or 1)
