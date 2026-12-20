@@ -133,8 +133,9 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 
 	local miscTooltip = new("Tooltip"):Tooltip()
 
+	-- BuildSchmiede DE: Tab-Leiste der offenen Builds oben verschiebt die Kopfleiste
 	-- Controls: top bar, left side
-	self.anchorTopBarLeft = new("Control"):Control(nil, {4, 4, 0, 20})
+	self.anchorTopBarLeft = new("Control"):Control(nil, {4, 4 + self.charakterTabs.HOEHE, 0, 20})
 	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 76, 20}, L("<< Back"), function()
 		if self.unsaved then
 			self:OpenSavePopup("LIST")
@@ -197,11 +198,11 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		return buildNameConditional() and -196 or 8
 	end
 	self.controls.buildName.y = function()
-		return buildNameConditional() and 32 or 0
+		return buildNameConditional() and 32 + self.charakterTabs.HOEHE or 0
 	end
 
 	-- Controls: top bar, right side
-	self.anchorTopBarRight = new("Control"):Control(nil, {function() return main.screenW / 2 + 6 end, 4, 0, 20})
+	self.anchorTopBarRight = new("Control"):Control(nil, {function() return main.screenW / 2 + 6 end, 4 + self.charakterTabs.HOEHE, 0, 20})
 
 	local function getPointDisplayX() -- I had it hardcoded to -323 before switching to the control sizing
 		return - (23 + self.controls.pointDisplay:GetSize() + self.controls.levelScalingButton:GetSize() + self.controls.characterLevel:GetSize())
@@ -351,6 +352,9 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.modFlag = true
 	end
 
+	-- BuildSchmiede DE: Charakter-Tabs, geladenen Build als Tab eintragen
+	self.charakterTabs:registriere(self.dbFileName, self.buildName)
+
 	-- List of display stats
 	local displayStatsModule = require("Modules.BuildDisplayStats")
 	self.displayStats = displayStatsModule.displayStats
@@ -360,7 +364,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	-- Controls: Side bar
 	self.anchorSideBar = new("Control"):Control(nil, {4, 60, 0, 0})
 	self.anchorSideBar.y = function()
-		return buildNameConditional() and 60 or 36
+		return (buildNameConditional() and 60 or 36) + self.charakterTabs.HOEHE
 	end
 
 	self.controls.modeImport = new("ButtonControl"):ButtonControl({"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 0, 134, 20}, L("Import/Export Build"), function()
@@ -654,6 +658,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	--]]
 
 	self.abortSave = false
+	self.charakterTabs:ErneuereControls()
 	self:SyncLoadouts()
 end
 
@@ -1389,6 +1394,10 @@ function buildMode:OnFrame(inputEvents)
 					self.viewMode = "NOTES"
 				elseif event.key == "7" then
 					self.viewMode = "PARTY"
+				elseif event.key == "TAB" then
+					-- BuildSchmiede DE: zwischen offenen Builds wechseln
+					self.charakterTabs:wechsleRelativ(IsKeyDown("SHIFT") and -1 or 1)
+					inputEvents[id] = nil
 				end
 			end
 		end
@@ -1477,11 +1486,12 @@ function buildMode:OnFrame(inputEvents)
 	self:RefreshSkillSelectControls(self.controls, self.mainSocketGroup, "")
 	-- Draw contents of current tab
 	local sideBarWidth = 312
+	local tabVersatz = self.charakterTabs.HOEHE
 	local tabViewPort = {
 		x = sideBarWidth,
-		y = 32,
+		y = 32 + tabVersatz,
 		width = main.screenW - sideBarWidth,
-		height = main.screenH - 32
+		height = main.screenH - 32 - tabVersatz
 	}
 	if self.viewMode == "IMPORT" then
 		self.importTab:Draw(tabViewPort, inputEvents)
@@ -1513,21 +1523,25 @@ function buildMode:OnFrame(inputEvents)
 	end
 
 	self.unsaved = self.modFlag or self.notesTab.modFlag or self.partyTab.modFlag or self.configTab.modFlag or self.treeTab.modFlag or self.treeTab.searchFlag or self.spec.modFlag or self.skillsTab.modFlag or self.itemsTab.modFlag or self.calcsTab.modFlag or self.zielBuildTab.modFlag
+	self.charakterTabs:aktualisiere(self)
 
 	SetDrawLayer(5)
 
+	-- BuildSchmiede DE: Tab-Leiste der offenen Builds
+	self.charakterTabs:zeichne()
+
 	-- Draw top bar background
 	SetDrawColor(0.2, 0.2, 0.2)
-	DrawImage(nil, 0, 0, main.screenW, 28)
+	DrawImage(nil, 0, tabVersatz, main.screenW, 28)
 	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, 28, main.screenW, 4)
-	DrawImage(nil, main.screenW/2 - 2, 0, 4, 28)
+	DrawImage(nil, 0, 28 + tabVersatz, main.screenW, 4)
+	DrawImage(nil, main.screenW/2 - 2, tabVersatz, 4, 28)
 
 	-- Draw side bar background
 	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, 0, 32, sideBarWidth - 4, main.screenH - 32)
+	DrawImage(nil, 0, 32 + tabVersatz, sideBarWidth - 4, main.screenH - 32 - tabVersatz)
 	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, sideBarWidth - 4, 32, 4, main.screenH - 32)
+	DrawImage(nil, sideBarWidth - 4, 32 + tabVersatz, 4, main.screenH - 32 - tabVersatz)
 
 
 	local hovered = self.controls.statBox and self.controls.statBox.hoveredLine
@@ -1606,14 +1620,21 @@ You should create a backup copy of the build before proceeding.
 	main:OpenPopup(580, 200, L("Game Version"), controls, "convert", nil, "cancel")
 end
 
-function buildMode:OpenSavePopup(mode)
+-- BuildSchmiede DE: mode darf auch eine Funktion sein (z. B. Tab-Wechsel).
+-- Dann traegt label den Hinweis, onNoSave laeuft bei "Don't Save".
+function buildMode:OpenSavePopup(mode, onNoSave, label)
 	local modeDesc = {
-		["LIST"] = "now?",
-		["EXIT"] = "before exiting?",
-		["UPDATE"] = "before updating?",
+		["LIST"] = L("Do you want to save them now?"),
+		["EXIT"] = L("Do you want to save them before exiting?"),
+		["UPDATE"] = L("Do you want to save them before updating?"),
 	}
 	local controls = { }
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7This build has unsaved changes.\nDo you want to save them "..modeDesc[mode])
+	if type(mode) == "function" then
+		label = label or ("^7" .. L("This build has unsaved changes.") .. "\n^7" .. L("Do you want to save them now?"))
+	else
+		label = "^7" .. L("This build has unsaved changes.") .. "\n^7" .. modeDesc[mode]
+	end
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, label)
 	controls.save = new("ButtonControl"):ButtonControl(nil, {-90, 70, 80, 20}, L("Save"), function()
 		main:ClosePopup()
 		self.actionOnSave = mode
@@ -1621,7 +1642,11 @@ function buildMode:OpenSavePopup(mode)
 	end)
 	controls.noSave = new("ButtonControl"):ButtonControl(nil, {0, 70, 80, 20}, L("Don't Save"), function()
 		main:ClosePopup()
-		if mode == "LIST" then
+		if type(mode) == "function" then
+			if onNoSave then
+				onNoSave()
+			end
+		elseif mode == "LIST" then
 			self:CloseBuild()
 		elseif mode == "EXIT" then
 			Exit()
@@ -1679,6 +1704,7 @@ function buildMode:OpenSaveAsPopup()
 		self.dbFileSubPath = controls.folder.subPath
 		self:SaveDBFile()
 		self.spec:SetWindowTitleWithBuildClass()
+		self.charakterTabs:aktualisiere(self)
 	end)
 	controls.close = new("ButtonControl"):ButtonControl(nil, {45, 525, 80, 20}, L("Cancel"), function()
 		main:ClosePopup()
@@ -2815,7 +2841,9 @@ function buildMode:SaveDBFile()
 	-- Reset all modFlags
 	self:ResetModFlags()
 
-	if action == "LIST" then
+	if type(action) == "function" then
+		action()
+	elseif action == "LIST" then
 		self:CloseBuild()
 	elseif action == "EXIT" then
 		Exit()

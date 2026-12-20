@@ -51,3 +51,4 @@ runtime/SimpleGraphic/Screenshots
 
 # BuildSchmiede DE
 /dist/
+__pycache__/

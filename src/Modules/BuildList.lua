@@ -8,6 +8,8 @@ local ipairs = ipairs
 local t_insert = table.insert
 
 local buildListHelpers = require("Modules.BuildListHelpers")
+-- BuildSchmiede DE: offene Builds als Tabs
+local charakterTabs = require("Modules.CharakterTabs")
 local buildSortDropList = buildListHelpers.buildSortDropList
 
 local listMode = new("ControlHost"):ControlHost()
@@ -34,6 +36,7 @@ function listMode:Init(selBuildName, subPath)
 		end
 		self.controls.buildList:SelByFullFileName(selBuildName and main.buildPath..self.subPath..selBuildName..".xml")
 		self:SelectControl(self.controls.buildList)
+		charakterTabs:ListeControls(self)
 		return
 	end
 
@@ -72,9 +75,9 @@ function listMode:Init(selBuildName, subPath)
 		self:SortList()
 	end)
 	self.controls.sort:SelByValue(main.buildSortMode, "sortMode")
-	self.controls.buildList = new("BuildListControl"):BuildListControl({"TOP",self.anchor,"TOP"}, {0, 75, 900, 0}, self)
+	self.controls.buildList = new("BuildListControl"):BuildListControl({"TOP",self.anchor,"TOP"}, {0, 100, 900, 0}, self)
 	self.controls.buildList.height = function()
-		return main.screenH - 80
+		return main.screenH - 105
 	end
 	local buildListWidth = function ()
 		--if main.showPublicBuilds then
@@ -102,7 +105,7 @@ function listMode:Init(selBuildName, subPath)
 		self.controls.ExtBuildList = self:getPublicBuilds()
 	end
 
-	self.controls.searchText = new("EditControl"):EditControl({"TOP",self.anchor,"TOP"}, {0, 25, 640, 20}, self.filterBuildList, L("Search"), "%c%(%)", 100, function(buf)
+	self.controls.searchText = new("EditControl"):EditControl({"TOP",self.anchor,"TOP"}, {0, 50, 640, 20}, self.filterBuildList, L("Search"), "%c%(%)", 100, function(buf)
 		main.filterBuildList = buf
 		self:FilterBuildList()
 	end, nil, nil, true)
@@ -113,6 +116,9 @@ function listMode:Init(selBuildName, subPath)
 	self:BuildList()
 	self.controls.buildList:SelByFullFileName(selBuildName and main.buildPath..self.subPath..selBuildName..".xml")
 	self:SelectControl(self.controls.buildList)
+
+	-- BuildSchmiede DE: offene Builds als Zeile ueber der Build-Liste
+	charakterTabs:ListeControls(self)
 
 	self.initialised = true
 end

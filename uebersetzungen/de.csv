@@ -1607,3 +1607,17 @@ Guard;Wächter
 Unofficial German fork - not affiliated with Grinding Gear Games;Inoffizieller deutscher Fork – nicht mit Grinding Gear Games verbunden
 Menu language:;Menüsprache:
 Interface language. After saving, the program restarts and reopens the current build.;Oberflächensprache. Nach dem Speichern startet das Programm neu und öffnet den aktuellen Build wieder.
+# Charakter-Tabs (mehrere offene Builds, Module/CharakterTabs.lua)
+Open builds:;Offene Builds:
+Open or create another build (the current one stays open);Anderen Build öffnen oder neuen erstellen (der aktuelle bleibt offen)
+Path: %s;Pfad: %s
+(not saved yet);(noch nicht gespeichert)
+Switch builds with Ctrl+Tab;Mit Strg+Tab zwischen Builds wechseln
+Close this tab;Diesen Tab schließen
+This build has unsaved changes.;Dieser Build hat ungespeicherte Änderungen.
+Do you want to save them now?;Jetzt speichern?
+Do you want to save them before exiting?;Vor dem Beenden speichern?
+Do you want to save them before updating?;Vor dem Aktualisieren speichern?
+Save them before switching to "%s"?;Vor dem Wechsel zu „%s“ speichern?
+Save them before closing this tab?;Vor dem Schließen dieses Tabs speichern?
+Save them before opening another build?;Vor dem Öffnen eines anderen Builds speichern?

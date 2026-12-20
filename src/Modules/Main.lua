@@ -18,6 +18,8 @@ LoadModule("GameVersions")
 LoadModule("Modules/Common")
 -- BuildSchmiede DE: Uebersetzungsschicht, global wie ToastNotification
 sprache = LoadModule("Modules/Sprache")
+-- BuildSchmiede DE: offene Builds als Tabs (Modul: CharakterTabs.lua, Singleton ueber require)
+local karakterTabs = require("Modules.CharakterTabs")
 LoadModule("Modules/CalcFormat")
 LoadModule("Modules/Data")
 LoadModule("Modules/ModTools")
@@ -63,6 +65,9 @@ function main:Init()
 	self.modes = { }
 	self.modes["LIST"] = LoadModule("Modules/BuildList")
 	self.modes["BUILD"] = LoadModule("Modules/Build")
+	-- BuildSchmiede DE: Charakter-Tabs am Modus-Host (kein zusaetzlicher Upvalue in Build.lua)
+	self.modes["LIST"].charakterTabs = karakterTabs
+	self.modes["BUILD"].charakterTabs = karakterTabs
 
 	self.popups = { }
 	self.sharedItemList = { }
@@ -594,6 +599,8 @@ function main:LoadSettings(ignoreBuild)
 						}
 					end
 				end
+			elseif node.elem == "OffeneBuilds" then
+				karakterTabs:Vormerken(node)
 			elseif node.elem == "Misc" then
 				if node.attrib.language then
 					sprache:setzeSprache(node.attrib.language)
@@ -843,6 +850,10 @@ function main:SaveSettings()
 		disableScrollControlInteraction = tostring(self.disableScrollControlInteraction),
 		dpiScaleOverridePercent = tostring(self.dpiScaleOverridePercent),
 	} })
+	-- BuildSchmiede DE: offene Builds (Tabs) speichern
+	if karakterTabs.liste[1] then
+		t_insert(setXML, karakterTabs:Speicherdaten())
+	end
 	local res, errMsg = common.xml.SaveXMLFile(setXML, self.userPath.."Settings.xml")
 	if not res then
 		launch:ShowErrMsg("Error saving 'Settings.xml': %s", errMsg)
