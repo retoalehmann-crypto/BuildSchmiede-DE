@@ -549,7 +549,7 @@ tattoo;Tattoo
 # of Ghost Shrouds (if not maximum):;Anzahl Geisterschleier (falls nicht Maximum):
 # of Grasping Vines affecting enemy:;Anzahl rankender Ranken auf dem Gegner:
 # of Hits Suppressed Recently:;Anzahl kürzlich unterdrückter Treffer:
-# of Impales on enemy (if not maximum):;Anzahl Pfählungen auf dem Gegner (falls nicht Maximum):
+# of Impales on enemy (if not maximum):;Anzahl Aufspießungen auf dem Gegner (falls nicht Maximum):
 # of Inspiration Charges (if not maximum):;Anzahl Inspirationsladungen (falls nicht Maximum):
 # of Intensity:;Anzahl Intensität:
 # of Lunar Protection:;Anzahl Mondschutz:
@@ -1457,3 +1457,150 @@ your build:;dein Build:
 ^x7FB0E0%d gems are unknown to PoB (e.g. from a new league) and are skipped.;^x7FB0E0%d Gemmen sind PoB unbekannt (z. B. aus einer neuen Liga) und werden nicht verglichen.
 Menu: German;Menü: Deutsch
 Language changed, restarting...;Sprache geändert, Neustart läuft...
+# Teil 8: Kennwerte-Seitenleiste (Modules/BuildDisplayStats.lua)
+%Inc Armour from Tree;% erhöhte Rüstung durch Fertigkeitenbaum
+%Inc ES from Tree;% erhöhtes Energieschild durch Fertigkeitenbaum
+%Inc Evasion from Tree;% erhöhter Ausweichwert durch Fertigkeitenbaum
+%Inc Life from Tree;% erhöhtes Leben durch Fertigkeitenbaum
+%Inc Mana from Tree;% erhöhtes Mana durch Fertigkeitenbaum
+Activations per Brand;Aktivierungen pro Brand
+Active Minion Limit;Aktives Kreaturenlimit
+AoE Radius;Flächenradius
+Attachment Range;Anheftungsreichweite
+Attack Dodge Chance;Chance, Angriffen auszuweichen
+Attack Rate;Angriffsrate
+Attack/Cast Rate;Angriffs-/Zauberrate
+Average Burst Damage;Durchschnittlicher Stoßschaden
+Average Damage;Durchschnittlicher Schaden
+Average Dmg. inc. Ignite;Durchschnittlicher Schaden inkl. Entzündung
+Avg. Mines per Throw;Durchschn. Minen pro Wurf
+Avg. Traps per Throw;Durchschn. Fallen pro Wurf
+Block Chance;Blockchance
+Burning Ground DPS;DPS durch brennenden Boden
+Cast Rate;Zauberrate
+Cast Time;Zauberzeit
+Caustic Ground DPS;DPS durch ätzenden Boden
+Channel Time;Kanalisierungszeit
+Chaos Max Hit;Max. Chaos-Treffer
+Chaos Res. Over Max;Chaoswiderstand über Maximum
+Chaos Resistance;Chaoswiderstand
+Cold Max Hit;Max. Kältetreffer
+Cold Res. Over Max;Kältewiderstand über Maximum
+Cold Resistance;Kältewiderstand
+Combined Total Damage;Kombinierter Gesamtschaden
+Corrupting Blood DPS;DPS Verderbendes Blut
+Crit Chance;Kritische Trefferchance
+Crit Multiplier;Kritischer Multiplikator
+Culling DPS;Hinrichtungs-DPS
+Damage inc. Impale;Schaden inkl. Aufspießen
+Decay DPS;Verfall-DPS
+Devotion;Hingabe
+Dexterity;Geschicklichkeit
+Dexterity Required;Benötigte Geschicklichkeit
+ES Cost per second;Energieschildkosten pro Sekunde
+ES Leech/Gain per Hit;Energieschild-Raub/-gewinn pro Treffer
+ES Leech/On Hit Rate;Energieschild-Raubrate
+ES Recovery;Energieschild-Wiederherstellung
+ES Regen;Energieschild-Regeneration
+Effective Crit Chance;Effektive kritische Trefferchance
+Effective Trigger Rate;Effektive Auslösungsrate
+Elemental Max Hit;Max. Elementartreffer
+Enemy Life Equivalent;Äquivalentes Gegnerleben
+Energy Shield Cost;Energieschildkosten
+Evade Chance;Ausweichchance
+Evasion rating;Ausweichwert
+Fire Max Hit;Max. Feuertreffer
+Fire Res. Over Max;Feuerwiderstand über Maximum
+Fire Resistance;Feuerwiderstand
+Full Dot DPS;Vollständiger DoT-DPS
+Hit Chance;Trefferchance
+Hit Rate;Trefferrate
+Impale DPS;DPS durch Aufspießen
+Impale Damage;Schaden durch Aufspießen
+Intelligence;Intelligenz
+Intelligence Required;Benötigte Intelligenz
+Life Cost;Lebenskosten
+Life Cost per second;Lebenskosten pro Sekunde
+Life Leech/Gain per Hit;Lebensraub/-gewinn pro Treffer
+Life Leech/On Hit Rate;Lebensraubrate
+Life Recharge;Lebensaufladung
+Life Recoverable;Wiederherstellbares Leben
+Life Recovery;Lebenswiederherstellung
+Life Regen;Lebensregeneration
+Lightning Max Hit;Max. Blitztreffer
+Lightning Res. Over Max;Blitzwiderstand über Maximum
+Lightning Resistance;Blitzwiderstand
+MH Accuracy;Treffergenauigkeit Hauptwaffe
+Mana Cost;Manakosten
+Mana Cost per second;Manakosten pro Sekunde
+Mana Leech/Gain per Hit;Manaraub/-gewinn pro Treffer
+Mana Leech/On Hit Rate;Manaraubrate
+Mana Recovery;Mana-Wiederherstellung
+Mana Regen;Mana-Regeneration
+Max Eff. KF Attack Rate;Max. eff. KF-Angriffsrate
+Max Number of Seals;Max. Anzahl an Siegeln
+Melee Evade Chance;Nahkampf-Ausweichchance
+Mine Throwing Time;Minenwurfzeit
+Mirage Burning Ground DPS;Trugbild-DPS: brennender Boden
+Mirage Caustic Ground DPS;Trugbild-DPS: ätzender Boden
+Movement Speed Modifier;Bewegungstempo-Modifikator
+Net ES Recovery;Netto-Energieschild-Wiederherstellung
+Net Life Recovery;Netto-Leben-Wiederherstellung
+Net Mana Recovery;Netto-Mana-Wiederherstellung
+OH Accuracy;Treffergenauigkeit Nebenwaffe
+Omniscience;Allwissenheit
+Omniscience Required;Benötigte Allwissenheit
+Phys Max Hit;Max. physischer Treffer
+Phys. Damage Reduction;Physische Schadensminderung
+Projectile Evade Chance;Chance, Projektilen auszuweichen
+PvP Average Damage;PvP-Durchschnittsschaden
+PvP Average Hit;PvP-Durchschnittstreffer
+PvP Hit DPS;PvP-Treffer-DPS
+PvP Hit Taken;Eingesteckter PvP-Trefferschaden
+Rage;Wut
+Rage Cost;Wutkosten
+Rage Cost per second;Wutkosten pro Sekunde
+Rage Regen;Wutregeneration
+Recoverable ES;Wiederherstellbares Energieschild
+Reservation DPS;Reservierungs-DPS
+Seal Gain Frequency;Siegel-Aufladehäufigkeit
+Single Poison DPS;Schaden pro Sekunde durch einzelnes Gift
+Skill Cooldown;Fertigkeits-Abklingzeit
+Skill DPS;Fertigkeits-DPS
+Soul Cost;Seelenkosten
+Spell Block Chance;Zauber-Blockchance
+Spell Dodge Chance;Zauber-Ausweichchance
+Spell Suppression Chance;Zauber-Unterdrückungschance
+Strength;Stärke
+Strength Required;Benötigte Stärke
+Time to Gain Max Seals;Zeit bis maximale Siegel erreicht sind
+Total DPS inc. Bleed;Gesamt-DPS inkl. Bluten
+Total DPS inc. DoT;Gesamt-DPS inkl. DoT
+Total DPS inc. Ignite;Gesamt-DPS inkl. Entzündung
+Total DPS inc. Impale;Gesamt-DPS inkl. Aufspießen
+Total DPS inc. Poison;Gesamt-DPS inkl. Gift
+Total Damage per Bleed;Gesamtschaden pro Bluten
+Total Damage per Ignite;Gesamtschaden pro Entzündung
+Total Damage per Poison;Gesamtschaden pro Gift
+Total Degen;Gesamter Degenerationsschaden
+Total DoT DPS;Gesamter DoT-DPS
+Total Explode Chance;Gesamte Explosionschance
+Total Life;Maximales Leben
+Total Mana;Maximales Mana
+Total Mirage DPS;Gesamt-DPS Trugbild
+Total Net Recovery;Gesamte Nettoregenerierung
+Total Wisp DPS;Gesamt-DPS Irrlichte
+Totem Placement Time;Totem-Platzierungszeit
+Trap Cooldown;Fallen-Abklingzeit
+Trap Throwing Time;Fallenauswurfzeit
+Unreserved Life;Nicht reserviertes Leben
+Unreserved Mana;Nicht reserviertes Mana
+You do not have enough Accuracy for Precise Technique;Du hast nicht genug Treffergenauigkeit für Präzise Technik
+You do not meet the Dexterity requirement of ;Anforderung Geschicklichkeit nicht erfüllt: 
+You do not meet the Intelligence requirement of ;Anforderung Intelligenz nicht erfüllt: 
+You do not meet the Omniscience requirement of ;Anforderung Allwissenheit nicht erfüllt: 
+You do not meet the Strength requirement of ;Anforderung Stärke nicht erfüllt: 
+Your unreserved Life is below 1;Dein nicht reserviertes Leben liegt unter 1
+Your unreserved Mana is negative;Dein nicht reserviertes Mana ist negativ
+Immune;Immun
+Guard;Wächter
