@@ -136,6 +136,20 @@ function sprache:setzeSprache(wert)
 	return false
 end
 
+-- Menue-Sprache umschalten (BuildSchmiede DE, Issue #4)
+function sprache:wechseln()
+	self.aktiv = (self.aktiv == "de") and "en" or "de"
+	return self.aktiv
+end
+
+-- Beschriftung des Umschaltknopfs: zeigt die aktive Sprache
+function sprache:knopfText()
+	if self.aktiv == "de" then
+		return L("Menu: German")
+	end
+	return "Menu: English"
+end
+
 -- Schreibt alle in dieser Sitzung verwendeten, aber noch nicht uebersetzten
 -- Texte als sortierte Liste (Vorlage fuer neue Eintraege in de.csv).
 function sprache:fehlendeSchreiben(pfad)
