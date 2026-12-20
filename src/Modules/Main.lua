@@ -953,7 +953,7 @@ function main:OpenOptionsPopup(savedState)
 	drawSectionHeader("app", "Application options")
 
 	controls.connectionProtocol = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
-		{ label = "Auto", protocol = 0 },
+		{ label = L("Auto"), protocol = 0 },
 		{ label = "IPv4", protocol = 1 },
 		{ label = "IPv6", protocol = 2 },
 	}, function(index, value)
@@ -980,7 +980,7 @@ function main:OpenOptionsPopup(savedState)
 
 	nextRow()
 	controls.dpiScaleOverride = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 150, 18 }, {
-		{ label = "Use system default", percent = 0 },
+		{ label = L("Use system default"), percent = 0 },
 		{ label = "100%", percent = 100 },
 		{ label = "125%", percent = 125 },
 		{ label = "150%", percent = 150 },
@@ -1009,9 +1009,9 @@ function main:OpenOptionsPopup(savedState)
 
 	nextRow()
 	controls.nodePowerTheme = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
-		{ label = "Red & Blue", theme = "RED/BLUE" },
-		{ label = "Red & Green", theme = "RED/GREEN" },
-		{ label = "Green & Blue", theme = "GREEN/BLUE" },
+		{ label = L("Red & Blue"), theme = "RED/BLUE" },
+		{ label = L("Red & Green"), theme = "RED/GREEN" },
+		{ label = L("Green & Blue"), theme = "GREEN/BLUE" },
 	}, function(index, value)
 		self.nodePowerTheme = value.theme
 	end)

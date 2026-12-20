@@ -39,8 +39,8 @@ Sort by Name;Nach Name sortieren
 Sort by Class;Nach Klasse sortieren
 Sort by Last Edited;Nach zuletzt bearbeitet sortieren
 Sort by Level;Nach Stufe sortieren
-^7Enter the new name for this folder:;^7Gib den neuen Namen für diesen Ordner ein:
-^7Enter the new name for this build:;^7Gib den neuen Namen für diesen Build ein:
+Enter the new name for this folder:;Gib den neuen Namen für diesen Ordner ein:
+Enter the new name for this build:;Gib den neuen Namen für diesen Build ein:
 Copy Folder;Ordner kopieren
 Copy Build;Build kopieren
 Rename Folder;Ordner umbenennen
@@ -382,3 +382,128 @@ Shows comparisons in tooltips only for the slot you are currently placing the it
 This is for party play, to export support character, it enables the exporting of auras, curses and modifiers to the enemy;Für Gruppenspiel gedacht: exportiert den Support-Charakter und überträgt Auren, Flüche und Modifikatoren auf den Gegner.
 Update;Aktualisieren
 Import;Importieren
+# Formular-Beschriftungen (label = "...") in Skills-, Items- und Hauptfenstern
+<No skills added yet>;<Noch keine Fertigkeiten hinzugefügt>
+Beastcraft;Bestienhandwerk
+Crafting Bench;Handwerksbank
+Creating link...;Link wird erstellt...
+Custom;Eigenes
+Default;Standard
+Delve Drop-restricted;Nur in Delve erhältlich
+Essence;Essenz
+Fossil;Fossil
+Green & Blue;Grün & Blau
+Hide Color Codes;Farbcodes ausblenden
+Incursion Drop-restricted;Nur in Incursion erhältlich
+No available variants;Keine Varianten verfügbar
+Prefix;Präfix
+Red & Blue;Rot & Blau
+Red & Green;Rot & Grün
+Socket #;Fassung #
+Sort By Last Edited;Nach letzter Änderung sortieren
+Sort By Name;Nach Name sortieren
+Suffix;Suffix
+Use system default;Systemeinstellung verwenden
+Veiled;Verhüllt
+Shared items:;Geteilte Gegenstände:
+[Retained] ;[Behalten] 
+# Fertigkeitenbaum (TreeTab, PassiveSpecListControl, PassiveTreeView)
+Compare:;Vergleichen:
+Convert;Umwandeln
+Copy + Convert;Kopieren + Umwandeln
+Delete Tree;Baum löschen
+Enter name for this passive tree:;Name für diesen Fertigkeitenbaum eingeben:
+Enter passive tree link:;Fertigkeitenbaum-Link eingeben:
+Export Tree;Baum exportieren
+Failed to get PoEURL link. Try again later.;PoEURL-Link nicht erreichbar. Versuche es später erneut.
+Find Timeless Jewel;Immerwährendes Juwel suchen
+Find a Timeless Jewel;Ein immerwährendes Juwel suchen
+Import Tree;Baum importieren
+Manage Passive Trees;Fertigkeitenbäume verwalten
+Open Next Trade URL;Nächste Handels-URL öffnen
+Open Trade URL;Handels-URL öffnen
+Passive tree link:;Fertigkeitenbaum-Link:
+PoEURL Shortener;PoEURL-Kurzlink
+Remove All Tattoos;Alle Tattoos entfernen
+Replace Modifier of Node;Modifikator des Knotens ersetzen
+Reset Node;Knoten zurücksetzen
+Reset Tree;Baum zurücksetzen
+Reset Tree/Tattoos;Baum/Tattoos zurücksetzen
+Resolving PoEURL link...;PoEURL-Link wird aufgelöst...
+Show Legacy Tattoos:;Alte Tattoos anzeigen:
+Show Node Power:;Knotenstärke anzeigen:
+Shrink with PoEURL;Mit PoEURL verkürzen
+Shrinking...;Wird verkürzt...
+Sort by ;Sortiere nach 
+The build you are trying to load uses an unrecognised version of the passive skill tree.\nYou may need to update the program before loading this build.;Der Build verwendet eine unbekannte Version des Fertigkeitenbaums.\nAktualisiere das Programm, bevor du ihn lädst.
+Tip: To reach this node by a different path, hold Shift, then trace the path and click this node;Tipp: Um diesen Knoten über einen anderen Weg zu erreichen, halte Umschalt gedrückt, ziehe den Weg und klicke auf den Knoten.
+Tree Converted;Baum umgewandelt
+Unknown Passive Tree Version;Unbekannte Fertigkeitenbaum-Version
+Error fetching league list, default league will be used\n;Ligeliste konnte nicht geladen werden, die Standard-Liga wird verwendet.\n
+Fallback Nodes;Ersatzknoten
+A jewel already in that socket is replaced.;Ein bereits in dieser Fassung sitzendes Juwel wird ersetzt.
+After selecting a row You can also shift+click on another row to select a range of rows to search.;Nach Auswahl einer Zeile kannst du mit Umschalt+Klick auf eine weitere Zeile einen Bereich auswählen.
+Any manual changes made to your fallback nodes are lost when you click the generate button, as it completely replaces them.;Manuelle Änderungen an den Ersatzknoten gehen verloren, wenn du „Erzeugen“ klickst, weil die Liste vollständig ersetzt wird.
+Available Mastery node options are:;Verfügbare Optionen für Mastery-Knoten:
+Click this button to generate new fallback node weights, replacing your old ones.;Klicke hier, um neue Gewichte für Ersatzknoten zu erzeugen und die alten zu ersetzen.
+Click to generate and open a trade URL for searching for jewels in this list.;Klicke hier, um eine Handels-URL zu erzeugen und zu öffnen, mit der du Juwelen aus dieser Liste suchst.
+Conqueror:;Eroberer:
+Desired Nodes;Gewünschte Knoten
+Devotion modifiers:;Hingabe-Modifikatoren:
+Double clicking a result also equips the jewel in its jewel socket.;Ein Doppelklick auf ein Ergebnis setzt das Juwel auch in seine Fassung ein.
+Enable this option to exclude nodes that you do not have allocated on your active passive skill tree.;Aktiviere diese Option, um Knoten auszuschließen, die du in deinem aktiven Fertigkeitenbaum nicht belegt hast.
+Enter name for this passive tree:;Name für diesen Fertigkeitenbaum eingeben:
+Fallback Nodes;Ersatzknoten
+Fallback Weight Mode:;Modus für Ersatz-Gewichte:
+Fallback node weights are only used when no matching entry exists in the desired nodes list, allowing you to override or disable specific automatic weights.;Ersatz-Gewichte werden nur verwendet, wenn kein passender Eintrag in der Liste der gewünschten Knoten steht. So kannst du einzelne automatische Gewichte überschreiben oder abschalten.
+Fallback node weights typically contain automatically generated stat weights based on your current build.;Ersatz-Gewichte enthalten meist automatisch erzeugte Gewichtungen der Werte, die auf deinem aktuellen Build beruhen.
+Filter Nodes:;Knoten filtern:
+For nodes with multiple stats this slider controls the weight of the first stat listed.;Bei Knoten mit mehreren Werten legt dieser Schieberegler das Gewicht des zuerst genannten Werts fest.
+For nodes with multiple stats this slider controls the weight of the second stat listed.;Bei Knoten mit mehreren Werten legt dieser Schieberegler das Gewicht des zweitgenannten Werts fest.
+Jewel Socket:;Juwelenfassung:
+Jewel Type:;Juwelenart:
+League:;Liga:
+Minimum Node Weight:;Minimales Knotengewicht:
+Modifier:;Modifikator:
+Node Distance:;Knotenabstand:
+Optional: Only show results where total weight meets or exceeds this value.;Optional: Zeigt nur Ergebnisse, deren Gesamtgewicht diesen Wert erreicht oder übersteigt.
+Paste the URL in a web browser to search.;Füge die URL in einen Webbrowser ein, um zu suchen.
+Primary Node Weight:;Primäres Knotengewicht:
+Protect allocated nodes from changing:;Belegte Knoten vor Änderungen schützen:
+Realm:;Realm:
+Required;Benötigt
+Required ascendancy outcome:;Benötigtes Aufstiegsergebnis:
+Search Maximum Amount:;Maximale Trefferzahl:
+Search for Node:;Nach Knoten suchen:
+Secondary Node Weight:;Sekundäres Knotengewicht:
+Seeds that do not meet the minimum weight threshold for a desired node are excluded from the search results.;Samen, die das minimale Gewicht eines gewünschten Knotens nicht erreichen, werden aus den Suchergebnissen entfernt.
+Socket Jewel:;Juwel einsetzen:
+The socket must be allocated on your current tree\; if it isn't, the jewel is only added to your item list.;Die Fassung muss in deinem aktuellen Baum belegt sein. Ist sie es nicht, wird das Juwel nur deiner Gegenstandsliste hinzugefügt.
+This can be useful if you're never going to path towards those excluded nodes and don't care what happens to them.;Das ist nützlich, wenn du nie zu den ausgeschlossenen Knoten hinlaufen wirst und dir egal ist, was mit ihnen passiert.
+This contains a list of your desired nodes along with their primary, secondary, and minimum weights.;Enthält die Liste deiner gewünschten Knoten mit primärem, sekundärem und minimalem Gewicht.
+This contains a list of your fallback nodes along with their primary, secondary, and minimum weights.;Enthält die Liste deiner Ersatzknoten mit primärem, sekundärem und minimalem Gewicht.
+This controls the maximum amount of points that need to be spent to grab a node before its filtered out;Legt fest, wie viele Punkte höchstens nötig sein dürfen, um einen Knoten zu erreichen, bevor er herausgefiltert wird.
+This is an older tree version, which may not be fully compatible with the current game version.;Das ist eine ältere Baumversion, die mit der aktuellen Spielversion möglicherweise nicht vollständig kompatibel ist.
+This list can be updated manually or by selecting the node you want to update via the search dropdown list and then moving the node weight sliders.;Die Liste lässt sich von Hand ändern, oder du wählst den Knoten über die Suchliste aus und verschiebst die Gewichtsregler.
+This slider controls the weight of the following stat:;Dieser Schieberegler legt das Gewicht des folgenden Werts fest:
+Total Minimum Weight:;Minimales Gesamtgewicht:
+Version:;Version:
+Warning: resetting your passive tree or removing all tattoos cannot be undone.\n;Achtung: Fertigkeitenbaum zurücksetzen oder alle Tattoos entfernen lässt sich nicht rückgängig machen.\n
+You can click to select a row so that search begins from there.;Klicke auf eine Zeile, damit die Suche dort beginnt.
+Secondary Node Weight:;Sekundäres Knotengewicht:
+By default, this tool only searches for 4 or 10 (depending on conqueror) seeds at once to preserve sorting.\nThis option searches up to 180 or 60 seeds at once if you don't care about the sorting.;Standardmäßig sucht dieses Werkzeug wegen der Sortierung nur nach 4 oder 10 Samen gleichzeitig (je nach Eroberer).\nMit dieser Option sucht es nach bis zu 180 oder 60 Samen, wenn dir die Sortierung egal ist.
+Reset;Zurücksetzen
+Class: ;Klasse: 
+Ascendancy: ;Aufstieg: 
+Points used: ;Verwendete Punkte: 
+Jewel sockets: ;Juwelenfassungen: 
+Convert to ;Umwandeln in 
+Convert all trees to ;Alle Bäume umwandeln in 
+Convert to Version %s;In Version %s umwandeln
+Convert all to Version %s;Alle Bäume in Version %s umwandeln
+Convert will replace all trees that are not Version %s.\nThis action cannot be undone.\n;Umwandeln ersetzt alle Bäume, die nicht Version %s sind.\nDas lässt sich nicht rückgängig machen.\n
+Minimum value: ;Minimalwert: 
+Maximum value: ;Maximalwert: 
+Tip: Right click to edit the %s for this node;Tipp: Rechtsklick, um %s dieses Knotens zu bearbeiten
+runegraft;Runenveredelung
+tattoo;Tattoo

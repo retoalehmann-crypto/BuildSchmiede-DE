@@ -95,7 +95,7 @@ local function isAnointable(item)
 end
 
 local function buildModSortList()
-	local sortList = { { label = "Default", stat = nil } }
+	local sortList = { { label = L("Default"), stat = nil } }
 	local sortStats = { }
 	for _, entry in ipairs(data.powerStatList) do
 		if entry.stat and not entry.ignoreForNodes then
@@ -679,7 +679,7 @@ holding Shift will put it in the second.]]))
 	end
 
 	local sortingOptions = {
-		{ stat = nil, label = "Default" }
+		{ stat = nil, label = L("Default") }
 	}
 	for _, option in ipairs(data.powerStatList) do
 		if not option.ignoreForItems and option.label ~= "Name" then
@@ -1803,7 +1803,7 @@ function ItemsTabClass:UpdateSockets()
 		self.lastSlot = self.slots["Leg"]
 	end
 	for index, nodeId in ipairs(activeSocketList) do
-		self.sockets[nodeId].label = "Socket #"..index
+		self.sockets[nodeId].label = L("Socket #")..index
 		self.lastSlot = self.sockets[nodeId]
 	end
 end
@@ -2147,7 +2147,7 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 			end
 			if #list == 0 then
 				t_insert(list, {
-					label = "No available variants",
+					label = L("No available variants"),
 				})
 			end
 			control.list = list
@@ -2431,7 +2431,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 		end
 		-- cluster jewel mods retained after changing the cluster type
 		if retainedAffixes[modId] and item.clusterJewel then
-			lastSeries.label = "^8[Retained] " .. lastSeries.label
+			lastSeries.label = L("^8[Retained] ") .. lastSeries.label
 		end
 		t_insert(lastSeries.modList, modId)
 		if #lastSeries.modList == 2 then
@@ -3352,7 +3352,7 @@ function ItemsTabClass:CorruptDisplayItem()
 		local selfMod = control.selIndex and control.selIndex > 1 and control.list[control.selIndex].mod
 		local otherMod = other and other.selIndex and other.selIndex > 1 and other.list[other.selIndex].mod
 		wipeTable(control.list)
-		t_insert(control.list, { label = "None" })
+		t_insert(control.list, { label = L("None") })
 		for _, entry in ipairs(implicitList[modType]) do
 			local mod = entry.mod
 			if not otherMod or mod.group ~= otherMod.group then
@@ -3376,7 +3376,7 @@ function ItemsTabClass:CorruptDisplayItem()
 			---@type DropDownControl
 			local control = controls[string.format("implicit%d", i)]
 			wipeTable(control.list)
-			t_insert(control.list, { label = "None" })
+			t_insert(control.list, { label = L("None") })
 			for _, entry in ipairs(implicitList[modType]) do
 				local mod = entry.mod
 				if not selectedGroups[mod.group] or selectedGroups[mod.group].idx == i then
@@ -3924,24 +3924,24 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 	end
 	if self.displayItem.type ~= "Tincture" and self.displayItem.type ~= "Graft" then
 		if self.displayItem.type ~= "Jewel" then
-			t_insert(sourceList, { label = "Crafting Bench", sourceId = "MASTER" })
+			t_insert(sourceList, { label = L("Crafting Bench"), sourceId = "MASTER" })
 		end
 		if self.displayItem.type ~= "Jewel" and self.displayItem.type ~= "Flask" and self.displayItem.type ~= "Graft" then
-			t_insert(sourceList, { label = "Essence", sourceId = "ESSENCE" })
-			t_insert(sourceList, { label = "Veiled", sourceId = "VEILED"})
-			t_insert(sourceList, { label = "Beastcraft", sourceId = "BEASTCRAFT" })
+			t_insert(sourceList, { label = L("Essence"), sourceId = "ESSENCE" })
+			t_insert(sourceList, { label = L("Veiled"), sourceId = "VEILED"})
+			t_insert(sourceList, { label = L("Beastcraft"), sourceId = "BEASTCRAFT" })
 		end
 		if self.displayItem.type == "Helmet" or self.displayItem.type == "Body Armour" or self.displayItem.type == "Gloves" or self.displayItem.type == "Boots" then
 			t_insert(sourceList, { label = "Necropolis", sourceId = "NECROPOLIS"})
 		end
 		if not self.displayItem.clusterJewel and self.displayItem.type ~= "Flask" and self.displayItem.type ~= "Graft" then
-			t_insert(sourceList, { label = "Fossil", sourceId = "FOSSIL" })
-			t_insert(sourceList, { label = "Delve Drop-restricted", sourceId = "DELVE" })
-			t_insert(sourceList, { label = "Incursion Drop-restricted", sourceId = "INCURSION" })
+			t_insert(sourceList, { label = L("Fossil"), sourceId = "FOSSIL" })
+			t_insert(sourceList, { label = L("Delve Drop-restricted"), sourceId = "DELVE" })
+			t_insert(sourceList, { label = L("Incursion Drop-restricted"), sourceId = "INCURSION" })
 		end
 		if not self.displayItem.crafted then
-			t_insert(sourceList, { label = "Prefix", sourceId = "PREFIX" })
-			t_insert(sourceList, { label = "Suffix", sourceId = "SUFFIX" })
+			t_insert(sourceList, { label = L("Prefix"), sourceId = "PREFIX" })
+			t_insert(sourceList, { label = L("Suffix"), sourceId = "SUFFIX" })
 		end
 	end
 	if self.displayItem.rareLikeUnique then
@@ -3969,7 +3969,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			i = i + 1
 		end
 	end
-	t_insert(sourceList, { label = "Custom", sourceId = "CUSTOM" })
+	t_insert(sourceList, { label = L("Custom"), sourceId = "CUSTOM" })
 	buildMods(sourceList[1].sourceId)
 	local function addModifier()
 		local item = new("Item"):Item(self.displayItem:BuildRaw())
