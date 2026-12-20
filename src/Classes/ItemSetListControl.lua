@@ -12,25 +12,25 @@ function ItemSetListClass:ItemSetListControl(anchor, rect, itemsTab)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, itemsTab.itemSetOrderList)
 	self.itemsTab = itemsTab
 	self.itemSetService = new("ItemSetService"):ItemSetService(itemsTab)
-	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, "Copy", function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, L("Copy"), function()
 		self:CopyItemSet(self.selValue)
 	end)
 	self.controls.copy.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {4, 0, 60, 18}, "Delete", function()
+	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {4, 0, 60, 18}, L("Delete"), function()
 		self:OnSelDelete(self.selIndex, self.selValue)
 	end)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, "Rename", function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, L("Rename"), function()
 		self:RenameItemSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.new = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.rename,"LEFT"}, {-4, 0, 60, 18}, "New", function()
+	self.controls.new = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.rename,"LEFT"}, {-4, 0, 60, 18}, L("New"), function()
 		self:CreateItemSet()
 	end)
 	return self
@@ -38,53 +38,53 @@ end
 
 function ItemSetListClass:CreateItemSet()
 	local controls = {}
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7Enter name for new item set:")
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, L("^7Enter name for new item set:"))
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 350, 20}, "New Item Set", nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
-	controls.save = new("ButtonControl"):ButtonControl(nil, {-45, 70, 80, 20}, "Save", function()
+	controls.save = new("ButtonControl"):ButtonControl(nil, {-45, 70, 80, 20}, L("Save"), function()
 		self.itemSetService:NewItemSet(controls.edit.buf)
 		main:ClosePopup()
 	end)
 	controls.save.enabled = false
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, L("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, "Create Item Set", controls, "save", "edit", "cancel")
+	main:OpenPopup(370, 100, L("Create Item Set"), controls, "save", "edit", "cancel")
 end
 
 function ItemSetListClass:CopyItemSet(selValue)
 	local itemSet = self.itemsTab.itemSets[selValue]
 	local controls = {}
-	controls.label = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7Enter name for this item set:")
+	controls.label = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, L("^7Enter name for this item set:"))
 	controls.edit = new("EditControl"):EditControl(nil, { 0, 40, 350, 20 }, itemSet.title or "Default", nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
-	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 70, 80, 20 }, "Save", function()
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 70, 80, 20 }, L("Save"), function()
 		self.itemSetService:CopyItemSet(selValue, controls.edit.buf)
 		main:ClosePopup()
 	end)
 	controls.save.enabled = false
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 70, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 70, 80, 20 }, L("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, "Copy Item Set", controls, "save", "edit", "cancel")
+	main:OpenPopup(370, 100, L("Copy Item Set"), controls, "save", "edit", "cancel")
 end
 
 function ItemSetListClass:RenameItemSet(selValue)
 	local itemSet = self.itemsTab.itemSets[selValue]
 	local controls = {}
 	local setName = itemSet.title or "Default"
-	controls.label = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7Enter name for this item set:")
+	controls.label = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, L("^7Enter name for this item set:"))
 	controls.edit = new("EditControl"):EditControl(nil, { 0, 40, 350, 20 }, setName, nil, nil, 100, function(buf)
 		controls.save.enabled = buf:match("%S")
 	end)
-	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 70, 80, 20 }, "Save", function()
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, 70, 80, 20 }, L("Save"), function()
 		self.itemSetService:RenameItemSet(selValue, controls.edit.buf)
 		main:ClosePopup()
 	end)
 	controls.save.enabled = false
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 70, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 70, 80, 20 }, L("Cancel"), function()
 		main:ClosePopup()
 	end)
 	main:OpenPopup(370, 100, setName and "Rename Item Set" or "Set Name", controls, "save", "edit", "cancel")
@@ -140,9 +140,9 @@ end
 function ItemSetListClass:OnSelDelete(index, itemSetId)
 	local itemSet = self.itemsTab.itemSets[itemSetId]
 	if #self.list > 1 then
-		main:OpenConfirmPopup("Delete Item Set",
+		main:OpenConfirmPopup(L("Delete Item Set"),
 			"Are you sure you want to delete '" ..
-			(itemSet.title or "Default") .. "'?\nThis will not delete any items used by the set.", "Delete", function()
+			(itemSet.title or "Default") .. "'?\nThis will not delete any items used by the set.", L("Delete"), function()
 				self.itemSetService:DeleteItemSet(itemSetId, index)
 				self.selIndex = nil
 				self.selValue = nil

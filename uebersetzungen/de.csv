@@ -170,7 +170,7 @@ To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-or
 multi-hit projectiles (e.g. ball-lightning), traps, mines.;Projektile, die mehrfach treffen (z. B. Kugelblitz), Fallen und Minen.
 Note: this group is disabled because it is socketed in the inactive weapon set.;Hinweis: Diese Gruppe ist deaktiviert, weil sie in der inaktiven Waffenhand eingefasst ist.
 Source: ;Quelle: 
-Custom Modifiers;Eigene Modifikationen
+Custom Modifiers;Eigene Modifikatoren
 Active Skill #%d:;Aktive Fertigkeit Nr. %d:
 Active Skill #%d's Main Minion Skill:;Haupt-Kreaturfertigkeit von Fertigkeit Nr. %d:
 Inactive Gems:;Inaktive Gemmen:
@@ -178,3 +178,76 @@ Delete Socket Group;Fertigkeitsgruppe löschen
 This socket group cannot be deleted as it is created by an equipped item.;Diese Fertigkeitsgruppe kann nicht gelöscht werden, weil sie durch einen ausgerüsteten Gegenstand entsteht.
 Are you sure you want to delete '%s'?;Soll '%s' wirklich gelöscht werden?
 Delete Skill Set;Skill-Set löschen
+
+# Reiter Gegenstaende (Knopfleiste und Menues)
+Add;Hinzufügen
+Add Crucible Modifier to Item;Crucible-Modifikator zum Gegenstand hinzufügen
+Add Crucible mod...;Crucible-Mod. hinzufügen...
+Add Implicit...;Implizite Modifikatoren hinzufügen...
+Add Modifier to Item;Modifikator zum Gegenstand hinzufügen
+Add modifier...;Modifikator hinzufügen...
+All skills:;Alle Fertigkeiten:
+Anoint 2...;Salben 2...
+Anoint 3...;Salben 3...
+Anoint 4...;Salben 4...
+Anoint Item;Amulett salben
+Anoint...;Salben...
+Are you sure you want to delete all items in this build?;Sollen wirklich alle Gegenstände in diesem Build gelöscht werden?
+Base:;Basis:
+Buy similar;Ähnliche kaufen
+Change Enchantment 2...;Verzauberung 2 ändern...
+Change Enchantment...;Verzauberung ändern...
+Check that the item's title and base name are in the correct format.;Prüfe, dass Titel und Basisname des Gegenstands im richtigen Format sind.
+Copy Item Set;Item-Set kopieren
+Corrupt;Verderben
+Corrupt Item;Gegenstand verderben
+Corrupt...;Verderben...
+Craft Item;Gegenstand herstellen
+Craft item...;Gegenstand herstellen...
+Create;Erstellen
+Create Item Set;Item-Set erstellen
+Create custom...;Eigenes erstellen...
+Del All;Alle lösch.
+Del Unused;Ungenutzte lösch.
+Delete Item;Gegenstand löschen
+Delete Item Set;Item-Set löschen
+Edit...;Bearbeiten...
+Enchant;Verzaubern
+Enchant Item;Gegenstand verzaubern
+For Normal and Magic items, the base name must be somewhere in the first line. E.g.:;Bei normalen und magischen Gegenständen muss der Basisname in der ersten Zeile stehen, z. B.:
+For Rare and Unique items, the first 2 lines must be the title and base name. E.g.:;Bei seltenen und einzigartigen Gegenständen müssen die ersten 2 Zeilen Titel und Basisname sein, z. B.:
+Implicits;Implizite Modifikatoren
+Manage Item Sets;Item-Sets verwalten
+Rarity:;Seltenheit:
+Remove;Entfernen
+Roll Ranges;Wertebereiche
+Sort;Sortieren
+The item is invalid.;Der Gegenstand ist ungültig.
+Trade for these items;Angebote für diese Gegenstände
+Type:;Typ:
+
+# Reiter Gegenstaende (Hinweise und Tooltips)
+Added Passives:;Hinzugefügte Passiven:
+Contains searches from the official trading site to help find;Enthält Suchen vom offiziellen Handelsmarkt, um
+similar or better items for this build;ähnliche oder bessere Gegenstände für diesen Build zu finden
+Double-click an item from one of the lists,\nor copy and paste an item from in game\n(hover over the item and Ctrl+C) to view or edit\nthe item and add it to your build. You can\nalso clone an item within Path of Building by\ncopying and pasting it with Ctrl+C and Ctrl+V.\n\nYou can Control + Click an item to equip it, or\ndrag it onto the slot.  This will also add it to\nyour build if it's from the unique/template list.\nIf there's 2 slots an item can go in,\nholding Shift will put it in the second.;Doppelklicke auf einen Gegenstand aus einer der Listen\noder füge einen Gegenstand aus dem Spiel ein\n(fahre über ihn und drücke Strg+C), um ihn anzusehen,\nzu bearbeiten und deinem Build hinzuzufügen.\nGegenstände kannst du auch innerhalb von Path of Building\nmit Strg+C und Strg+V kopieren und einfügen.\n\nMit Strg + Klick rüstest du einen Gegenstand aus, oder\ndu ziehst ihn auf den Platz. Das fügt ihn deinem Build\nauch hinzu, wenn er aus der Liste der Einzigartigen oder Vorlagen stammt.\nPasst ein Gegenstand in 2 Plätze, kommt er bei gedrückter Umschalttaste in den zweiten.
+Effective flask stats:;Effektive Flaschenwerte:
+Effective tincture stats:;Effektive Tinkturenwerte:
+Enchantment:;Verzauberung:
+Enter name for new item set:;Neuer Name für das neue Item-Set:
+Enter name for this item set:;Neuer Name für dieses Item-Set:
+Equipped items:;Ausgerüstete Gegenstände:
+Import from:;Importieren aus:
+Item set:;Item-Set:
+Modifier sorting:;Sortierung nach Modifikator:
+Modifier:;Modifikator:
+Notable positions (relative to entrance):;Positionen der bedeutenden Fertigkeiten (relativ zum Eingang):
+Passive tree:;Fertigkeitsbaum:
+Remove;Entfernen
+Skill:;Fertigkeit:
+Sort by:;Sortieren nach:
+This Items Implicits Cannot Be Changed;Die impliziten Modifikatoren dieses Gegenstands können nicht geändert werden
+Weapon Set:;Waffen-Set:
+Wickerman:;Wickerman:
+Source:;Quelle:
+Source: ;Quelle: 

@@ -1,0 +1,10 @@
+# Dateien, deren Oberflaechentexte vollstaendig durch L() laufen (Issue #3)
+src/Classes/SkillsTab.lua
+src/Classes/SkillListControl.lua
+src/Classes/SkillSetListControl.lua
+src/Classes/GemSelectControl.lua
+src/Classes/ItemsTab.lua
+src/Classes/ItemListControl.lua
+src/Classes/ItemSetListControl.lua
+src/Classes/SharedItemListControl.lua
+src/Classes/SharedItemSetListControl.lua
