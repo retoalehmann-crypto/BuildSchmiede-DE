@@ -37,6 +37,10 @@ UI_FUNKTIONEN = {
     "DrawStringWidth": {3}, # DrawStringWidth(groesse, schrift, text)
 }
 
+# Tabellenfelder in Formular- und Steuertabellen, z. B.
+#   { type = "Label", label = "..." }  oder  NewSection(..., { label = "..." })
+TABELLEN_FELDER = {"label"}
+
 # Symbole und reine Formatierung ohne Uebersetzungsbedarf
 IGNORIEREN = {
     "^7", "^7 ", "^9", "^8", "", " ", "...", "…", "+", "-", "x", "=", "?", "i",
@@ -136,6 +140,14 @@ def analyse(pfad):
         zeilenstarts.append(m.start() + 1)
     toks = tokenize(text)
     treffer = []
+    for i in range(len(toks) - 2):
+        if toks[i][0] == "id" and toks[i][1] in TABELLEN_FELDER \
+                and toks[i + 1][:2] == ("sym", "=") and toks[i + 2][0] == "string":
+            wert = toks[i + 2][1]
+            if wert not in IGNORIEREN and re.search(r"[A-Za-zÄÖÜäöüß]", wert):
+                _, _, pos, ende = toks[i + 2]
+                zeile = max(n for n, s in enumerate(zeilenstarts, 1) if s <= pos)
+                treffer.append((zeile, toks[i][1], 1, wert, pos, ende))
     for fn, args in aufrufe(toks):
         if fn not in UI_FUNKTIONEN:
             continue

@@ -302,7 +302,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.buildFlag = true
 	end)
 	self.controls.secondaryAscendDrop = new("DropDownControl"):DropDownControl({"LEFT",self.controls.ascendDrop,"RIGHT"}, {4, 0, 160, 20}, {
-		{ label = "None", ascendClassId = 0 },
+		{ label = L("None"), ascendClassId = 0 },
 	}, function(index, value)
 		if not value or not self.spec then
 			return
@@ -1308,7 +1308,7 @@ function buildMode:UpdateSecondaryAscendancyDropdown(forceListUpdate)
 		or self.secondaryAscendDropLegacySelection ~= selectedLegacyAscendancy
 	then
 		local entries = {
-			{ label = "None", ascendClassId = 0 },
+			{ label = L("None"), ascendClassId = 0 },
 		}
 		if altAscendancies then
 			local sortable = { }
@@ -1684,8 +1684,8 @@ function buildMode:OpenSaveAsPopup()
 	end
 
 	controls.buildSortMode = new("DropDownControl"):DropDownControl({ "TOPRIGHT", nil, "TOPRIGHT" }, { -10, 70, 120, 18 }, {
-		{ label = "Sort By Name", mode = "NAME" },
-		{ label = "Sort By Last Edited", mode = "EDITED" },
+		{ label = L("Sort By Name"), mode = "NAME" },
+		{ label = L("Sort By Last Edited"), mode = "EDITED" },
 	}, function(index, value)
 		self.saveAsSortMode = value.mode
 		controls.folder.sortMode = value.mode
@@ -2107,7 +2107,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
   controls.mainSocketGroup:CheckDroppedWidth(true)
 	if controls.warnings then controls.warnings.shown = #controls.warnings.lines > 0 end
 	if #controls.mainSocketGroup.list == 0 then
-		controls.mainSocketGroup.list[1] = { val = 1, label = "<No skills added yet>" }
+		controls.mainSocketGroup.list[1] = { val = 1, label = L("<No skills added yet>") }
 		controls.mainSkill.shown = false
 		controls.mainSkillPart.shown = false
 		controls.mainSkillMineCount.shown = false

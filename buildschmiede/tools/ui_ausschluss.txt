@@ -12,3 +12,69 @@ X
 # Sortierbuchstaben der Gem-Tabelle (Support/Active)
 S
 A
+# Platformen, Protokollnamen, Liga-Namen, Slotnamen (Datenwerte)
+Ring 1
+Ring 2
+Ring 3
+Xbox
+Sony
+PC
+IPv4
+IPv6
+HTTP
+SOCKS
+SOCKS5H
+Necropolis
+Akoya (Chainbreaker)
+All Sockets
+Amanamu (The Loyal Few)
+Any
+Area Damage
+Asenath (Dance with Death)
+Avarius (Power of Purpose)
+Balbala (The Traitor)
+Baleful Dominion
+Brand Damage
+Brutal Restraint
+Cadiro (Supreme Decadence)
+Caspiro (Supreme Ostentation)
+Channelling Damage
+Defences from Shield
+Destructive Aspiration
+Dominus (Inner Conviction)
+Doryani (Corrupted Soul)
+Duration of Curses
+Effect of non-Damaging Ailments
+Elegant Hubris
+Elemental Ailment Duration
+Elemental Damage
+Elemental Resistances
+Extinguishing Grasp
+Festering Vengeance
+Glorious Vanity
+Heroic Tragedy
+Kaom (Strength of Blood)
+Kurgal (Reconstructed Essence)
+Lethal Pride
+Mana Cost (legacy)
+Mana Cost Efficiency
+Mana Regen
+Maxarius (Transcendence)
+Mazcotl (Immortal Ambition)
+Medved (The Unbreaking Circle)
+Militant Faith
+Minion Attack and Cast Speed
+Minions Accuracy Rating
+Nasima (Second Sight)
+Non-Curse Aura Effect
+Rakiata (Tempered by War)
+Reclaimed Malevolence
+Tecrod (Overwhelming Hate)
+Totem Damage
+Total 
+Uhtred (Celestial Mathematics)
+Ulaman (Weighted Exchange)
+Victario (Supreme Grandstanding)
+Vorana (Black Scythe Training)
+Xibaqua (Divine Flesh)
+Zorath

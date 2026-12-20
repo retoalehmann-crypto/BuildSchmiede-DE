@@ -488,7 +488,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 										build.buildFlag = true
 									else
 										-- Tree has points but isn't connected to target class
-										main:OpenConfirmPopup("Class Change", "Changing class to "..targetBaseClass.name.." will reset your passive tree.\nThis can be avoided by connecting one of the "..targetBaseClass.name.." starting nodes to your tree.", "Continue", function()
+										main:OpenConfirmPopup(L("Class Change"), "Changing class to "..targetBaseClass.name.." will reset your passive tree.\nThis can be avoided by connecting one of the "..targetBaseClass.name.." starting nodes to your tree.", L("Continue"), function()
 											spec:SelectClass(targetBaseClassId)
 											spec:SelectAscendClass(targetAscendClassId)
 											allocateClickedAscendancy()
@@ -1611,7 +1611,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, returnEarly)
 	local isRunegraft = mNode.overrideType == "AlternateMastery"
 	if mNode.sd[1] and mNode.allMasteryOptions and not isRunegraft then
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(14, "^7Available Mastery node options are:")
+		tooltip:AddLine(14, L("^7Available Mastery node options are:"))
 		tooltip:AddLine(6, "")
 		local lineCount = 0
 		for n, effect in ipairs(mNode.masteryEffects) do
@@ -1690,8 +1690,8 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, returnEarly)
 			and not node.expansionSkill
 	then
 		tooltip:AddSeparator(14)
-		local nodeEditType = (node.type == "Mastery") and "runegraft" or "tattoo"
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click to edit the " .. nodeEditType .. " for this node")
+		local nodeEditType = L((node.type == "Mastery") and "runegraft" or "tattoo")
+		tooltip:AddLine(14, colorCodes.TIP..L("Tip: Right click to edit the %s for this node", nodeEditType))
 	end
 
 	-- Mod differences
@@ -1759,7 +1759,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, returnEarly)
 			tooltip:AddLine(14, colorCodes.TIP)
 			if #node.path > 1 then
 				-- Handy hint!
-				tooltip:AddLine(14, "Tip: To reach this node by a different path, hold Shift, then trace the path and click this node")
+				tooltip:AddLine(14, L("Tip: To reach this node by a different path, hold Shift, then trace the path and click this node"))
 			end
 		end
 	end

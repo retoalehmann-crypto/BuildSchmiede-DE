@@ -542,9 +542,9 @@ function ImportTabClass:ImportTab(build)
 		local subScriptId = buildSites.UploadBuild(self.controls.generateCodeOut.buf, exportWebsite)
 		if subScriptId then
 			self.controls.generateCodeOut:SetText("")
-			self.controls.generateCodeByLink.label = "Creating link..."
+			self.controls.generateCodeByLink.label = L("Creating link...")
 			launch:RegisterSubScript(subScriptId, function(pasteLink, errMsg)
-				self.controls.generateCodeByLink.label = "Share"
+				self.controls.generateCodeByLink.label = L("Share")
 				if errMsg then
 					main:OpenMessagePopup(exportWebsite.id, "Error creating link:\n"..errMsg)
 				else
@@ -987,7 +987,7 @@ function ImportTabClass:DownloadSiteCharacterList(realm)
 						})
 					end
 					t_insert(self.controls.siteCharSelectLeague.list, {
-						label = "All",
+						label = L("All"),
 					})
 					-- set the league combo to the last used if possible, used for previously imported characters
 					if self.lastLeague then

@@ -16,3 +16,6 @@ src/Classes/ConfigSetListControl.lua
 src/Classes/NotesTab.lua
 src/Classes/GemTooltip.lua
 src/Modules/ToastNotification.lua
+src/Classes/TreeTab.lua
+src/Classes/PassiveSpecListControl.lua
+src/Classes/PassiveTreeView.lua
