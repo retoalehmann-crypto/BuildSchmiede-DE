@@ -262,7 +262,7 @@ function main:Init()
 		launch:CheckForUpdate()
 	end)
 	self.controls.checkUpdate.shown = function()
-		return not launch.devMode and (not launch.updateAvailable or launch.updateAvailable == "none")
+		return not launch.devMode and not launch.buildschmiede and (not launch.updateAvailable or launch.updateAvailable == "none")
 	end
 	self.controls.checkUpdate.label = function()
 		return launch.updateCheckRunning and launch.updateProgress or "Check for Update"
@@ -1497,8 +1497,15 @@ function main:OpenAboutPopup(helpSectionIndex)
 	controls.close = new("ButtonControl"):ButtonControl({"TOPRIGHT",nil,"TOPRIGHT"}, {-10, 10, 50, 20}, L("Close"), function()
 		self:ClosePopup()
 	end)
-	controls.version = new("LabelControl"):LabelControl(nil, {0, 18, 0, 18}, "^7Path of Building Community Fork v"..launch.versionNumber)
+	local versionText = "^7Path of Building Community Fork v"..launch.versionNumber
+	if launch.buildschmiede then
+		versionText = "^7BuildSchmiede DE v"..launch.buildschmiedeVersion.." ^8(Path of Building Community Fork v"..launch.versionNumber..")"
+	end
+	controls.version = new("LabelControl"):LabelControl(nil, {0, 18, 0, 18}, versionText)
 	controls.forum = new("LabelControl"):LabelControl(nil, {0, 36, 0, 18}, L("^7Based on Openarl's Path of Building"))
+	if launch.buildschmiede then
+		controls.buildschmiede = new("LabelControl"):LabelControl(nil, {0, 49, 0, 18}, L("^7Unofficial German fork - not affiliated with Grinding Gear Games"))
+	end
 	controls.github = new("ButtonControl"):ButtonControl(nil, {0, 62, 438, 18}, L("^7GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding"), function(control)
 		OpenURL("https://github.com/PathOfBuildingCommunity/PathOfBuilding")
 	end)

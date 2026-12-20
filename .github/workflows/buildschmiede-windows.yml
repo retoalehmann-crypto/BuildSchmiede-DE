@@ -1,0 +1,93 @@
+name: BuildSchmiede DE Windows-Paket
+
+# Tests der Uebersetzung und portable Windows-Zip fuer BuildSchmiede DE.
+# Ablauf: Push auf buildschmiede-dev, Pull Requests dorthin, Tags "v*" und manuell.
+# Die Zip liegt danach unter Actions -> Lauf -> Artefakte. Bei einem Tag wird sie
+# zusaetzlich an das Release angehaengt.
+
+on:
+  push:
+    branches: [buildschmiede-dev]
+    tags: ["v*"]
+  pull_request:
+    branches: [buildschmiede-dev]
+  workflow_dispatch:
+
+concurrency:
+  group: buildschmiede-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Uebersetzung pruefen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: LuaJIT installieren
+        run: sudo apt-get update -q && sudo apt-get install -y -q luajit
+
+      - name: Uebersetzungsdateien pruefen
+        run: |
+          python3 buildschmiede/tools/pruefe_uebersetzung.py
+          python3 buildschmiede/tools/pruefe_glossar.py
+
+      - name: Sprachtests
+        working-directory: src
+        env:
+          LUA_PATH: "../runtime/lua/?.lua;../runtime/lua/?/init.lua;./?.lua;;"
+        run: |
+          luajit ../buildschmiede/tools/test_sprache.lua < /dev/null
+          luajit ../buildschmiede/tools/test_zielbuild.lua < /dev/null
+
+  windows-paket:
+    name: Windows-Zip bauen
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: LuaJIT installieren
+        run: sudo apt-get update -q && sudo apt-get install -y -q luajit
+
+      - name: Windows-Paket bauen
+        run: python3 buildschmiede/tools/windows_paket.py --ziel dist
+
+      - name: Syntaxpruefung aller Lua-Dateien im Paket
+        run: |
+          cd dist/BuildSchmiede-DE
+          fehler=0
+          for f in $(find . -name '*.lua'); do
+            # Zeilen "#@ ..." versteht nur SimpleGraphic; fuer die Pruefung entfernen
+            sed -E 's/^\xef\xbb\xbf//; s/^#@.*$//' "$f" > /tmp/pruef.lua
+            luajit -e "local c,e=loadfile('/tmp/pruef.lua'); if not c then print('$f: '..e); os.exit(1) end" || fehler=1
+          done
+          test "$fehler" -eq 0
+
+      - name: Pruefsumme
+        working-directory: dist
+        run: sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: BuildSchmiede-DE-Windows
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          retention-days: 30
+          compression-level: 0
+
+      - name: An Release anhaengen
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: dist
+        run: gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "BuildSchmiede DE $GITHUB_REF_NAME" --generate-notes; gh release upload "$GITHUB_REF_NAME" *.zip SHA256SUMS.txt -R "$GITHUB_REPOSITORY" --clobber
