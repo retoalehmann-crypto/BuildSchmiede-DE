@@ -1,48 +1,56 @@
-en;de;quelle;hinweis
-Build;Build;Community;gebräuchlicher Begriff, bleibt englisch
-Skill Set;Skill-Set;Community;mehrere Fertigkeitenvarianten eines Builds
-Item Set;Item-Set;Community;
-Config Set;Konfigurations-Set;Community;
-Life;Lebenspunkte;PoE-DE;Spielbegriff, mit Strg+Alt+L auf Englisch umschaltbar
-Mana;Mana;PoE-DE;bleibt in beiden Sprachen gleich
-Energy Shield;Energieschild;PoE-DE;früher "Energieschild"
-Damage;Schaden;PoE-DE;
-Total DPS;Gesamt-DPS;Community;
-Combined DPS;Kombinierter DPS;Community;
-Effective DPS;Effektiver DPS;Community;
-Hit Damage;Treffer-Schaden;PoE-DE;
-Critical Strike Chance;Kritische Trefferchance;PoE-DE;
-Accuracy;Genauigkeit;PoE-DE;
-Attack Speed;Angriffsgeschwindigkeit;PoE-DE;
-Cast Speed;Zaubergeschwindigkeit;PoE-DE;
-Armour;Rüstung;PoE-DE;
-Evasion Rating;Ausweichwertung;PoE-DE;
-Block Chance;Blockchance;PoE-DE;
-Fire Resistance;Feuerwiderstand;PoE-DE;
-Cold Resistance;Kältewiderstand;PoE-DE;
-Lightning Resistance;Blitzwiderstand;PoE-DE;
-Chaos Resistance;Chaoswiderstand;PoE-DE;
-Passive Skill;Passive Fertigkeit;PoE-DE;
-Passive Skill Tree;Passiver Fertigkeitenbaum;PoE-DE;
-Keystone;Schlüsselstein;PoE-DE;
-Notable;Bemerkenswert;PoE-DE;als Baumnknoten "Bemerkenswerte passive Fertigkeit"
-Mastery;Meisterschaft;PoE-DE;
-Ascendancy;Aszendenz;PoE-DE;
-Skill Gem;Fertigkeitsedelstein;PoE-DE;umgangssprachlich "Gem"
-Support Gem;Unterstützungsedelstein;PoE-DE;
-Aura;Aura;PoE-DE;bleibt gleich
-Buff;Buff;PoE-DE;
-Minion;Diener;PoE-DE;
-Attack;Angriff;PoE-DE;
-Spell;Zauber;PoE-DE;
-Curse;Fluch;PoE-DE;
-Flask;Fläschchen;PoE-DE;
-Currency;Währung;PoE-DE;
-Item;Gegenstand;PoE-DE;in Menüs meist "Item" gebräuchlich
-Character;Charakter;PoE-DE;
-Cluster Jewel;Cluster-Juwel;PoE-DE;
-Timeless Jewel;Zeitloses Juwel;PoE-DE;
-Build Code;Build-Code;Community;
-Import;Importieren;PoE-DE;
-Configuration;Konfiguration;PoE-DE;
-Calcs;Berechnungen;PoE-DE;Reiter "Berechnungen"
+en;de;quelle;beleg;hinweis
+# BuildSchmiede DE - Glossar (freigegeben am 20.12.2026, Issue #7)
+# Spalten: englisch;deutsch;quelle;beleg;hinweis
+# quelle: PoE-DE = durch deutsche Spieltexte belegt, Community = deutsche Spielersprache, BuildSchmiede = redaktionell fuer PoB-eigene Begriffe
+# Trennzeichen ist das Semikolon. Keine Semikolons in den Feldern verwenden.
+Build;Build;Community;;gebräuchlicher Begriff, bleibt englisch
+Build Code;Build-Code;Community;;Format pob:portal/id
+Skill Set;Skill-Set;Community;;mehrere Fertigkeitenvarianten eines Builds
+Item Set;Item-Set;Community;;PoB-eigenes Konzept, im Spiel unbekannt
+Config Set;Konfigurations-Set;Community;;PoB-eigenes Konzept
+Skill;Fertigkeit;PoE-DE;poedb.tw/de/Minion: «Fertigkeitsgemmen», «Passive Fertigkeiten»;Reiter «Skills» heißt «Fertigkeiten»
+Character;Charakter;PoE-DE;poedb.tw/de/Accuracy: «Charakter: Marodeur»;
+Level;Stufe;PoE-DE;de.pathofexile.com Content-Update 3.30.0;in PoB schon so übersetzt
+League;Liga;PoE-DE;de.pathofexile.com Content-Update 3.30.0: «Herausforderungsliga»;z. B. «Standard»
+Life;Leben;PoE-DE;poedb.tw/de/Life: «zu maximalem Leben» (428 Belege);«Lebenspunkte» nur als Erklärung in Hilfetexten
+Mana;Mana;PoE-DE;poedb.tw/de/Mana;bleibt gleich
+Energy Shield;Energieschild;PoE-DE;poedb.tw/de/Energy_Shield: «6 % erhöhter maximaler Energieschild»;
+Damage;Schaden;PoE-DE;poedb.tw/de/Damage;
+Hit Damage;Trefferschaden;PoE-DE;poedb.tw/de/Notable: «40% erhöhten Trefferschaden»;PoB-Begriff, im Client nur in Modifikatoren
+Total DPS;Gesamt-DPS;Community;;PoB-eigene Anzeige
+Combined DPS;Kombinierter DPS;Community;;PoB-eigene Anzeige
+Effective DPS;Effektiver DPS;Community;;PoB-eigene Anzeige
+Critical Strike Chance;Kritische Trefferchance;PoE-DE;poedb.tw/de/Critical_Strike_Chance;
+Accuracy;Treffgenauigkeit;PoE-DE;poedb.tw/de/Accuracy: «+80 zu Treffgenauigkeit»;
+Attack Speed;Angriffsgeschwindigkeit;PoE-DE;poedb.tw/de/Attack_Speed;
+Cast Speed;Zaubergeschwindigkeit;PoE-DE;poedb.tw/de/Cast_Speed;
+Armour;Rüstung;PoE-DE;poedb.tw/de/Armour;
+Evasion Rating;Ausweichwert;PoE-DE;poedb.tw/de/Evasion: «15% erhöhter Ausweichwert» (800 Belege);
+Block Chance;Blockchance;PoE-DE;poedb.tw/de/Block;
+Fire Resistance;Feuerwiderstand;PoE-DE;poedb.tw/de/Fire_Resistance;
+Cold Resistance;Kältewiderstand;PoE-DE;poedb.tw/de/Cold_Resistance;
+Lightning Resistance;Blitzwiderstand;PoE-DE;poedb.tw/de/Lightning_Resistance;
+Chaos Resistance;Chaoswiderstand;PoE-DE;poedb.tw/de/Chaos_Resistance;
+Passive Skill;Passive Fertigkeit;PoE-DE;poedb.tw/de/Minion: «Passive Fertigkeiten im Radius wirken auf Eure Kreaturen»;Plural «Passive Fertigkeiten»
+Passive Skill Tree;Fertigkeitenbaum;PoE-DE;poedb.tw/de/Life Menüeintrag «Fertigkeitenbaum»;Langform «Passiver Fertigkeitenbaum» nur in Erklärtexten
+Keystone;Schlüsselfertigkeit;PoE-DE;poedb.tw/de/Keystone: «Schlüsselfertigkeit Passive /49»;frühere Fassung «Schlüsselstein» war falsch
+Notable;Bedeutende Fertigkeit;PoE-DE;poedb.tw/de/Notable: «Bedeutende Fertigkeit Passive /702»;
+Mastery;Meisterschaft;PoE-DE;poedb.tw/de/Notable: «zugewiesene Meisterschaft»;
+Ascendancy;Aszendenz;PoE-DE;poedb.tw/de/Accuracy: «Aszendenz: Koloss»;Ascendancy class heißt «Aszendenzklasse»
+Skill Gem;Fertigkeitsgem;PoE-DE;poedb.tw/de/Life Menü: «Fertigkeitengemmen» (85 Belege);frühere Fassung «Fertigkeitsedelstein» war falsch, Plural «Fertigkeitsgemmen»
+Support Gem;Unterstützungsgem;PoE-DE;poedb.tw/de/Life Menü: «Unterstützungsgemmen» (48 Belege);frühere Fassung «Unterstützungsedelstein» war falsch, Plural «Unterstützungsgemmen»
+Gem;Gemme;PoE-DE;de.pathofexile.com Content-Update 3.30.0: «Gemmenstufe»;
+Aura;Aura;PoE-DE;poedb.tw/de/Aura;
+Buff;Buff;PoE-DE;poedb.tw/de/Buff;Plural «Buffs»
+Minion;Kreatur;PoE-DE;poedb.tw/de/Accuracy: «Kreaturen haben +125 zu Treffgenauigkeit»;umgangssprachlich «Diener», Plural «Kreaturen»
+Attack;Angriff;PoE-DE;poedb.tw/de/Attack;
+Spell;Zauber;PoE-DE;poedb.tw/de/Spell;
+Curse;Fluch;PoE-DE;poedb.tw/de/Curse;
+Flask;Fläschchen;PoE-DE;poedb.tw/de/Flask;
+Currency;Währung;PoE-DE;poedb.tw/de/Currency;
+Item;Gegenstand;PoE-DE;de.pathofexile.com Content-Update 3.30.0: «bessere Gegenstände»;in Menüs und im Reiter meist «Item»
+Cluster Jewel;Cluster-Juwel;PoE-DE;poedb.tw/de/Armour: «Cluster-Juwel Mods /8»;
+Timeless Jewel;Immerwährendes Juwel;PoE-DE;poedb.tw/de/Life: «Source Immerwährendes Juwel»;frühere Fassung «Zeitloses Juwel» war falsch
+Import;Importieren;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
+Configuration;Konfiguration;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
+Calcs;Berechnungen;BuildSchmiede;;PoB-Reiter, kein Spielbegriff
