@@ -12,6 +12,8 @@ local buildListHelpers = require("Modules.BuildListHelpers")
 local charakterTabs = require("Modules.CharakterTabs")
 -- BuildSchmiede DE: Detailkarte mit Kennwerten (Startfenster-Hub)
 local startHub = require("Modules.StartHub")
+-- BuildSchmiede DE: gemeinsamer Import-Dialog (Build-Code oder Link)
+local buildImport = require("Modules.BuildImport")
 local buildSortDropList = buildListHelpers.buildSortDropList
 
 local listMode = new("ControlHost"):ControlHost()
@@ -53,6 +55,15 @@ function listMode:Init(selBuildName, subPath)
 
 	self.controls.new = new("ButtonControl"):ButtonControl({"TOP",self.anchor,"TOP"}, {-259, 0, 70, 20}, L("New"), function()
 		main:SetMode("BUILD", false, L("Unnamed build"))
+	end)
+	self.controls.importBtn = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.new,"LEFT"}, {-8, 0, 120, 20}, L("Import Build"), function()
+		buildImport.Dialog({
+			titel = L("Import build"),
+			okText = L("Import"),
+			onImport = function(code, xmlText)
+				self:Importiere(code, xmlText)
+			end,
+		})
 	end)
 	self.controls.newFolder = new("ButtonControl"):ButtonControl({"LEFT",self.controls.new,"RIGHT"}, {8, 0, 100, 20}, L("New Folder"), function()
 		self.controls.buildList:NewFolder()
@@ -215,6 +226,18 @@ function listMode:GetDestName(subPath, fileName)
 		end
 	end
 	return main.buildPath..subPath..destName
+end
+
+-- BuildSchmiede DE: importierten Build als neue Datei speichern und oeffnen
+function listMode:Importiere(code, xmlText)
+	local name = buildImport.FreierName(main.buildPath..self.subPath, buildImport.BuildName(xmlText))
+	local fullFileName = main.buildPath..self.subPath..name..".xml"
+	local out = io.open(fullFileName, "w")
+	out:write(xmlText)
+	out:close()
+	self:BuildList()
+	self.controls.buildList:SelByFullFileName(fullFileName)
+	main:SetMode("BUILD", fullFileName, name)
 end
 
 function listMode:BuildList()

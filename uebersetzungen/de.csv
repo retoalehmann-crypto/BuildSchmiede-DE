@@ -1674,3 +1674,8 @@ Install now;Jetzt installieren
 Install update;Update installieren
 The installation could not be prepared (Update folder not writable).;Die Installation konnte nicht vorbereitet werden (Ordner "Update" nicht beschreibbar).
 Check for updates;Nach Updates suchen
+Paste a build code or a link to a build (e.g. pobb.in):;Füge einen Build-Code oder einen Link ein (z. B. von pobb.in):
+Imported build;Importierter Build
+Downloading from %s ...;Lade von %s herunter ...
+Download failed: %s;Download fehlgeschlagen: %s
+Import Build;Build importieren
