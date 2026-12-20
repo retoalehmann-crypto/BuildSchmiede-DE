@@ -270,11 +270,11 @@ function main:Init()
 	self.controls.checkUpdate.enabled = function()
 		return not launch.updateCheckRunning
 	end
-	self.controls.forkLabel = new("LabelControl"):LabelControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {148, -26, 0, 16}, "")
+	self.controls.forkLabel = new("LabelControl"):LabelControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {262, -26, 0, 16}, "")
 	self.controls.forkLabel.label = function()
 		return "^8PoB Community Fork"
 	end
-	self.controls.versionLabel = new("LabelControl"):LabelControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {148, -2, 0, 16}, "")
+	self.controls.versionLabel = new("LabelControl"):LabelControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {262, -2, 0, 16}, "")
 	self.controls.versionLabel.label = function()
 		return "^8" .. (launch.versionBranch == "beta" and "Beta: " or "Version: ") .. launch.versionNumber .. (launch.versionBranch == "dev" and " (Dev)" or "")
 	end
@@ -902,6 +902,7 @@ function main:OpenOptionsPopup(savedState)
 	-- Check for `savedState` or assign initial values
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
 	savedState = savedState or {
+		sprache = sprache.aktiv,
 		nodePowerTheme = self.nodePowerTheme,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
@@ -1023,6 +1024,20 @@ function main:OpenOptionsPopup(savedState)
 		controls.buildPath:SetText(self.buildPath)
 	end
 	controls.buildPath.tooltipText = "Overrides the default save location for builds.\nThe default location is: '"..self.defaultBuildPath.."'"
+
+	nextRow()
+	controls.sprache = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 150, 18 }, {
+		{ label = "Deutsch", code = "de" },
+		{ label = "English", code = "en" },
+	}, function(index, value)
+		self.spracheWahl = value.code
+	end)
+	controls.spracheLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.sprache, "LEFT" }, { defaultLabelSpacingPx, 0, 0, 16 }, L("^7Menu language:"))
+	controls.sprache.tooltipText = L("Interface language. After saving, the program restarts and reopens the current build.")
+	controls.sprache:SelByValue(sprache.aktiv, "code")
+	if not self.spracheWahl then
+		self.spracheWahl = sprache.aktiv
+	end
 
 	nextRow()
 	controls.nodePowerTheme = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
@@ -1256,10 +1271,14 @@ function main:OpenOptionsPopup(savedState)
 			main:SetManifestBranch(self.betaTest and "beta" or "master")
 		end
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
+		if self.spracheWahl and self.spracheWahl ~= sprache.aktiv and sprache:setzeSprache(self.spracheWahl) then
+			launch.doRestart = L("^7Language changed, restarting...")
+		end
 		main:ClosePopup()
 		main:SaveSettings()
 	end)
 	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, {45, -10, 80, 20}, L("Cancel"), function()
+		self.spracheWahl = savedState.sprache
 		self.nodePowerTheme = savedState.nodePowerTheme
 		self.colorPositive = savedState.colorPositive
 		updateColorCode("POSITIVE", self.colorPositive)

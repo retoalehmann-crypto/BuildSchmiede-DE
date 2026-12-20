@@ -301,5 +301,38 @@ pruefe("Kennwerte: Immun-Suffix", L("Immune"), "Immun")
 pruefe("Kennwerte: Waechter-Suffix", L("Guard"), "Wächter")
 pruefe("Kennwerte: Warnhinweis Stärke", L("You do not meet the Strength requirement of ") .. "Gem", "Anforderung Stärke nicht erfüllt: Gem")
 
+-- Teil 10: Sprachknopf sichtbar (war von der Versionszeile verdeckt) und Menuesprache in den Optionen
+do
+	local datei = io.open("Modules/Main.lua")
+	local quelle = datei:read("*a")
+	datei:close()
+	local breite = quelle:match('controls%.language = new%("ButtonControl"%).-{144, 0, (%d+), 20}')
+	local xVer = quelle:match('controls%.versionLabel = new%("LabelControl"%).-{(%d+), %-2, 0, 16}')
+	local xFork = quelle:match('controls%.forkLabel = new%("LabelControl"%).-{(%d+), %-26, 0, 16}')
+	pruefe("Sprachknopf Breite", tonumber(breite), 110)
+	pruefe("Sprachknopf sichtbar: Versionszeile rechts davon", tonumber(xVer) ~= nil and tonumber(xVer) >= 144 + 110, true)
+	pruefe("Sprachknopf sichtbar: Fork-Zeile rechts davon", tonumber(xFork) ~= nil and tonumber(xFork) >= 144 + 110, true)
+end
+do
+	local popupControls
+	local altOpen = __mainObject__.main.OpenPopup
+	__mainObject__.main.OpenPopup = function(self, w, h, t, c)
+		popupControls = c
+		return { controls = c }
+	end
+	local okOpt, errOpt = pcall(function()
+		__mainObject__.main:OpenOptionsPopup()
+	end)
+	__mainObject__.main.OpenPopup = altOpen
+	pruefe("Optionen: Fenster baut", okOpt, true)
+	if okOpt then
+		pruefe("Optionen: Menuesprache vorhanden", popupControls.sprache ~= nil, true)
+		pruefe("Optionen: Label Menuesprache", popupControls.spracheLabel and popupControls.spracheLabel.label, "^7Menüsprache:")
+		pruefe("Optionen: Auswahl deutsch", __mainObject__.main.spracheWahl, "de")
+		pruefe("Optionen: Tooltip", popupControls.sprache.tooltipText, "Oberflächensprache. Nach dem Speichern startet das Programm neu und öffnet den aktuellen Build wieder.")
+	end
+	pruefe("L('^7Menu language:')", L("^7Menu language:"), "^7Menüsprache:")
+end
+
 print(fehler == 0 and "Alle Tests bestanden." or ("%d Fehler."):format(fehler))
 os.exit(fehler == 0 and 0 or 1)
