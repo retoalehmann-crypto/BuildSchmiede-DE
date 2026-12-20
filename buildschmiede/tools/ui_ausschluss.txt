@@ -7,3 +7,8 @@ FONTIN SC ITALIC
 Scholar's Platinum Kris of Joy
 Goat's Horn
 Abberath's Horn
+X
+^7DEFAULT
+# Sortierbuchstaben der Gem-Tabelle (Support/Active)
+S
+A

@@ -65,8 +65,14 @@ function sprache:verarbeiten(inhalt)
 		nummer = nummer + 1
 		if not (nummer == 1 and zeile:match("^%s*en%s*;%s*de%s*$")) then
 			if zeile ~= "" and zeile:sub(1, 1) ~= "#" then
+				-- Ein Semikolon im englischen Text wird in de.csv als \; geschrieben,
+				-- damit es beim Trennen nicht als Feldtrenner zaehlt.
+				local trenn = "\1"
+				zeile = zeile:gsub("\\;", trenn)
 				local en, de = zeile:match("^(.-);(.*)$")
 				if en and de and de ~= "" then
+					en = en:gsub(trenn, ";")
+					de = de:gsub(trenn, ";")
 					self.tabelle[escapesUmsetzen(en)] = escapesUmsetzen(de)
 				end
 			end

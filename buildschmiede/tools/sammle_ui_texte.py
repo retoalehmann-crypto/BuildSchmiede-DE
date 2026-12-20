@@ -23,7 +23,7 @@ import sys
 UI_FUNKTIONEN = {
     "LabelControl": {3},
     "ButtonControl": {3},
-    "CheckBoxControl": {3},
+    "CheckBoxControl": {3, 5},
     "SectionControl": {3},
     "EditBoxControl": {3},
     "AddLine": {2},
@@ -33,6 +33,8 @@ UI_FUNKTIONEN = {
     "OpenConfirmPopup": {1, 2, 3},
     "OpenMessagePopup": {1, 2},
     "add": {1},
+    "DrawString": {6},      # DrawString(x, y, ausrichtung, groesse, schrift, text)
+    "DrawStringWidth": {3}, # DrawStringWidth(groesse, schrift, text)
 }
 
 # Symbole und reine Formatierung ohne Uebersetzungsbedarf

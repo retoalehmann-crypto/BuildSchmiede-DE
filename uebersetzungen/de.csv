@@ -251,3 +251,134 @@ Weapon Set:;Waffen-Set:
 Wickerman:;Wickerman:
 Source:;Quelle:
 Source: ;Quelle: 
+
+# Menues, Fenster, obere Leiste (Main, Build, Import, Sets, Notizen, Tooltips)
+About;Über
+Build Import;Build importieren
+Build Sharing;Build teilen
+Change Settings Path;Einstellungsordner ändern
+Character Import;Charakter importieren
+Close;Schließen
+Copy Config Set;Konfigurations-Set kopieren
+Corpse Only:;Nur Leichen:
+Create Config Set;Konfigurations-Set erstellen
+Create Custom Loadout;Eigenes Loadout erstellen
+Delete Config Set;Konfigurations-Set löschen
+Delete Loadout;Loadout löschen
+Delete equipment:;Ausrüstung löschen:
+Delete jewels:;Juwelen löschen:
+Delete skills:;Fertigkeiten löschen:
+Dismiss;Ausblenden
+Don't Save;Nicht speichern
+Export Support;Support exportieren
+Failed to import build for comparison.;Der Build für den Vergleich konnte nicht importiert werden.
+Game Version;Spielversion
+Generate;Erzeugen
+Help (web);Hilfe (Web)
+Ignore weapon swap:;Waffenwechsel ignorieren:
+Import By Account Name;Nach Kontonamen importieren
+Import Error;Importfehler
+Import From Your Account;Aus deinem Konto importieren
+Importing the passive tree will overwrite your current tree.;Der Import überschreibt deinen Fertigkeitenbaum.
+Items and Skills;Gegenstände und Fertigkeiten
+MOVEMENT SPEED;BEWEGUNGSTEMPO
+Manage Loadouts;Loadouts verwalten
+Manage Spectres...;Spektralgeister verwalten...
+Minion Stats;Kreaturenwerte
+New Folder...;Neuer Ordner...
+New/Copy Custom;Eigenes neu/duplizieren
+Ok;OK
+Options;Optionen
+Passive Tree and Jewels;Fertigkeitenbaum und Juwelen
+RESISTS;WIDERSTÄNDE
+Save Changes;Änderungen speichern
+Share;Teilen
+Show All:;Alle anzeigen:
+Show Color Codes;Farbcodes anzeigen
+Similar Builds;Ähnliche Builds
+Spectre Library;Spektralgeister-Bibliothek
+Start;Start
+Update Available;Update verfügbar
+ARMOUR;RÜSTUNG
+BLOCK;BLOCKCHANCE
+ENERGY SHIELD;ENERGIESCHILD
+EVASION;AUSWEICHWERT
+LIFE;LEBEN
+
+# Einstellungen und Hinweise (Farbcode in der CSV weggelassen)
+Missing discriminator e.g. #1234;Discriminator fehlt, z. B. #1234
+Active Mines:;Aktive Minen:
+Authorize with Path of Exile;Mit Path of Exile autorisieren
+Based on Openarl's Path of Building;Basiert auf Openarls Path of Building
+Build save path:;Speicherort für Builds:
+Choose character to import data from:;Wähle den Charakter, von dem die Daten stammen:
+Compact large numbers (e.g. 12.3K):;Große Zahlen kürzen (z. B. 12,3K):
+Connection Protocol:;Verbindungsprotokoll:
+Copy Eldritch Implicits onto Display Item:;Eldritch-Implizite auf den angezeigten Gegenstand kopieren:
+Copy from Config Set:;Aus Konfigurations-Set kopieren:
+Copy from Item Set:;Aus Item-Set kopieren:
+Copy from Skill Set:;Aus Skill-Set kopieren:
+Copy from Tree:;Aus Fertigkeitenbaum kopieren:
+Decimal separator:;Dezimaltrennzeichen:
+Default character level:;Standard-Charakterstufe:
+Default item affix quality:;Standard-Wert für Affixe:
+Disable Dev AutoSave:;Entwickler-Autospeichern abschalten:
+Disable control scroll interaction:;Scrollen über Steuerelementen abschalten:
+Enter folder name:;Ordnername eingeben:
+Enter name for new config set:;Neuer Name für das neue Konfigurations-Set:
+Enter name for this config set:;Neuer Name für dieses Konfigurations-Set:
+Enter name for this loadout:;Neuer Name für das Loadout:
+Enter new build name:;Neuer Buildname:
+Folder:;Ordner:
+Gem Level:;Gemmenstufe:
+Generate a code to share this build with other Path of Building users:;Erzeugt einen Code, um diesen Build mit anderen Path-of-Building-Nutzern zu teilen:
+GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding;GitHub-Seite: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding
+Help:;Hilfe:
+Hex colour for highlight nodes:;Hexfarbe für hervorgehobene Knoten:
+Hex colour for negative values:;Hexfarbe für negative Werte:
+Hex colour for positive values:;Hexfarbe für positive Werte:
+Import:;Importieren:
+Invert slider scroll direction:;Scrollrichtung der Schieberegler umkehren:
+League:;Liga:
+Logout from Path of Exile API;Von der Path-of-Exile-API abmelden
+Node Power colours:;Farben der Knotenstärke:
+Note: if the account name contains non-ASCII characters it must be pasted into the textbox,\nnot typed manually.;Hinweis: Enthält der Kontoname Sonderzeichen, füge ihn ins Feld ein,\ntippe ihn nicht ab.
+Note: this code can be very long\; you can use 'Share' to shrink it.;Hinweis: Dieser Code kann sehr lang sein. Mit „Teilen“ wird er kürzer.
+Opt-in to weekly beta test builds:;Wöchentliche Beta-Testversionen beziehen:
+Proxy server:;Proxy-Server:
+Raise Spectre gem for their buffs and curses to activate;„Spektralgeist erheben“ zugeordnet sein, damit ihre Verstärkungen und Flüche wirken
+Removes account from the dropdown list;Entfernt das Konto aus der Liste
+Show Animations:;Animationen anzeigen:
+Show Latest/Trending builds:;Aktuelle und angesagte Builds anzeigen:
+Show all item affixes sliders:;Schieberegler für alle Affixe anzeigen:
+Show build name in window title:;Buildnamen im Fenstertitel anzeigen:
+Show build warnings:;Build-Warnungen anzeigen:
+Show search circles at viewport edge;Suchkreise am Bildschirmrand anzeigen
+Show thousands separators:;Tausendertrennzeichen anzeigen:
+Show tooltip for unsupported mods :;Tooltip für nicht unterstützte Modifikatoren anzeigen:
+Show tooltips only for affected slots:;Tooltips nur für betroffene Plätze anzeigen:
+Spectres in your Library must be assigned to an active;Spektralgeister aus deiner Bibliothek müssen einer aktiven
+Stages:;Phasen:
+Styled Tooltips with Flavour Text:;Gestaltete Tooltips mit Flavor-Text:
+Thousands separator:;Tausendertrennzeichen:
+Tip: After you finish importing a character, make sure you update the bandit choice,\nas it can only be imported by logging in above.;Tipp: Prüfe nach dem Import, dass die Banditenwahl stimmt.\nSie lässt sich nur über die Anmeldung oben importieren.
+To import a build, enter URL or code here:;Um einen Build zu importieren, gib hier die URL oder den Code ein:
+To start importing a character, enter the character's account name:;Um einen Charakter zu importieren, gib zuerst den Kontonamen ein:
+UI scaling override:;Skalierung der Oberfläche erzwingen:
+Version history:;Versionsverlauf:
+
+# Tooltips mit Hex-Farbcode (Schluessel enthaelt ^x, weil L() nur ^0-^9 entfernt)
+^x50E050Update Ready;^x50E050Update bereit
+^x7F7F7FCast Time: ^7Instant;^x7F7F7FZauberzeit: ^7Sofort
+
+# Tooltips von Kaestchen (Import, Spektralgeister, Optionen)
+By default only recommended Spectres are shown.\nEnable this box to show all Spectres.;Standardmäßig werden nur empfohlene Spektralgeister angezeigt.\nAktiviere dieses Kästchen, um alle Spektralgeister anzuzeigen.
+Delete all equipped items when importing.;Beim Import alle ausgerüsteten Gegenstände löschen.
+Delete all equipped jewels when importing.;Beim Import alle ausgerüsteten Juwelen löschen.
+Delete all existing skills when importing.;Beim Import alle vorhandenen Fertigkeiten löschen.
+Hide Spectres found in Acts or Maps and only show\nItemised Corpses obtainable through trade or Rituals.;Spektralgeister aus Akten und Karten ausblenden und nur\nhandelbare Leichen aus Handel oder Ritualen anzeigen.
+Ignore items and skills in weapon swap.;Gegenstände und Fertigkeiten im Waffenwechsel ignorieren.
+Shows comparisons in tooltips only for the slot you are currently placing the item in, instead of all slots.;Zeigt Vergleiche in Tooltips nur für den Platz, auf den du den Gegenstand gerade legst, statt für alle Plätze.
+This is for party play, to export support character, it enables the exporting of auras, curses and modifiers to the enemy;Für Gruppenspiel gedacht: exportiert den Support-Charakter und überträgt Auren, Flüche und Modifikatoren auf den Gegner.
+Update;Aktualisieren
+Import;Importieren
