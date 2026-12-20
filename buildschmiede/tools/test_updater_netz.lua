@@ -53,8 +53,12 @@ local f = assert(load(mitToken(up.PruefSkript()), "=PruefSkript"))
 local body, errMsg = f(up.API_URL, up.USER_AGENT)
 pruefe("API-Abfrage erfolgreich", errMsg, nil)
 pruefe("API-Antwort nicht leer", body ~= nil and #body > 100, true)
-local neues, meldung = up.Auswerten(body, "0.2.0")
-pruefe("Keine neuere Version als v0.2.0", neues, nil)
+-- gegen die aktuelle Version aus buildschmiede/version.txt
+local vf = io.open("../buildschmiede/version.txt", "r")
+local aktuelle = vf and vf:read("*l") or "0.0.0"
+if vf then vf:close() end
+local neues, meldung = up.Auswerten(body, aktuelle)
+pruefe("Keine neuere Version als v" .. aktuelle, neues, nil)
 pruefe("Keine Fehlermeldung", meldung == nil or meldung == "", true)
 
 -- 2. Download des kleinen Pruefsummen-Assets des neuesten Releases
