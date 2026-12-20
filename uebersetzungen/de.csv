@@ -1632,3 +1632,17 @@ Then its key values appear here.;Dann siehst du hier seine Kennwerte.
 Folder: double-click to open it.;Ordner: Doppelklick zum Öffnen
 # Tab-Leiste (Ueberlauf)
 Scroll the tab bar (or use the mouse wheel);Tab-Leiste scrollen (oder Mausrad)
+Expert;Experte
+Simple;Einfach
+Switch to the expert view (all areas like the original PoB);Zur Expertenansicht wechseln (alle Bereiche wie im Original-PoB)
+Switch to the simple view (only the most important areas);Zur einfachen Ansicht wechseln (nur die wichtigsten Bereiche)
+Copy build code;Build-Code kopieren
+Could not create a build code.;Es konnte kein Build-Code erstellt werden.
+Creates a code for this build and copies it to the clipboard (for sharing, e.g. on Discord);Erstellt einen Code für diesen Build und kopiert ihn in die Zwischenablage (zum Teilen, z. B. auf Discord)
+Import build;Build importieren
+Paste a build code or a link to a build (e.g. pobb.in);Füge einen Build-Code oder einen Link ein (z. B. von pobb.in)
+Code copied - paste it with Ctrl+V;Code kopiert – mit Strg+V einfügen
+Link detected: %s;Link erkannt: %s
+Build code detected;Build-Code erkannt
+Invalid input - paste a build code or a link;Ungültige Eingabe - bitte einen Build-Code oder einen Link einfügen
+Import as new build;Als neuen Build importieren

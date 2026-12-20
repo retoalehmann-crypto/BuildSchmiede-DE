@@ -20,6 +20,8 @@ LoadModule("Modules/Common")
 sprache = LoadModule("Modules/Sprache")
 -- BuildSchmiede DE: offene Builds als Tabs (Modul: CharakterTabs.lua, Singleton ueber require)
 local karakterTabs = require("Modules.CharakterTabs")
+-- BuildSchmiede DE: einfache Ansicht / Expertenansicht
+local einfachModus = require("Modules.EinfachModus")
 LoadModule("Modules/CalcFormat")
 LoadModule("Modules/Data")
 LoadModule("Modules/ModTools")
@@ -68,6 +70,7 @@ function main:Init()
 	-- BuildSchmiede DE: Charakter-Tabs am Modus-Host (kein zusaetzlicher Upvalue in Build.lua)
 	self.modes["LIST"].charakterTabs = karakterTabs
 	self.modes["BUILD"].charakterTabs = karakterTabs
+	self.modes["BUILD"].einfachModus = einfachModus
 
 	self.popups = { }
 	self.sharedItemList = { }
@@ -601,6 +604,8 @@ function main:LoadSettings(ignoreBuild)
 				end
 			elseif node.elem == "OffeneBuilds" then
 				karakterTabs:Vormerken(node)
+			elseif node.elem == "EinfacheAnsicht" then
+				einfachModus:Vormerken(node)
 			elseif node.elem == "Misc" then
 				if node.attrib.language then
 					sprache:setzeSprache(node.attrib.language)
@@ -854,6 +859,7 @@ function main:SaveSettings()
 	if karakterTabs.liste[1] then
 		t_insert(setXML, karakterTabs:Speicherdaten())
 	end
+	t_insert(setXML, einfachModus:Speicherdaten())
 	local res, errMsg = common.xml.SaveXMLFile(setXML, self.userPath.."Settings.xml")
 	if not res then
 		launch:ShowErrMsg("Error saving 'Settings.xml': %s", errMsg)

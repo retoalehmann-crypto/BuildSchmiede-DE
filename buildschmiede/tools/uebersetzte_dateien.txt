@@ -39,3 +39,4 @@ src/Modules/Main.lua
 src/Modules/ToastNotification.lua
 src/Modules/ZielBuildVergleich.lua
 src/Modules/BuildDisplayStats.lua
+src/Modules/EinfachModus.lua

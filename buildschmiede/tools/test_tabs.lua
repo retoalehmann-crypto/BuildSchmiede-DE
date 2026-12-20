@@ -59,8 +59,16 @@ pruefe("Start: Schliessen-Knopf vorhanden", bm.controls.ctTab1x ~= nil, true)
 do
 	local x, y = bm.controls.back:GetPos()
 	pruefe("Start: Zurueck-Knopf unter der Tab-Leiste", y, 4 + tabs.HOEHE)
+	local _, sideY = bm.anchorSideBar:GetPos()
+	pruefe("Start: Sidebar beginnt unter der Tab-Leiste", sideY, 36 + tabs.HOEHE)
 	local x2, y2 = bm.controls.modeTree:GetPos()
-	pruefe("Start: Sidebar-Knoepfe verschoben", y2, 26 + 36 + tabs.HOEHE)
+	pruefe("Start: Baum in erster Reihe (einfache Ansicht)", y2, sideY)
+	bm.einfachModus.an = false
+	bm.einfachModus:anwenden()
+	local x3, y3 = bm.controls.modeTree:GetPos()
+	pruefe("Experte: Baum in zweiter Reihe", y3, sideY + 26)
+	bm.einfachModus.an = true
+	bm.einfachModus:anwenden()
 	local okZ = pcall(function() tabs:zeichne() end)
 	pruefe("Start: zeichne() laeuft", okZ, true)
 end
