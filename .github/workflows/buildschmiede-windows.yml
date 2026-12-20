@@ -31,7 +31,7 @@ jobs:
       - name: LuaJIT und Lua-Module installieren
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev
+          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev lua-zlib
           # PoB 2.69 nutzt Syntax des aktuellen LuaJIT v2.1 (z. B. "?.", "if x then return").
           # Das Ubuntu-Paket ist zu alt, deshalb aus dem offiziellen Repo bauen.
           git clone -b v2.1 --depth 1 https://github.com/LuaJIT/LuaJIT
@@ -68,7 +68,7 @@ jobs:
       - name: LuaJIT und Lua-Module installieren
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev
+          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev lua-zlib
           # PoB 2.69 nutzt Syntax des aktuellen LuaJIT v2.1 (z. B. "?.", "if x then return").
           # Das Ubuntu-Paket ist zu alt, deshalb aus dem offiziellen Repo bauen.
           git clone -b v2.1 --depth 1 https://github.com/LuaJIT/LuaJIT
