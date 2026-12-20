@@ -1679,3 +1679,5 @@ Imported build;Importierter Build
 Downloading from %s ...;Lade von %s herunter ...
 Download failed: %s;Download fehlgeschlagen: %s
 Import Build;Build importieren
+Stats at a glance;Kennwerte auf einen Blick
+The most important values of your build. Hover over the bars for details.;Die wichtigsten Kennwerte deines Builds. Fahr mit der Maus über die Balken für Details.

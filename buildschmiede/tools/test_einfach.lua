@@ -150,7 +150,43 @@ pruefe("Import: als neuer Build", bm.importTab.controls.importCodeMode.selIndex,
 pruefe("Import: Popup geschlossen", geschlossen, true)
 pruefe("Import: Modus bleibt einfach", bm.einfachModus.an, true)
 
--- Teil 6: Einstellung merken
+-- Teil 6: Kennwerte-Kasten (Schnellansicht)
+local sa = require("Modules.Schnellansicht")
+local kasten = c.emStats
+pruefe("Kennwerte: Kasten vorhanden", kasten ~= nil, true)
+pruefe("Kennwerte: in der einfachen Ansicht sichtbar", kasten:IsShown(), true)
+pruefe("Kennwerte: Position unter Hauptfertigkeit", kasten.y, 74)
+pruefe("Kennwerte: Hauptfertigkeit bleibt bei 52", c.mainSkillLabel.y, 52)
+local r = sa.ressourcen({ Life = 6728, EnergyShield = 0, Mana = 1391 })
+pruefe("Kennwerte: leere Ressource uebersprungen", #r, 2)
+pruefe("Kennwerte: Label Leben", r[1].label, "Leben")
+pruefe("Kennwerte: Label Mana", r[2].label, "Mana")
+pruefe("Kennwerte: Energie-Schild-Label", sa.ressourcen({ EnergyShield = 5 })[1].label, "Energieschild")
+pruefe("Kennwerte: ohne Ausgabe", #sa.ressourcen(nil), 0)
+pruefe("Kennwerte: Kleinstwert", sa.schadenText(0.06), "0,1")
+pruefe("Kennwerte: Tausender", sa.schadenText(1234567), "1,23 Mio")
+local kw = sa.kennwerte({ CombinedDPS = 567005, TotalEHP = 20000 })
+pruefe("Kennwerte: Schaden-Label", kw[1].label, "Schaden (DPS)")
+pruefe("Kennwerte: Schaden-Wert", kw[1].text, "567,0 k")
+pruefe("Kennwerte: Ueberleben-Label", kw[2].label, "Verkraftbarer Schaden")
+pruefe("Kennwerte: Ueberleben-Wert", kw[2].text, "20,0 k")
+local kw2 = sa.kennwerte({ TotalDPS = 1000, TotalDotDPS = 500 })
+pruefe("Kennwerte: ohne CombinedDPS", kw2[1].text, "1,5 k")
+pruefe("Kennwerte: Hoehe", sa.hoehe(2, 2), 136)
+pruefe("Kennwerte: Kasten-Hoehe", select(2, kasten:GetSize()), 136)
+pruefe("Kennwerte: Breite", select(1, kasten:GetSize()), 300)
+pruefe("Kennwerte: echter Build-Wert", kasten:Balken()[1].wert, bm.calcsTab.mainOutput.Life)
+local altDraw = kasten.Draw
+kasten.Draw = function(self, viewPort) altDraw(self, viewPort) end
+kasten:Draw(nil)
+kasten.Draw = altDraw
+pruefe("Kennwerte: Zeichnen ohne Fehler", true, true)
+em:Umschalten()
+pruefe("Kennwerte: Experte versteckt", kasten:IsShown(), false)
+em:Umschalten()
+pruefe("Kennwerte: einfach wieder sichtbar", kasten:IsShown(), true)
+
+-- Teil 7: Einstellung merken
 local neu = assert(loadfile("Modules/EinfachModus.lua"))()
 pruefe("Neue Instanz: Standard einfach", neu.an, true)
 neu:Vormerken({ elem = "EinfacheAnsicht", attrib = { an = "false" } })
