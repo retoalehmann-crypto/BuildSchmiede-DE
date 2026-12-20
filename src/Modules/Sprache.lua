@@ -10,7 +10,8 @@
 -- gesammelt und kann fuer Uebersetzer als Liste geschrieben werden.
 --
 -- Farbcodes am Anfang (^0 bis ^9) werden beim Nachschlagen ignoriert, damit in
--- der CSV keine Farbcodes stehen muessen.
+-- der CSV keine Farbcodes stehen muessen. Auch nach führenden Leerzeichen
+-- (z. B. "  ^9(Current)") wird der Farbcode ignoriert.
 --
 -- Sprache: uebersetzungen/sprache.cfg mit "de" oder "en" (Standard: de).
 
@@ -101,7 +102,8 @@ function L(text, ...)
 	end
 	local ergebnis = text
 	if sprache.aktiv == "de" then
-		local farbe, kern = text:match("^(%^%d)(.*)$")
+		-- Farbcode auch nach fuehrenden Leerzeichen entfernen (z. B. "  ^9(Current)")
+		local farbe, kern = text:match("^(%s*%^%d)(.*)$")
 		if not kern then
 			farbe, kern = nil, text
 		end

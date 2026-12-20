@@ -12,8 +12,8 @@ local m_max = math.max
 local m_floor = math.floor
 
 local gemTooltip = require("Classes.GemTooltip")
-local toolTipText = "Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area"
-local imbuedTooltipText = "\"Socketed in\" item must be set in order to add an imbued support.\nOnly one imbued support is allowed per item."
+local toolTipText = L("Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area")
+local imbuedTooltipText = L("\"Socketed in\" item must be set in order to add an imbued support.\nOnly one imbued support is allowed per item.")
 
 ---@class GemSelectControl: EditControl
 local GemSelectClass = newClass("GemSelectControl", "EditControl")
@@ -665,11 +665,11 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 				if cursorX > (x + width - 18) then
 					colorS = 1
 					self.tooltip:Clear()
-					self.tooltip:AddLine(16, "Only show Support gems")
+					self.tooltip:AddLine(16, L("Only show Support gems"))
 				elseif (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 					colorA = 1
 					self.tooltip:Clear()
-					self.tooltip:AddLine(16, "Only show Active gems")
+					self.tooltip:AddLine(16, L("Only show Active gems"))
 				end
 
 				-- support shortcut

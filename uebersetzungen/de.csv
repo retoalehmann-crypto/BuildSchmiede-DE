@@ -72,3 +72,94 @@ Loadouts:;Loadouts:
 Manage;Verwalten
 Sync;Synchronisieren
 Help >>;Hilfe >>
+
+# Reiter Fertigkeiten (Ausgabegegenstand, Sortierung)
+None;Keine
+Weapon 1;Waffe 1
+Weapon 2;Waffe 2
+Weapon 1 (Swap);Waffe 1 (Wechsel)
+Weapon 2 (Swap);Waffe 2 (Wechsel)
+Helmet;Helm
+Body Armour;Körperrüstung
+Gloves;Handschuhe
+Boots;Stiefel
+Amulet;Amulett
+Belt;Gürtel
+Normal Maximum;Normales Maximum
+Corrupted Maximum;Verderbtes Maximum
+Awakened Maximum;Erwecktes Maximum
+Match Character Level;An Charakterstufe anpassen
+Level 1;Stufe 1
+All;Alle
+Non-Exceptional;Regulär
+Exceptional;Außergewöhnlich
+Full DPS;Gesamt-DPS
+Combined DPS;Kombinierter DPS
+Hit DPS;Treffer-DPS
+Average Hit;Ø Treffer
+DoT DPS;Schaden über Zeit
+Bleed DPS;Bluten-DPS
+Ignite DPS;Entzündungs-DPS
+Poison DPS;Gift-DPS
+Effective Hit Pool;Verkraftbarer Schaden
+All gems default to their highest valid non-corrupted gem level.;Alle Gemmen starten auf ihrer höchsten gültigen, nicht verderbten Gemmenstufe.
+Normal gems default to their highest valid corrupted gem level.\nAwakened gems default to their highest valid non-corrupted gem level.;Normale Gemmen starten auf ihrer höchsten gültigen verderbten Gemmenstufe.\nErweckte Gemmen starten auf ihrer höchsten gültigen, nicht verderbten Gemmenstufe.
+All gems default to their highest valid corrupted gem level.;Alle Gemmen starten auf ihrer höchsten gültigen verderbten Gemmenstufe.
+All gems default to their highest valid non-corrupted gem level that your character meets the level requirement for.\nThis hides gems with a minimum level requirement above your character level, preventing them from showing up in the dropdown list.;Alle Gemmen starten auf ihrer höchsten gültigen, nicht verderbten Gemmenstufe, für die deine Stufenanforderung reicht.\nGemmen, deren Mindeststufe über deiner Charakterstufe liegt, werden ausgeblendet und erscheinen nicht in der Auswahlliste.
+All gems default to level 1.;Alle Gemmen starten auf Stufe 1.
+
+# Reiter Fertigkeiten (Kopfzeile und Tipps)
+Skill set:;Skill-Set:
+Manage...;Verwalten...
+Usage Tips:\n- You can copy/paste socket groups using Ctrl+C and Ctrl+V.\n- Ctrl + Click to enable/disable socket groups.\n- Ctrl + Right click to include/exclude in FullDPS calculations.\n- Right click to set as the Main skill group.;Tipps zur Bedienung:\n- Mit Strg+C und Strg+V kopierst du Fertigkeitsgruppen.\n- Strg + Klick aktiviert oder deaktiviert eine Gruppe.\n- Strg + Rechtsklick schaltet die Gruppe für die\n  Gesamt-DPS-Berechnung ein oder aus.\n- Rechtsklick macht die Gruppe zur Hauptfertigkeitsgruppe.
+
+# Reiter Fertigkeiten (Gemmen-Optionen)
+Gem Options;Gemmen-Optionen
+Sort gems by DPS:;Gemmen nach DPS sortieren:
+Default gem level:;Standard-Gemmenstufe:
+Default gem quality:;Standard-Gemmenqualität:
+Show support gems:;Unterstützungsgemmen anzeigen:
+Show legacy gems:;Alte Gemmen anzeigen:
+Socketed in:;Eingefasst in:
+Select the item in which this skill is socketed.;Wähle den Gegenstand aus, in den diese Fertigkeit eingefasst ist.
+This will allow the skill to benefit from modifiers on the item that affect socketed gems.;So profitiert die Fertigkeit von Modifikationen des Gegenstands, die eingefasste Gemmen betreffen.
+No item is equipped in this slot.;In diesem Platz ist kein Gegenstand ausgerüstet.
+Enabled:;Aktiviert:
+Include in Full DPS:;Im Gesamt-DPS mitzählen:
+This item cannot have sockets;Dieser Gegenstand kann keine Fassungen haben
+Item sockets: ;Gegenstandsfassungen: 
+Optimise Sockets;Fassungen optimieren
+Imbued Support:;Eingeflößte Unterstützung:
+Count:;Anzahl:
+Gem name:;Gemmenname:
+Level:;Stufe:
+Quality:;Qualität:
+Enable %s:;%s aktivieren:
+
+# Reiter Fertigkeiten (Sondergruppen)
+This is a special group created for the enemy explosion effect,\nwhich comes from the following sources:;Diese Sondergruppe gehört zum Explosionseffekt bei getöteten Gegnern.\nSie stammt aus folgenden Quellen:
+\nYou cannot delete this group, but it will disappear if you lose the above sources.;\nDu kannst die Gruppe nicht löschen. Sie verschwindet, wenn die Quellen oben wegfallen.
+This is a special group created for the '%s' skill,\nwhich is being provided by %s.\nYou cannot delete this group, but it will disappear if you %s;Diese Sondergruppe gehört zur Fertigkeit „%s“,\ndie durch %s bereitgestellt wird.\nDu kannst die Gruppe nicht löschen. Sie verschwindet, wenn du %s
+un-allocate the node.;den Knoten nicht mehr belegst.
+un-equip the item.;den Gegenstand nicht mehr ausrüstest.
+You cannot add support gems to this group, but support gems in\nany other group socketed into %s\nwill automatically apply to the skill.;Du kannst dieser Gruppe keine Unterstützungsgemmen hinzufügen. Unterstützungsgemmen aus\nanderen Gruppen, die in %s eingefasst sind,\nwirken aber automatisch auf die Fertigkeit.
+
+# Reiter Fertigkeiten (Fertigkeits- und Skill-Set-Listen)
+Manage Skill Sets;Skill-Sets verwalten
+Done;Fertig
+Socket Groups:;Fertigkeitsgruppen:
+Delete All;Alle löschen
+Are you sure you want to delete all socket groups in this build?;Sollen wirklich alle Fertigkeitsgruppen in diesem Build gelöscht werden?
+Enter name for new skill set:;Neuer Name für das neue Skill-Set:
+Enter name for this skill set:;Neuer Name für dieses Skill-Set:
+Create Skill Set;Skill-Set erstellen
+Copy Skill Set;Skill-Set kopieren
+Rename Skill Set;Skill-Set umbenennen
+Set Name;Name festlegen
+(Current);(aktuell)
+
+# Reiter Fertigkeiten (Gemmen-Auswahl)
+Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area;Tag-Suchen mit Doppelpunkt einleiten und mit Minus ausschließen, z. B. :fire:lightning:-cold:area
+"Socketed in" item must be set in order to add an imbued support.\nOnly one imbued support is allowed per item.;Der Gegenstand unter „Eingefasst in“ muss gesetzt sein, um eine eingeflößte Unterstützung hinzuzufügen.\nPro Gegenstand ist nur eine eingeflößte Unterstützung erlaubt.
+Only show Support gems;Nur Unterstützungsgemmen anzeigen
+Only show Active gems;Nur aktive Gemmen anzeigen

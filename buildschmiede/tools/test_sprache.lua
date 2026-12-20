@@ -5,7 +5,8 @@
 --   2. fehlende Eintraege bleiben englisch, mit und ohne Formatargumente
 --   3. Farbcodes (^7) werden beim Nachschlagen ignoriert
 --   4. Seitenleiste, obere Leiste (Charakter, Stufe) und Build-Auswahl auf Deutsch
---   5. sprache:setzeSprache("en") schaltet zurueck auf Englisch
+--   5. Reiter Fertigkeiten (Issue #3, Teil 2): Listen, Dropdowns, Knopfbreiten
+--   6. sprache:setzeSprache("en") schaltet zurueck auf Englisch
 --
 -- Aufruf (aus pob_src/src):
 --   luajit ../buildschmiede/tools/test_sprache.lua
@@ -65,10 +66,43 @@ pruefe("Build-Auswahl Loeschen", liste.controls.delete.label, "Löschen")
 pruefe("Sortierung Klasse", liste.controls.sort.list[2].label, "Nach Klasse sortieren")
 pruefe("Sortierung Stufe", liste.controls.sort.list[4].label, "Nach Stufe sortieren")
 
--- 5. Umschaltung
+-- 5. Reiter Fertigkeiten
+local st = build.skillsTab
+pruefe("Fertigkeitsgruppen-Label", st.controls.groupList.label, "^7Fertigkeitsgruppen:")
+pruefe("Knopf Loeschen (Gruppe)", st.controls.groupList.controls.delete.label, "Löschen")
+pruefe("Knopf Alle loeschen", st.controls.groupList.controls.deleteAll.label, "Alle löschen")
+pruefe("Knopf Neu (Gruppe)", st.controls.groupList.controls.new.label, "Neu")
+pruefe("Tipp Titel", st.controls.groupTip.label:sub(1, 22), "^7Tipps zur Bedienung:")
+pruefe("Gemmen-Optionen-Label", st.controls.optionSection.label, "Gemmen-Optionen")
+pruefe("Dropdown Sortierung Gesamt-DPS", st.controls.sortGemsByDPSFieldControl.list[1].label, "Gesamt-DPS")
+pruefe("Dropdown Sortierung Kombinierter DPS", st.controls.sortGemsByDPSFieldControl.list[2].label, "Kombinierter DPS")
+pruefe("Dropdown Sortierung Treffer-DPS", st.controls.sortGemsByDPSFieldControl.list[3].label, "Treffer-DPS")
+pruefe("Dropdown Sortierung Schaden ueber Zeit", st.controls.sortGemsByDPSFieldControl.list[5].label, "Schaden über Zeit")
+pruefe("Dropdown Sortierung Verkraftbarer Schaden", st.controls.sortGemsByDPSFieldControl.list[9].label, "Verkraftbarer Schaden")
+pruefe("Dropdown Gem-Typ Alle", st.controls.showSupportGemTypes.list[1].label, "Alle")
+pruefe("Dropdown Gem-Typ Regulaer", st.controls.showSupportGemTypes.list[2].label, "Regulär")
+pruefe("Dropdown Gem-Typ Aussergewoehnlich", st.controls.showSupportGemTypes.list[3].label, "Außergewöhnlich")
+pruefe("Dropdown Gemmenstufe Normales Maximum", st.controls.defaultLevel.list[1].label, "Normales Maximum")
+pruefe("Dropdown Gemmenstufe Verderbtes Maximum", st.controls.defaultLevel.list[2].label, "Verderbtes Maximum")
+pruefe("Dropdown Gemmenstufe Erwecktes Maximum", st.controls.defaultLevel.list[3].label, "Erwecktes Maximum")
+pruefe("Dropdown Gemmenstufe Charakterstufe", st.controls.defaultLevel.list[4].label, "An Charakterstufe anpassen")
+pruefe("Dropdown Gemmenstufe Stufe 1", st.controls.defaultLevel.list[5].label, "Stufe 1")
+pruefe("Gemmenstufe Beschreibung mehrzeilig", st.controls.defaultLevel.list[2].description:find("Erweckte Gemmen", 1, true) ~= nil, true)
+pruefe("Farbcode nach Leerzeichen", L("  ^9(Current)"), "  ^9(aktuell)")
+pruefe("Format Sondergruppe", L("Enable %s:", "Feuerball"), "Feuerball aktivieren:")
+local ssl = new("SkillSetListControl"):SkillSetListControl(nil, {0, 50, 350, 200}, st)
+pruefe("Skill-Sets Knopf Kopieren", ssl.controls.copy.label, "Kopieren")
+pruefe("Skill-Sets Knopf Loeschen", ssl.controls.delete.label, "Löschen")
+pruefe("Skill-Sets Knopf Umbenennen", ssl.controls.rename.label, "Umbenennen")
+pruefe("Skill-Sets Knopf Neu", ssl.controls.new.label, "Neu")
+
+-- 6. Umschaltung
 sprache:setzeSprache("en")
 pruefe("Englisch: L('Calcs')", L("Calcs"), "Calcs")
 pruefe("Englisch: L('Sort by Class')", L("Sort by Class"), "Sort by Class")
+pruefe("Englisch: L('Full DPS')", L("Full DPS"), "Full DPS")
+pruefe("Englisch: L('Manage Skill Sets')", L("Manage Skill Sets"), "Manage Skill Sets")
+pruefe("Englisch: L('  ^9(Current)')", L("  ^9(Current)"), "  ^9(Current)")
 
 print(fehler == 0 and "Alle Tests bestanden." or ("%d Fehler."):format(fehler))
 os.exit(fehler == 0 and 0 or 1)

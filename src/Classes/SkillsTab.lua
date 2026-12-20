@@ -11,68 +11,66 @@ local m_min = math.min
 local m_max = math.max
 
 local groupSlotDropList = {
-	{ label = "None" },
-	{ label = "Weapon 1", slotName = "Weapon 1" },
-	{ label = "Weapon 2", slotName = "Weapon 2" },
-	{ label = "Weapon 1 (Swap)", slotName = "Weapon 1 Swap" },
-	{ label = "Weapon 2 (Swap)", slotName = "Weapon 2 Swap" },
-	{ label = "Helmet", slotName = "Helmet" },
-	{ label = "Body Armour", slotName = "Body Armour" },
-	{ label = "Gloves", slotName = "Gloves" },
-	{ label = "Boots", slotName = "Boots" }, 
-	{ label = "Amulet", slotName = "Amulet" },
+	{ label = L("None") },
+	{ label = L("Weapon 1"), slotName = "Weapon 1" },
+	{ label = L("Weapon 2"), slotName = "Weapon 2" },
+	{ label = L("Weapon 1 (Swap)"), slotName = "Weapon 1 Swap" },
+	{ label = L("Weapon 2 (Swap)"), slotName = "Weapon 2 Swap" },
+	{ label = L("Helmet"), slotName = "Helmet" },
+	{ label = L("Body Armour"), slotName = "Body Armour" },
+	{ label = L("Gloves"), slotName = "Gloves" },
+	{ label = L("Boots"), slotName = "Boots" }, 
+	{ label = L("Amulet"), slotName = "Amulet" },
 	{ label = "Ring 1", slotName = "Ring 1" },
 	{ label = "Ring 2", slotName = "Ring 2" },
 	{ label = "Ring 3", slotName = "Ring 3" },
-	{ label = "Belt", slotName = "Belt" },
+	{ label = L("Belt"), slotName = "Belt" },
 }
 
 local defaultGemLevelList = {
 	{
-		label = "Normal Maximum",
-		description = "All gems default to their highest valid non-corrupted gem level.",
+		label = L("Normal Maximum"),
+		description = L("All gems default to their highest valid non-corrupted gem level."),
 		gemLevel = "normalMaximum",
 	},
 	{
-		label = "Corrupted Maximum",
-		description = [[Normal gems default to their highest valid corrupted gem level.
-Awakened gems default to their highest valid non-corrupted gem level.]],
+		label = L("Corrupted Maximum"),
+		description = L("Normal gems default to their highest valid corrupted gem level.\nAwakened gems default to their highest valid non-corrupted gem level."),
 		gemLevel = "corruptedMaximum",
 	},
 	{
-		label = "Awakened Maximum",
-		description = "All gems default to their highest valid corrupted gem level.",
+		label = L("Awakened Maximum"),
+		description = L("All gems default to their highest valid corrupted gem level."),
 		gemLevel = "awakenedMaximum",
 	},
 	{
-		label = "Match Character Level",
-		description = [[All gems default to their highest valid non-corrupted gem level that your character meets the level requirement for.
-This hides gems with a minimum level requirement above your character level, preventing them from showing up in the dropdown list.]],
+		label = L("Match Character Level"),
+		description = L("All gems default to their highest valid non-corrupted gem level that your character meets the level requirement for.\nThis hides gems with a minimum level requirement above your character level, preventing them from showing up in the dropdown list."),
 		gemLevel = "characterLevel",
 	},
 	{
-		label = "Level 1",
-		description = "All gems default to level 1.",
+		label = L("Level 1"),
+		description = L("All gems default to level 1."),
 		gemLevel = "levelOne",
 	},
 }
 
 local showSupportGemTypeList = {
-	{ label = "All", show = "ALL" },
-	{ label = "Non-Exceptional", show = "NORMAL" },
-	{ label = "Exceptional", show = "EXCEPTIONAL" },
+	{ label = L("All"), show = "ALL" },
+	{ label = L("Non-Exceptional"), show = "NORMAL" },
+	{ label = L("Exceptional"), show = "EXCEPTIONAL" },
 }
 
 local sortGemTypeList = {
-	{ label = "Full DPS", type = "FullDPS" },
-	{ label = "Combined DPS", type = "CombinedDPS" },
-	{ label = "Hit DPS", type = "TotalDPS" },
-	{ label = "Average Hit", type = "AverageDamage" },
-	{ label = "DoT DPS", type = "TotalDot" },
-	{ label = "Bleed DPS", type = "BleedDPS" },
-	{ label = "Ignite DPS", type = "IgniteDPS" },
-	{ label = "Poison DPS", type = "TotalPoisonDPS" },
-	{ label = "Effective Hit Pool", type = "TotalEHP" },
+	{ label = L("Full DPS"), type = "FullDPS" },
+	{ label = L("Combined DPS"), type = "CombinedDPS" },
+	{ label = L("Hit DPS"), type = "TotalDPS" },
+	{ label = L("Average Hit"), type = "AverageDamage" },
+	{ label = L("DoT DPS"), type = "TotalDot" },
+	{ label = L("Bleed DPS"), type = "BleedDPS" },
+	{ label = L("Ignite DPS"), type = "IgniteDPS" },
+	{ label = L("Poison DPS"), type = "TotalPoisonDPS" },
+	{ label = L("Effective Hit Pool"), type = "TotalEHP" },
 }
 
 ---@class SkillsTab: UndoHandler, ControlHost, Control
@@ -104,28 +102,22 @@ function SkillsTabClass:SkillsTab(build)
 	self.controls.setSelect.enabled = function()
 		return #self.skillSetOrderList > 1
 	end
-	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, "^7Skill set:")
-	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, "Manage...", function()
+	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, L("^7Skill set:"))
+	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, L("Manage..."), function()
 		self:OpenSkillSetManagePopup()
 	end)
 
 	-- Socket group list
 	self.controls.groupList = new("SkillListControl"):SkillListControl({ "TOPLEFT", self, "TOPLEFT" }, { 20, 54, 360, 300 }, self)
-	self.controls.groupTip = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { 0, 8, 0, 14 }, 
-[[
-^7Usage Tips:
-- You can copy/paste socket groups using Ctrl+C and Ctrl+V.
-- Ctrl + Click to enable/disable socket groups.
-- Ctrl + Right click to include/exclude in FullDPS calculations.
-- Right click to set as the Main skill group.
-]]
+	self.controls.groupTip = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { 0, 8, 0, 14 },
+	L("^7Usage Tips:\n- You can copy/paste socket groups using Ctrl+C and Ctrl+V.\n- Ctrl + Click to enable/disable socket groups.\n- Ctrl + Right click to include/exclude in FullDPS calculations.\n- Right click to set as the Main skill group.")
 	)
 
 	-- Gem options
 	local optionInputsX = 170
 	local optionInputsY = 45
-	self.controls.optionSection = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { 0, optionInputsY + 50, 360, 156 }, "Gem Options")
-	self.controls.sortGemsByDPS = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 70, 20 }, "Sort gems by DPS:", function(state)
+	self.controls.optionSection = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { 0, optionInputsY + 50, 360, 156 }, L("Gem Options"))
+	self.controls.sortGemsByDPS = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 70, 20 }, L("Sort gems by DPS:"), function(state)
 		self.sortGemsByDPS = state
 	end, nil, true)
 	self.controls.sortGemsByDPSFieldControl = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.sortGemsByDPS, "RIGHT" }, { 10, 0, 140, 20 }, sortGemTypeList, function(index, value)
@@ -140,16 +132,16 @@ function SkillsTabClass:SkillsTab(build)
 			tooltip:AddLine(16, "^7" .. value.description)
 		end
 	end
-	self.controls.defaultLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.defaultLevel, "LEFT" }, { -4, 0, 0, 16 }, "^7Default gem level:")
+	self.controls.defaultLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.defaultLevel, "LEFT" }, { -4, 0, 0, 16 }, L("^7Default gem level:"))
 	self.controls.defaultQuality = new("EditControl"):EditControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 118, 60, 20 }, nil, nil, "%D", 2, function(buf)
 		self.defaultGemQuality = m_min(tonumber(buf) or 0, 23)
 	end)
-	self.controls.defaultQualityLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.defaultQuality, "LEFT" }, { -4, 0, 0, 16 }, "^7Default gem quality:")
+	self.controls.defaultQualityLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.defaultQuality, "LEFT" }, { -4, 0, 0, 16 }, L("^7Default gem quality:"))
 	self.controls.showSupportGemTypes = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 142, 170, 20 }, showSupportGemTypeList, function(index, value)
 		self.showSupportGemTypes = value.show
 	end)
-	self.controls.showSupportGemTypesLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.showSupportGemTypes, "LEFT" }, { -4, 0, 0, 16 }, "^7Show support gems:")
-	self.controls.showLegacyGems = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 166, 20 }, "^7Show legacy gems:", function(state)
+	self.controls.showSupportGemTypesLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.showSupportGemTypes, "LEFT" }, { -4, 0, 0, 16 }, L("^7Show support gems:"))
+	self.controls.showLegacyGems = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.groupList, "BOTTOMLEFT" }, { optionInputsX, optionInputsY + 166, 20 }, L("^7Show legacy gems:"), function(state)
 		self.showLegacyGems = state
 	end)
 
@@ -168,7 +160,7 @@ function SkillsTabClass:SkillsTab(build)
 		self:AddUndoState()
 		self.build.buildFlag = true
 	end)
-	self.controls.groupSlotLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 0, 30, 0, 16 }, "^7Socketed in:")
+	self.controls.groupSlotLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 0, 30, 0, 16 }, L("^7Socketed in:"))
 	self.controls.groupSlot = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.anchorGroupDetail, "TOPLEFT" }, { 85, 28, 130, 20 }, groupSlotDropList, function(index, value)
 		-- maintain imbued support to new slot
 		if self.imbuedSupportBySlot[self.displayGroup.slot] and self.displayGroup.imbuedSupport then
@@ -189,27 +181,27 @@ function SkillsTabClass:SkillsTab(build)
 	self.controls.groupSlot.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
 		if mode == "OUT" or index == 1 then
-			tooltip:AddLine(16, "Select the item in which this skill is socketed.")
-			tooltip:AddLine(16, "This will allow the skill to benefit from modifiers on the item that affect socketed gems.")
+			tooltip:AddLine(16, L("Select the item in which this skill is socketed."))
+			tooltip:AddLine(16, L("This will allow the skill to benefit from modifiers on the item that affect socketed gems."))
 		else
 			local slot = self.build.itemsTab.slots[value.slotName]
 			local ttItem = self.build.itemsTab.items[slot.selItemId]
 			if ttItem then
 				self.build.itemsTab:AddItemTooltip(tooltip, ttItem, slot)
 			else
-				tooltip:AddLine(16, "No item is equipped in this slot.")
+				tooltip:AddLine(16, L("No item is equipped in this slot."))
 			end
 		end
 	end
 	self.controls.groupSlot.enabled = function()
 		return self.displayGroup.source == nil
 	end
-	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.groupSlot, "RIGHT" }, { 70, 0, 20 }, "Enabled:", function(state)
+	self.controls.groupEnabled = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.groupSlot, "RIGHT" }, { 70, 0, 20 }, L("Enabled:"), function(state)
 		self.displayGroup.enabled = state
 		self:AddUndoState()
 		self.build.buildFlag = true
 	end)
-	self.controls.includeInFullDPS = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.groupEnabled, "RIGHT" }, { 145, 0, 20 }, "Include in Full DPS:", function(state)
+	self.controls.includeInFullDPS = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.groupEnabled, "RIGHT" }, { 145, 0, 20 }, L("Include in Full DPS:"), function(state)
 		self.displayGroup.includeInFullDPS = state
 		self:AddUndoState()
 		self.build.buildFlag = true
@@ -233,11 +225,11 @@ function SkillsTabClass:SkillsTab(build)
 		local item = getSelectedItem()
 		local socketLine = ""
 		if item and item.base and not item.base.socketLimit then
-			socketLine = "This item cannot have sockets"
+			socketLine = L("This item cannot have sockets")
 		elseif item then
 			socketLine = self.build.itemsTab:GetSocketDescriptionLine(item)
 		end
-		return "^7Item sockets: " .. socketLine
+		return L("^7Item sockets: ") .. socketLine
 	end)
 	self.controls.socketsLabel.shown = function()
 		local item = getSelectedItem()
@@ -253,7 +245,7 @@ function SkillsTabClass:SkillsTab(build)
 		local maxSockets = (item.base.socketLimit or 0) - abyssalSocketCount
 		return maxSockets, abyssalSocketCount
 	end
-	self.controls.optimiseSockets = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.socketsLabel, "RIGHT" }, { 4, 0, 120, 18 }, "Optimise Sockets", function()
+	self.controls.optimiseSockets = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.socketsLabel, "RIGHT" }, { 4, 0, 125, 18 }, L("Optimise Sockets"), function()
 		local item, groupSlot = getSelectedItem()
 		if not item or not groupSlot or not item.base then
 			return
@@ -318,7 +310,7 @@ function SkillsTabClass:SkillsTab(build)
 	-- buildFlag to true triggers the reload/run the CalcSetup to add on the support
 	-- the last var in the GemSelectControl init, the true, sets imbuedSelect to true which sets the level to 1 and support filtering
 	self.imbuedSupportBySlot = { }
-	self.controls.imbuedSupportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.socketsLabel, "BOTTOMLEFT", true }, { 0, 8, 0, 16 }, colorCodes.CRAFTED .. "Imbued Support:")
+	self.controls.imbuedSupportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.socketsLabel, "BOTTOMLEFT", true }, { 0, 8, 0, 16 }, colorCodes.CRAFTED .. L("Imbued Support:"))
 	self.controls.imbuedSupport = new("GemSelectControl"):GemSelectControl({ "LEFT", self.controls.imbuedSupportLabel, "RIGHT" }, { 8, 0, 250, 20 }, self, 1, function(gemData, _, _, gemMatch, slotName)
 		local targetSlot = slotName or (self.displayGroup and self.displayGroup.slot)
 		if not targetSlot then
@@ -368,7 +360,7 @@ function SkillsTabClass:SkillsTab(build)
 	end
 	self.controls.imbuedSupportClear.tooltipText = "Remove this imbued support."
 
-	self.controls.groupCountLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.includeInFullDPS, "RIGHT" }, { 16, 0, 0, 16 }, "^7Count:")
+	self.controls.groupCountLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.includeInFullDPS, "RIGHT" }, { 16, 0, 0, 16 }, L("^7Count:"))
 	self.controls.groupCountLabel.shown = function()
 		return self.displayGroup.source ~= nil
 	end
@@ -387,12 +379,11 @@ function SkillsTabClass:SkillsTab(build)
 	self.controls.sourceNote.label = function()
 		local label
 		if self.displayGroup.explodeSources then
-			label = [[^7This is a special group created for the enemy explosion effect,
-which comes from the following sources:]]
+			label = L("^7This is a special group created for the enemy explosion effect,\nwhich comes from the following sources:")
 			for _, source in ipairs(self.displayGroup.explodeSources) do
 				label = label .. "\n\t" .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???")
 			end
-			label = label .. "^7\nYou cannot delete this group, but it will disappear if you lose the above sources."
+			label = label .. L("^7\nYou cannot delete this group, but it will disappear if you lose the above sources.")
 		else
 			local activeGem = self.displayGroup.gemList[1]
 			local sourceName
@@ -404,13 +395,12 @@ which comes from the following sources:]]
 				sourceName = "'" .. colorCodes["NORMAL"] .. "?"
 			end
 			sourceName = sourceName .. "^7'"
-			label = [[^7This is a special group created for the ']] .. activeGem.color .. (activeGem.grantedEffect and activeGem.grantedEffect.name or activeGem.nameSpec) .. [[^7' skill,
-which is being provided by ]] .. sourceName .. [[.
-You cannot delete this group, but it will disappear if you ]] .. (self.displayGroup.sourceNode and [[un-allocate the node.]] or [[un-equip the item.]])
+			label = L("^7This is a special group created for the '%s' skill,\nwhich is being provided by %s.\nYou cannot delete this group, but it will disappear if you %s",
+				activeGem.color .. (activeGem.grantedEffect and activeGem.grantedEffect.name or activeGem.nameSpec),
+				sourceName,
+				self.displayGroup.sourceNode and L("un-allocate the node.") or L("un-equip the item."))
 			if not self.displayGroup.noSupports and not self.displayGroup.sourceNode then
-				label = label .. "\n\n" .. [[You cannot add support gems to this group, but support gems in
-any other group socketed into ]] .. sourceName .. [[
-will automatically apply to the skill.]]
+				label = label .. "\n\n" .. L("You cannot add support gems to this group, but support gems in\nany other group socketed into %s\nwill automatically apply to the skill.", sourceName)
 			end
 		end
 		return label
@@ -429,11 +419,11 @@ will automatically apply to the skill.]]
 	self.anchorGemSlots = new("Control"):Control({ "TOPLEFT", self.controls.imbuedSupportLabel, "BOTTOMLEFT" }, { 0, 30, 0, 0 })
 	self.gemSlots = {}
 	self:CreateGemSlot(1)
-	self.controls.gemNameHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].nameSpec, "TOPLEFT"}, {0, -2, 0, 16}, "^7Gem name:")
-	self.controls.gemLevelHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].level, "TOPLEFT"}, {0, -2, 0, 16}, "^7Level:")
-	self.controls.gemQualityHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].quality, "TOPLEFT"}, {0, -2, 0, 16}, "^7Quality:")
-	self.controls.gemEnableHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].enabled, "TOPLEFT"}, {-16, -2, 0, 16}, "^7Enabled:")
-	self.controls.gemCountHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].count, "TOPLEFT"}, {8, -2, 0, 16}, "^7Count:")
+	self.controls.gemNameHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].nameSpec, "TOPLEFT"}, {0, -2, 0, 16}, L("^7Gem name:"))
+	self.controls.gemLevelHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].level, "TOPLEFT"}, {0, -2, 0, 16}, L("^7Level:"))
+	self.controls.gemQualityHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].quality, "TOPLEFT"}, {0, -2, 0, 16}, L("^7Quality:"))
+	self.controls.gemEnableHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].enabled, "TOPLEFT"}, {-16, -2, 0, 16}, L("^7Enabled:"))
+	self.controls.gemCountHeader = new("LabelControl"):LabelControl({"BOTTOMLEFT", self.gemSlots[1].count, "TOPLEFT"}, {8, -2, 0, 16}, L("^7Count:"))
 	return self
 end
 
@@ -1054,7 +1044,7 @@ function SkillsTabClass:CreateGemSlot(index)
 		return self:IsShown() and (DrawStringWidth(16, "VAR", slot.enableGlobal1:GetProperty("label")) + 5) or 0
 	end
 	slot.enableGlobal1.label = function()
-		return "Enable "..self.displayGroup.gemList[index].gemData.grantedEffectList[1].name..":"
+		return L("Enable %s:", self.displayGroup.gemList[index].gemData.grantedEffectList[1].name)
 	end
 	self.controls["gemSlot"..index.."EnableGlobal1"] = slot.enableGlobal1
 
@@ -1454,9 +1444,9 @@ end
 
 -- Opens the skill set manager
 function SkillsTabClass:OpenSkillSetManagePopup()
-	main:OpenPopup(370, 290, "Manage Skill Sets", {
+	main:OpenPopup(370, 290, L("Manage Skill Sets"), {
 		new("SkillSetListControl"):SkillSetListControl(nil, {0, 50, 350, 200}, self),
-		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, "Done", function()
+		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, L("Done"), function()
 			main:ClosePopup()
 		end),
 	})
