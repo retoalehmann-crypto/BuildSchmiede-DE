@@ -31,7 +31,7 @@ function CustomModBlockClass:CustomModBlockControl(anchor, rect, configTab, bloc
 	self.blockIndex = blockIndex
 	self.blockData = blockData
 
-	self.controls.deleteBtn = new("ButtonControl"):ButtonControl({"TOPLEFT", self, "TOPLEFT"}, {0, 0, 20, 18}, "^1X", function()
+	self.controls.deleteBtn = new("ButtonControl"):ButtonControl({"TOPLEFT", self, "TOPLEFT"}, {0, 0, 20, 18}, L("^1X"), function()
 		local customModsList = configTab.configSets[configTab.activeConfigSetId].customModsList
 		table.remove(customModsList, blockIndex)
 		if #customModsList == 0 then
@@ -50,7 +50,7 @@ function CustomModBlockClass:CustomModBlockControl(anchor, rect, configTab, bloc
 		configTab.build.buildFlag = true
 	end)
 
-	self.controls.addModBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.titleEdit, "RIGHT"}, {6, 0, 58, 18}, "^7Add Mod", function()
+	self.controls.addModBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.titleEdit, "RIGHT"}, {6, 0, 58, 18}, L("^7Add Mod"), function()
 		configModBrowser.OpenAddModPopup(self.configTab, blockData)
 	end)
 
@@ -173,8 +173,8 @@ function ConfigTabClass:ConfigTab(build)
 	self.controls.setSelect.enabled = function()
 		return #self.configSetOrderList > 1
 	end
-	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, "^7Config set:")
-	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, "Manage...", function()
+	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, L("^7Config set:"))
+	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, L("Manage..."), function()
 		self:OpenConfigSetManagePopup()
 	end)
 
@@ -815,7 +815,7 @@ function ConfigTabClass:ConfigTab(build)
 	end
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({"TOPRIGHT",self,"TOPRIGHT"}, {0, 0, 18, 0}, 50, "VERTICAL", true)
 	if self.customSection then
-		self.controls.customModsAddBlock = new("ButtonControl"):ButtonControl({"TOPLEFT", self.customSection, "TOPLEFT"}, {8, 0, 120, 20}, "^7Add Mod Group", function()
+		self.controls.customModsAddBlock = new("ButtonControl"):ButtonControl({"TOPLEFT", self.customSection, "TOPLEFT"}, {8, 0, 120, 20}, L("^7Add Mod Group"), function()
 			local customModsList = self.configSets[self.activeConfigSetId].customModsList
 			t_insert(customModsList, { title = "Group " .. (#customModsList + 1), enabled = true, text = "" })
 			self:UpdateCustomModsControls()
@@ -1270,9 +1270,9 @@ function ConfigTabClass:RestoreUndoState(state)
 end
 
 function ConfigTabClass:OpenConfigSetManagePopup()
-	main:OpenPopup(370, 290, "Manage Config Sets", {
+	main:OpenPopup(370, 290, L("Manage Config Sets"), {
 		new("ConfigSetListControl"):ConfigSetListControl(nil, {0, 50, 350, 200}, self),
-		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, "Done", function()
+		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, L("Done"), function()
 			main:ClosePopup()
 		end),
 	})

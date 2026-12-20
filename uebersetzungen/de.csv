@@ -1,6 +1,6 @@
 en;de
 # BuildSchmiede DE - Oberflaechentexte
-# Format: englischer Originaltext; deutsche Uebersetzung
+# Format: englischer Originaltext, dann Semikolon, dann deutsche Uebersetzung
 # Trennzeichen: erstes Semikolon. Farbcodes (^7) am Anfang nicht angeben.
 # Zeilen mit # sind Kommentare. Fehlende Eintraege bleiben englisch.
 # Zeilenumbrueche im Text werden als \n geschrieben (zwei Zeichen, wie im Lua-Code).
@@ -507,3 +507,897 @@ Maximum value: ;Maximalwert:
 Tip: Right click to edit the %s for this node;Tipp: Rechtsklick, um %s dieses Knotens zu bearbeiten
 runegraft;Runenveredelung
 tattoo;Tattoo
+# Berechnungen, Vergleich, Handel, Gruppe, Konfiguration (Teil 6, u. a. alle Konfigurationsbeschriftungen)
+\n^7Used to fill in defaults for specific boss skills if the boss config is not set\n\nBosses' damage is modified by roll range configuration, defaulted at a 70% roll, at the normal monster level for your character level (capped at 85)\nFill in the exact damage numbers if more precision is needed;\n^7Wird verwendet, um Standardwerte für bestimmte Boss-Fertigkeiten einzusetzen, wenn die Boss-Konfiguration nicht festgelegt ist\n\nDer Schaden von Bossen wird durch die Konfiguration der Wertebereiche angepasst. Standardmäßig wird ein Wurf von 70 % angenommen und die normale Monsterstufe für deine Charakterstufe verwendet (maximal Stufe 85)\nTrage die genauen Schadenswerte ein, wenn mehr Präzision erforderlich ist
+# Carrion Golem = # Chaos Golem:;# Carrion Golem = # Chaos Golem:
+# Chaos Golem = # Stone Golem:;# Chaos Golem = # Stone Golem:
+# Stone Golem = # Carrion Golem:;# Stone Golem = # Carrion Golem:
+# of Active Arrows:;Anzahl aktiver Pfeile:
+# of Active Spectral Tigers:;Anzahl aktiver Spectral Tigers:
+# of Active Spectral Wolves:;Anzahl aktiver Spectral Wolves:
+# of Barkskin Stacks:;Anzahl Rindenhaut-Stapel:
+# of Bleeds on enemy (if not maximum):;Anzahl Bluten-Effekte auf dem Gegner (falls nicht Maximum):
+# of Blitz Charges (if not maximum):;Anzahl Blitz-Ladungen (falls nicht Maximum):
+# of Blood Charges (if not maximum):;Anzahl Blut-Ladungen (falls nicht Maximum):
+# of Bloodsoaked Banner stacks on enemy;Anzahl Blutgetränktes Banner-Stapel auf dem Gegner
+# of Blooms nearby (if not maximum):;Anzahl Blüten in der Nähe (falls nicht Maximum):
+# of Brands attached to enemy (if not maximum):;Anzahl am Gegner befestigter Brands (falls nicht Maximum):
+# of Brine Charges (if not maximum):;Anzahl Salz-Ladungen (falls nicht Maximum):
+# of Casts currently waiting:;Anzahl aktuell wartender Zauber:
+# of Challenger Charges (if not maximum):;Anzahl Herausforderer-Ladungen (falls nicht Maximum):
+# of Cinderflame stacks on enemy:;Anzahl Cinderflame-Stapel auf Gegner:
+# of Corpses Consumed Recently:;Anzahl kürzlich verbrauchter Leichen:
+# of Corrosion Stacks:;Anzahl Korrosionsstapel:
+# of Corrupting Cry stacks on enemy;Anzahl Verderbender-Schrei-Stapel auf Gegner
+# of Crab Barriers (if not maximum):;Anzahl Krabbenbarrieren (falls nicht Maximum):
+# of Empty White Sockets;Anzahl leerer weißer Fassungen
+# of Empty ^x7070FFBlue^7 Sockets;Anzahl leerer ^x7070FFblauer^7 Fassungen
+# of Empty ^x70FF70Green^7 Sockets;Anzahl leerer ^x70FF70grüner^7 Fassungen
+# of Empty ^xE05030Red^7 Sockets;Anzahl leerer ^xE05030roter^7 Fassungen
+# of Endurance Charges (if not maximum):;Anzahl Ausdauerladungen (falls nicht Maximum):
+# of Endurance Charges lost Recently:;Anzahl kürzlich verlorener Ausdauerladungen:
+# of Enemies Killed Recently:;Anzahl kürzlich getöteter Gegner:
+# of Enemies Killed by Minions Recently:;Anzahl kürzlich von Kreaturen getöteter Gegner:
+# of Enemies Killed by Totems Recently:;Anzahl kürzlich von Totems getöteter Gegner:
+# of Enemies affected:;Anzahl betroffener Gegner:
+# of Ensnare Stacks:;Anzahl Umschlingungsstapel:
+# of Fleshrend stacks on enemy:;Anzahl Fleshrend-Stapel auf dem Gegner:
+# of Fortification Stacks (if not maximum):;Anzahl Befestigungsstapel (falls nicht Maximum):
+# of Fragile Regrowth Stacks:;Anzahl Stapel von Zerbrechlichem Nachwachsen:
+# of Frenzy Charges (if not maximum):;Anzahl Rasereiladungen (falls nicht Maximum):
+# of Gale Force:;Anzahl Sturmkraft:
+# of Ghost Shrouds (if not maximum):;Anzahl Geisterschleier (falls nicht Maximum):
+# of Grasping Vines affecting enemy:;Anzahl rankender Ranken auf dem Gegner:
+# of Hits Suppressed Recently:;Anzahl kürzlich unterdrückter Treffer:
+# of Impales on enemy (if not maximum):;Anzahl Pfählungen auf dem Gegner (falls nicht Maximum):
+# of Inspiration Charges (if not maximum):;Anzahl Inspirationsladungen (falls nicht Maximum):
+# of Intensity:;Anzahl Intensität:
+# of Lunar Protection:;Anzahl Mondschutz:
+# of Lunar Resistance:;Anzahl Mondwiderstand:
+# of Mania Stacks;Anzahl Manie-Stapel
+# of Mines Detonated Recently:;Anzahl kürzlich detonierter Minen:
+# of Mines per throw:;Anzahl Minen pro Wurf:
+# of Minion Soul Eater Stacks:;Anzahl Seelenfresser-Stapel der Kreaturen:
+# of Momentum (if not average):;Anzahl Schwung (falls nicht Durchschnitt):
+# of Nearby Allies:;Anzahl Verbündete in der Nähe:
+# of Nearby Bleeding Enemies:;Anzahl blutende Gegner in der Nähe:
+# of Nearby Corpses:;Anzahl Leichen in der Nähe:
+# of Nearby Non-Golem Minions:;Anzahl Nicht-Golem-Kreaturen in der Nähe:
+# of Non-Instant Spells Cast Recently:;Anzahl kürzlich gewirkter nicht sofortiger Zauber:
+# of Non-^xADAA47Shocked ^7Enemies ^xADAA47Shocked ^7 Recently:;Anzahl nicht-^xADAA47geschockter ^7Gegner, die kürzlich ^xADAA47geschockt ^7wurden:
+# of Otherworldly Pressure Stacks:;Anzahl Andersweltlicher Druck-Stapel:
+# of Overlapping Beams:;Anzahl überlappender Strahlen:
+# of Overlapping Pods:;Anzahl überlappender Kapseln:
+# of Overlapping Spikes:;Anzahl überlappender Stacheln:
+# of Overloaded Intensity:;Anzahl überladener Intensität:
+# of Permanent Minions (if not maximum):;Anzahl permanenter Kreaturen (falls nicht Maximum):
+# of Poison on You:;Anzahl Gift auf Euch:
+# of Poison on enemy:;Anzahl Gift auf Gegner:
+# of Poisons applied Recently:;Anzahl kürzlich angewendeter Gifte:
+# of Power Charges (if not maximum):;Anzahl Machtladungen (falls nicht Maximum):
+# of Rampage Kills:;Anzahl Amok-Kills:
+# of Recently Applied Ailments:;Anzahl kürzlich angewendeter Beeinträchtigungen:
+# of Rupture stacks?;Anzahl Ruptur-Stapel?
+# of Sextants affecting the area;Anzahl Sextanten, die das Gebiet beeinflussen
+# of Shotgunning Projectiles:;Anzahl gleichzeitig treffender Projektile:
+# of Siphoning Charges (if not maximum):;Anzahl Siphonladung (falls nicht Maximum):
+# of Skills Used Recently:;Anzahl kürzlich verwendeter Fertigkeiten:
+# of Snipe stages:;Anzahl Snipe-Phasen:
+# of Soul Eater Stacks:;Anzahl Seelenfresser-Ansammlungen:
+# of Spider's Web Stacks:;Anzahl Spinnennetz-Ansammlungen:
+# of Spiders:;Anzahl Spinnen:
+# of Spirit Charges:;Anzahl Geisterladungen:
+# of Spirit Infusions:;Anzahl Geisterinfusionen:
+# of Summoned Minions (if not maximum):;Anzahl beschworener Kreaturen (falls nicht Maximum):
+# of Summoned Totems (if not maximum):;Anzahl beschworener Totems (falls nicht Maximum):
+# of Sunscald Stacks:;Anzahl Sonnenbrand-Ansammlungen:
+# of Traps Triggered Recently:;Anzahl kürzlich ausgelöster Fallen:
+# of Traps per throw:;Anzahl Fallen pro Wurf:
+# of Trauma Stacks:;Anzahl Trauma-Ansammlungen:
+# of Vaal Skills used in the past 8 Seconds:;Anzahl in den letzten 8 Sekunden verwendeter Vaal-Fertigkeiten:
+# of Virulence Stacks:;Anzahl Virulenz-Ansammlungen:
+# of Warcries Used Recently:;Anzahl kürzlich verwendeter Kriegsschreie:
+# of Weeping Black stacks on enemy:;Anzahl der Weeping-Black-Ansammlungen beim Gegner:
+# of Withered Stacks on you:;Anzahl verkümmerter Stapel auf dir:
+# of Withered Stacks:;Anzahl verkümmerter Stapel:
+# of ^x3F6DB3Freeze ^7/ ^xADAA47Shock ^7/ ^xB97123Ignite ^7on enemy:;Anzahl ^x3F6DB3Eingefroren ^7/ ^xADAA47Geschockt ^7/ ^xB97123Entzündet ^7auf Gegner:
+# of ^x7070FFMana ^7spent Recently:;Anzahl ^x7070FFMana ^7kürzlich verbraucht:
+# of ^xADAA47Shocked ^7Enemies Killed Recently:;Anzahl ^xADAA47geschockter ^7Gegner, die kürzlich getötet wurden:
+# of ^xB97123Ignites ^7applied Recently:;Anzahl kürzlich verursachter ^xB97123Entzündungen^7:
+# of ^xE05030Life ^7spent Recently:;Anzahl ^xE05030Leben ^7kürzlich verbraucht:
+# of active Brands:;Anzahl aktiver Brands:
+# of burning debuffs on enemy:;Anzahl brennender Beeinträchtigungen auf Gegner:
+# of linked Targets:;Anzahl verbundener Ziele:
+# of nearby Enemies:;Anzahl Gegner in der Nähe:
+# of nearby Rare or Unique Enemies:;Anzahl seltener oder einzigartiger Gegner in der Nähe:
+# of non-vaal skill Summoned Minions:;Anzahl beschworener Kreaturen durch Nicht-Vaal-Fertigkeiten:
+# of seconds Affected by a Warcry Buff:;Anzahl Sekunden mit einem Schlachtruf-Buff:
+# of times Skill has Chained:;Anzahl Verkettungen der Fertigkeit:
+# of times Skill has Forked:;Anzahl der Gabelungen der Fertigkeit:
+# of times Skill has Pierced:;Anzahl der Durchbohrungen der Fertigkeit:
+# of times you have been Hit Recently:;Anzahl der Treffer, die du kürzlich erlitten hast:
+# of times your Attacks have Crit Recently:;Anzahl der kritischen Treffer deiner Angriffe kürzlich:
+#% of Curse Expired on enemy:;#% des abgelaufenen Fluchs auf dem Gegner:
+% Wave of Conviction duration expired:;% der abgelaufenen Dauer von Wave of Conviction:
+% chance for second proj to hit:;% Chance, dass das zweite Projektil trifft:
+% increased effect of map mods;% erhöhter Effekt von Kartenmodifikatoren
+-- Select Metric --;-- Metrik auswählen --
+100% Delirious;100 % delirierend
+20% Delirious;20 % delirierend
+40% Delirious;40 % delirierend
+60% Delirious;60 % delirierend
+80% Delirious;80 % delirierend
+<< Search;<< Suchen
+Absolution: Count skill damage once;Absolution: Fertigkeitsschaden nur einmal zählen
+Acceptable Range is: 1 to 10;Zulässiger Bereich: 1 bis 10
+Act 10 (-60%);Akt 10 (-60%)
+Act 5 (-30%);Akt 5 (-30%)
+Active Mines;Aktive Minen
+Active Skill;Aktive Fertigkeit
+Add Implicit to Item;Impliziten Modifikator zu Gegenstand hinzufügen
+Ailment calculation mode:;Berechnungsmodus für Beeinträchtigungen:
+Amount of ^xFF9922Rage ^7Sacrificed (if not maximum):;Menge an ^xFF9922Rage ^7geopfert (falls nicht Maximum):
+Append;Anhängen
+Arcane Cloak:;Arcane Cloak:
+Are you Bleeding?;Blutest du?
+Are you Blinded?;Bist du geblendet?
+Are you Channelling Cyclone?;Kanalisiert du Cyclone?
+Are you Channelling?;Kanalisiert du?
+Are you Elusive?;Bist du Flüchtig?
+Are you Focused?;Bist du Fokussiert?
+Are you Fortified?;Bist du Verstärkt?
+Are you Immune to Curses?;Bist du immun gegen Flüche?
+Are you Insane?;Bist du wahnsinnig?
+Are you Leeching ^x7070FFMana?;Raubst du ^x7070FFMana?
+Are you Leeching ^x88FFFFEnergy Shield?;Raubst du ^x88FFFFEnergieschild?
+Are you Leeching ^xE05030Life?;Raubst du ^xE05030Leben?
+Are you Leeching?;Raubst du?
+Are you Poisoned?;Bist du vergiftet?
+Are you Unbound?;Bist du ungebunden?
+Are you ^x3F6DB3Brittle?;Bist du ^x3F6DB3Spröde?
+Are you ^x3F6DB3Chilled?;Bist du ^x3F6DB3gekühlt?
+Are you ^x3F6DB3Frozen?;Bist du ^x3F6DB3gefroren?
+Are you ^xADAA47Sapped?;Bist du ^xADAA47geschwächt?
+Are you ^xADAA47Shocked?;Bist du ^xADAA47geschockt?
+Are you ^xB97123Burning?;Brennst du ^xB97123?
+Are you ^xB97123Ignited?;Bist du ^xB97123entzündet?
+Are you ^xB97123Scorched?;Bist du ^xB97123versengt?
+Are you always moving?;Bist du immer in Bewegung?
+Are you always on Full ^x7070FFMana?;Hast du immer volles ^x7070FFMana?
+Are you always on Full ^x88FFFFEnergy Shield?;Hast du immer volles ^x88FFFFEnergieschild?
+Are you always on Full ^xE05030Life?;Hast du immer volles ^xE05030Leben?
+Are you always on Low ^x7070FFMana?;Hast du immer wenig ^x7070FFMana?
+Are you always on Low ^x88FFFFEnergy Shield?;Hast du immer wenig ^x88FFFFEnergieschild?
+Are you always on Low ^xE05030Life?;Hast du immer wenig ^xE05030Leben?
+Are you animating Lingering Blades?;Animierst du Lingering Blades?
+Are you in Her Embrace?;Bist du in Her Embrace?
+Are you in a Bloodstorm?;Bist du in einem Bloodstorm?
+Are you in a Sandstorm?;Bist du in einem Sandstorm?
+Are you on Brine Ground?;Befindest du dich auf Brackigem Boden?
+Are you on Caustic Ground?;Befindest du dich auf Ätzendem Boden?
+Are you on Consecrated Ground?;Befindest du dich auf Geweihtem Boden?
+Are you on Fungal Ground?;Befindest du dich auf Pilzboden?
+Are you on Profane Ground?;Befindest du dich auf Entweihtem Boden?
+Are you on ^x3F6DB3Chilled ^7Ground?;Befindest du dich auf ^x3F6DB3gekühltem ^7Boden?
+Are you on ^xADAA47Shocked ^7Ground?;Befindest du dich auf ^xADAA47geschocktem ^7Boden?
+Are you on ^xB97123Burning ^7Ground?;Befindest du dich auf ^xB97123brennendem ^7Boden?
+Are your Minions always on Full ^xE05030Life?;Haben deine Kreaturen immer volles ^xE05030Leben?
+Are your Minions always on Low ^xE05030Life?;Haben deine Kreaturen immer wenig ^xE05030Leben?
+Area of Effect;Wirkungsbereich
+Armour;Rüstung
+Armour calculation mode:;Berechnungsmodus für Rüstung:
+Aspect of Lunaris:;Aspekt des Lunaris:
+Aspect of Solaris:;Aspekt des Solaris:
+Aspect of the Avian:;Ausprägung des Vogels:
+Aspect of the Cat:;Ausprägung der Katze:
+Aspect of the Crab:;Ausprägung der Krabbe:
+Aspect of the Spider:;Ausprägung der Spinne:
+Assassin's Mark:;Assassin's Mark:
+Augyre rotating buff:;Augyre rotierender Buff:
+Aura and Buff Skills;Aura- und Buff-Fertigkeiten
+Aura/Buff Skills;Aura-/Buff-Fertigkeiten
+Average;Durchschnitt
+Bandit quest:;Banditenquest:
+Banner Skills:;Banner-Fertigkeiten:
+Banner Valour:;Banner-Tapferkeit:
+Barkskin:;Barkskin:
+Blade Vortex blade count:;Blade Vortex Klingenanzahl:
+Bladestorm:;Bladestorm:
+Bleed Stack Potential override:;Bluten-Stapelpotenzial überschreiben:
+Blocked a Hit from a Unique enemy in the past 10s?;Einen Treffer eines einzigartigen Gegners in den letzten 10 s geblockt?
+Blood Sacrament:;Blood Sacrament:
+Blood Stance;Bluthaltung
+Bloodsoaked Banner:;Bloodsoaked Banner:
+Boss Skill Preset;Boss-Fertigkeitenvorgabe
+Brand Skills:;Paktfertigkeiten:
+Buffed;Verstärkt
+Build file is empty or unreadable.;Build-Datei ist leer oder nicht lesbar.
+Burst;Explosion
+Bypass CD?;Abklingzeit umgehen?
+Calculation Mode;Berechnungsmodus
+Cap to Single Bleed on enemy?;Auf einzelnes Bluten beim Gegner begrenzen?
+Carrion Golem:;Carrion Golem:
+Cast on Frostbolt?;Bei Frostbolt wirken?
+Chance To Ignore PDR Mode:;Chance, PDR zu ignorieren:
+Changed Stance in the last 1s?;Haltung in der letzten Sekunde gewechselt?
+Changed Stance recently?;Haltung kürzlich gewechselt?
+Channeling for # seconds:;Kanalisiert seit # Sekunden:
+Chaos;Chaos
+Clear;Klar
+Close Combat:;Nahkampf:
+Cold;Kälte
+Cold Snap:;Cold Snap:
+Combat Buffs;Kampf-Buffs
+Communion:;Communion:
+Conductivity self-only;Conductivity nur auf dich selbst
+Conductivity:;Conductivity:
+Config:;Konfiguration:
+Conflux Buff:;Konfluenz-Buff:
+Consecrated Path of Endurance:;Geweihter Pfad der Ausdauer:
+Consumed 12 Steel Shards Recently?;Kürzlich 12 Stahlfragmente verbraucht?
+Consumed 8 Steel Shards Recently?;Kürzlich 8 Stahlfragmente verbraucht?
+Consumed a corpse Recently?;Kürzlich eine Leiche verbraucht?
+Consumed a corpse in the past 2s?;In den letzten 2 s eine Leiche verbraucht?
+Control + click to open in web-browser;Strg + klicken, um im Webbrowser zu öffnen
+Copy Config from Compare Build;Konfiguration aus Vergleichs-Build kopieren
+Copy and use;Kopieren und verwenden
+Copy tree;Fertigkeitenbaum kopieren
+Corrupted Mods:;Verderbte Modifikatoren:
+Corrupting Cry:;Corrupting Cry:
+Count Skill Reservation towards eHP?;Reservierung der Fertigkeit für verkraftbaren Schaden berücksichtigen?
+Crits Only;Nur kritische Treffer
+Cruelty:;Grausamkeit:
+Currently sorting by:;Sortiert derzeit nach:
+Curse Duration Expired on enemy:;Fluchdauer auf Gegner abgelaufen:
+Curse Effect on Self;Flucheffekt auf sich selbst
+Curse Expiration;Fluchablauf
+Curse Replacement;Fluchersatz
+Curse overlaps:;Flüche überlappen:
+Curses and Debuffs;Flüche und Schwächungen
+Curses/Debuffs;Flüche/Schwächungen
+Custom PvP Damage multiplier percent:;Eigener PvP-Schadensmultiplikator in Prozent:
+Cyclone:;Wirbelsturm:
+Damage % (if not maximum):;Schaden % (falls nicht Maximum):
+Damage Over Time;Schaden über Zeit
+Damage mitigated:;Abgewehrter Schaden:
+Damage over Time;Schaden über Zeit
+Damageable Minion ^xE05030Life:;^xE05030Leben der verwundbaren Kreatur:
+Dark Bargain:;Dunkles Geschäft:
+Defiance:;Trotz:
+Delete Folder;Ordner löschen
+Delirious Effect:;Wahnsinniger Effekt:
+Despair self-only;Despair nur auf dich selbst
+Despair:;Despair:
+Disable EHP gain when hit:;Gewinn an verkraftbarem Schaden bei Treffer deaktivieren:
+Disable Emperor's Vigilance Bypass;Emperor's Vigilance-Umgehung deaktivieren
+Disable Party Effects;Gruppeneffekte deaktivieren
+Disable Slashing Horror's Enrage:;Wutanfall von Slashing Horror deaktivieren:
+Divine Sentinel Auras:;Auren des Göttlichen Wächters:
+Do you always have ^x88FFFFEnergy Shield?;Hast du immer ^x88FFFFEnergieschild?
+Do you have Adrenaline?;Hast du Adrenalin?
+Do you have Alchemist's Genius?;Hast du Alchemisten-Genie?
+Do you have Arcane Surge?;Hast du Arkanen Ansturm?
+Do you have Avatar Of Fire?;Hast du Avatar des Feuers?
+Do you have Chaotic Might?;Hast du Chaotische Macht?
+Do you have Convergence?;Hast du Konvergenz?
+Do you have Divinity?;Hast du Göttlichkeit?
+Do you have Everlasting Sacrifice?;Hast du Ewiges Opfer?
+Do you have Fanaticism?;Hast du Fanatismus?
+Do you have Iron Reflexes?;Hast du Eisenreflexe?
+Do you have Lifetap?;Hast du Lebensraub?
+Do you have Manastorm's Buff?;Hast du den Buff von Manastorm?
+Do you have Onslaught?;Hast du Rausch?
+Do you have Phasing?;Hast du Phasing?
+Do you have Sacrificial Zeal?;Hast du Opferbereitschaft?
+Do you have Soul Gain Prevention?;Hast du Seelengewinnverhinderung?
+Do you have Tailwind?;Hast du Rückenwind?
+Do you have Unholy Might?;Hast du Unheilige Macht?
+Do you have Vaal Arc's Lucky Buff?;Hast du den Glücks-Buff von Vaal Arc?
+Do you have Wild Savagery?;Hast du Wild Savagery?
+Do you have a Flask active?;Ist ein Fläschchen aktiv?
+Do you have a Tincture active?;Ist eine Tinktur aktiv?
+Do you have a Totem summoned?;Hast du ein Totem beschworen?
+Do you have unbroken ^xFFFF77Ward?;Hast du ungebrochene ^xFFFF77Abwehr?
+Do you use Blitz Charges?;Verwendest du Blitz-Ladungen?
+Do you use Brine Charges?;Verwendest du Brine-Ladungen?
+Do you use Challenger Charges?;Verwendest du Herausforderer-Ladungen?
+Do you use Endurance Charges?;Verwendest du Endurance-Ladungen?
+Do you use Frenzy Charges?;Verwendest du Rasereiladungen?
+Do you use Ghost Shrouds?;Verwendest du Geisterschleier?
+Do you use Power Charges?;Verwendest du Machtladungen?
+Do you use Siphoning Charges?;Verwendest du Siphon-Ladungen?
+Do you wait for Max Unleash Seals?;Wartest du auf die maximale Anzahl an Entfesselungssiegeln?
+Do your Minions use Endur. Charges?;Verwenden deine Kreaturen Endur.-Ladungen?
+Do your Minions use Frenzy Charges?;Verwenden deine Kreaturen Rasereiladungen?
+Do your Minions use Power Charges?;Verwenden deine Kreaturen Machtladungen?
+Do your hits always stun?;Betäuben deine Treffer immer?
+Do your minions have Chaotic Might?;Haben deine Kreaturen Chaotic Might?
+Do your minions have Onslaught?;Haben deine Kreaturen Rausch?
+Do your minions have Unholy Might?;Haben deine Kreaturen Unholy Might?
+Does the enemy have ^x88FFFFEnergy Shield^7?;Hat der Gegner ^x88FFFFEnergieschild^7?
+Dom. Blow: Count skill damage once;Dom. Blow: Fertigkeitsschaden nur einmal zählen
+Don't disable items;Gegenstände nicht deaktivieren
+Doom Blast Trigger Source:;Auslöserquelle für Doom Blast:
+Doom Blast:;Doom Blast:
+Doom on Hex:;Untergang bei Fluch:
+EHP calc unlucky:;EHP-Berechnung: ungünstig:
+Each page fetches up to 10 items.;Jede Seite lädt bis zu 10 Gegenstände.
+Eater of Worlds;Weltenfresser
+Effect of Blind (if not maximum):;Effekt von Blindheit (falls nicht Maximum):
+Effect of Elusive (if not average):;Effekt von Flüchtig (falls nicht durchschnittlich):
+Effect of ^x3F6DB3Brittle:;Effekt von ^x3F6DB3Spröde:
+Effect of ^x3F6DB3Chill:;Effekt von ^x3F6DB3Unterkühlung:
+Effect of ^xADAA47Sap:;Effekt von ^xADAA47Entkräftung:
+Effect of ^xADAA47Shock:;Effekt von ^xADAA47Schock:
+Effect of ^xB97123Scorched:;Effekt von ^xB97123Versengt:
+Effective DPS;Effektiver DPS
+Eldritch Blasphemy:;Eldritch Blasphemy:
+Eldritch Mods:;Eldritch-Modifikatoren:
+Elemental Army:;Elemental Army:
+Elemental Overload;Elementare Überladung
+Elemental Weakness self-only;Elementarschwäche nur auf sich selbst
+Elemental Weakness:;Elementarschwäche:
+Embrace Madness:;Embrace Madness:
+Enable Anger Aura:;Zorn-Aura aktivieren:
+Enable Hatred Aura:;Hass-Aura aktivieren:
+Enable Holy Relic's Boon Aura:;Holy Relic's Boon-Aura aktivieren:
+Enable Summoned Ursa's Rallying Cry:;Summoned Ursa's Rallying Cry aktivieren:
+Enable Wrath Aura:;Zorn-Aura aktivieren:
+Enable buffs:;Buffs aktivieren:
+Enable curses:;Flüche aktivieren:
+Enemy Base Armour:;Basisrüstung des Gegners:
+Enemy Base ^x33FF77Evasion:;Basis-^x33FF77Ausweichwert des Gegners:
+Enemy Block Chance:;Blockchance des Gegners:
+Enemy Corpse ^xE05030Life:;^xE05030Leben der Gegnerleiche:
+Enemy Damage Type:;Schadensart des Gegners:
+Enemy Level:;Stufe des Gegners:
+Enemy Max Resistance is always 75%;Maximaler Widerstand des Gegners beträgt immer 75 %
+Enemy Phys. Damage Reduction:;Physische Schadensminderung des Gegners:
+Enemy Skill Physical Damage:;Physischer Schaden der Gegnerfertigkeit:
+Enemy Skill Physical Overwhelm:;Physische Überwältigung der Gegnerfertigkeit:
+Enemy Skill Roll Range %:;Wertebereiche der Gegnerfertigkeit %:
+Enemy Skill ^x3F6DB3Cold Damage:;^x3F6DB3Kälteschaden der Gegnerfertigkeit:
+Enemy Skill ^x3F6DB3Cold Pen:;^x3F6DB3Kältedurchdringung der Gegnerfertigkeit:
+Enemy Skill ^xADAA47Lightning Damage:;^xADAA47Blitzschaden der Gegnerfertigkeit:
+Enemy Skill ^xADAA47Lightning Pen:;^xADAA47Blitzdurchdringung der Gegnerfertigkeit:
+Enemy Skill ^xB97123Fire Damage:;^xB97123Feuerschaden der Gegnerfertigkeit:
+Enemy Skill ^xB97123Fire Pen:;^xB97123Feuerdurchdringung der Gegnerfertigkeit:
+Enemy Skill ^xD02090Chaos Damage:;^xD02090Chaosschaden der Gegnerfertigkeit:
+Enemy ^x3F6DB3Cold Resistance:;^x3F6DB3Kältewiderstand des Gegners:
+Enemy ^xADAA47Lightning Resistance:;^xADAA47Blitzwiderstand des Gegners:
+Enemy ^xB97123Fire Resistance:;^xB97123Feuerwiderstand des Gegners:
+Enemy ^xD02090Chaos Resistance:;^xD02090Chaoswiderstand des Gegners:
+Enemy attack / cast time in ms:;Angriffs-/Zauberzeit des Gegners in ms:
+Enemy critical strike chance:;Kritische Trefferchance des Gegners:
+Enemy critical strike multiplier:;Kritischer Treffermultiplikator des Gegners:
+Enemy has Malignant Madness?;Hat der Gegner Malignant Madness?
+Enemy hit by Misty Reflection?;Wurde der Gegner von Misty Reflection getroffen?
+Enemy hit you with ^x3F6DB3Cold Damage^7?;Hat der Gegner dich mit ^x3F6DB3Kälteschaden^7 getroffen?
+Enemy hit you with ^xADAA47Light. Damage^7?;Hat der Gegner dich mit ^xADAA47Blitzschaden^7 getroffen?
+Enemy hit you with ^xB97123Fire Damage^7?;Hat der Gegner dich mit ^xB97123Feuerschaden^7 getroffen?
+Enemy in Your Presence Duration;Dauer in deiner Präsenz beim Gegner
+Enemy radius:;Radius des Gegners:
+Enemy size preset:;Größenvoreinstellung des Gegners:
+Enemy was Hit by ^x3F6DB3Cold ^7Damage?;Wurde der Gegner von ^x3F6DB3Kälte^7schaden getroffen?
+Enemy was Hit by ^xADAA47Light. ^7Damage?;Wurde der Gegner von ^xADAA47Blitz^7schaden getroffen?
+Enemy was Hit by ^xB97123Fire ^7Damage?;Wurde der Gegner von ^xB97123Feuer^7schaden getroffen?
+Energy Shield;Energieschild
+Enfeeble self-only;Enfeeble nur auf dich selbst
+Enfeeble:;Enfeeble:
+Enter a valid trade URL;Gültige Handels-URL eingeben
+Evasion;Ausweichen
+Execute;Ausführen
+Exerted/Boosted calc mode:;Berechnungsmodus für verstärkte/verbesserte Effekte:
+Expanded mode;Erweiterter Modus
+Exposure Type:;Expositionstyp:
+Feeding Frenzy:;Feeding Frenzy:
+Final (all hits use final);Endgültig (alle Treffer verwenden den endgültigen Wert)
+Final only;Nur endgültig
+Find best;Besten finden
+Fire;Feuer
+Flame Wall:;Flame Wall:
+Flammability self-only;Flammability nur auf dich selbst
+Flammability:;Flammability:
+Flicker Strike:;Flicker Strike:
+Fresh Meat:;Fresh Meat:
+Frost Shield:;Frost Shield:
+Frostbite self-only;Frostbite nur auf sich selbst
+Frostbite:;Frostbite:
+Gained a Frenzy Charge Recently?;Kürzlich eine Rasereiladung erhalten?
+Gained a Power Charge Recently?;Kürzlich eine Energie-Ladung erhalten?
+Gamblesprint Movement Speed;Bewegungsgeschwindigkeit von Gamblesprint
+Glorious Madness Stacks;Glorious Madness-Stapel
+Gluttony:;Gluttony:
+Goreblossom:;Goreblossom:
+Greater Harbinger of Time:;Größerer Vorbote der Zeit:
+Guardian/Pinnacle Boss;Wächter-/Pinnacle-Boss
+Hallowing Flame stacks;Hallowing Flame-Stapel
+Hallowing Flames removed by an ally recently;Kürzlich von einem Verbündeten entfernte Hallowing Flames
+Harbinger of Time:;Herold der Zeit:
+Has Ravenous consumed a corpse?;Hat Ravenous eine Leiche verzehrt?
+Has a Minion Died Recently?;Ist kürzlich eine Kreatur gestorben?
+Has your ^xFFFF77Ward ^7broken in the past 2s?;Ist dein ^xFFFF77Ward ^7in den letzten 2s zerbrochen?
+Have Acceleration Shrine?;Hast du den Beschleunigungsschrein?
+Have Blood Shrine of Bats?;Hast du den Blutschrein der Fledermäuse?
+Have Blood Shrine of Crows?;Hast du den Blutschrein der Krähen?
+Have Blood Shrine of Locusts?;Hast du den Blutschrein der Heuschrecken?
+Have Blood Shrine of Rats?;Hast du den Blutschrein der Ratten?
+Have Blood Shrine of Toads?;Hast du den Blutschrein der Kröten?
+Have Brutal Shrine?;Hast du den Brutalitätsschrein?
+Have Diamond Shrine?;Hast du den Diamantschrein?
+Have Divine Shrine?;Hast du den Göttlichen Schrein?
+Have Echoing Shrine?;Hast du den Echoschrein?
+Have Gloom Shrine?;Hast du den Düsternisschrein?
+Have Greater Freezing Shrine?;Habt Ihr einen größeren Gefrierschrein?
+Have Greater Shocking Shrine?;Habt Ihr einen größeren Schockschrein?
+Have Greater Skeletal Shrine?;Habt Ihr einen größeren Skelettschrein?
+Have Impenetrable Shrine?;Habt Ihr einen undurchdringlichen Schrein?
+Have Lesser Acceleration Shrine?;Habt Ihr einen kleineren Beschleunigungsschrein?
+Have Lesser Brutal Shrine?;Habt Ihr einen kleineren Brutalitätsschrein?
+Have Lesser Impenetrable Shrine?;Habt Ihr einen kleineren undurchdringlichen Schrein?
+Have Lesser Massive Shrine?;Habt Ihr einen kleineren Masseschrein?
+Have Lesser Replenishing Shrine?;Habt Ihr einen kleineren Erholungsschrein?
+Have Lesser Resistance Shrine?;Habt Ihr einen kleineren Widerstandsschrein?
+Have Massive Shrine?;Habt Ihr einen Masseschrein?
+Have Replenishing Shrine?;Habt Ihr einen Erholungsschrein?
+Have Resistance Shrine?;Habt Ihr einen Widerstandsschrein?
+Have Resonating Shrine?;Habt Ihr einen Resonanzschrein?
+Have you Attacked Recently?;Habt Ihr kürzlich angegriffen?
+Have you Blocked Recently?;Hast du kürzlich geblockt?
+Have you Blocked a Spell Recently?;Hast du kürzlich einen Zauber geblockt?
+Have you Blocked an Attack Recently?;Hast du kürzlich einen Angriff geblockt?
+Have you Cast a Spell Recently?;Hast du kürzlich einen Zauber gewirkt?
+Have you Cast a Spell in the last second?;Hast du in der letzten Sekunde einen Zauber gewirkt?
+Have you Crit Recently?;Hast du kürzlich einen kritischen Treffer erzielt?
+Have you Cursed an enemy Recently?;Hast du kürzlich einen Gegner verflucht?
+Have you Detonated a Mine Recently;Hast du kürzlich eine Mine gezündet
+Have you Hit Recently with Your Weapon?;Hast du kürzlich mit deiner Waffe getroffen?
+Have you Hit Recently?;Hast du kürzlich getroffen?
+Have you Hit with a Spell Recently?;Hast du kürzlich mit einem Zauber getroffen?
+Have you Killed Recently?;Hast du kürzlich getötet?
+Have you Killed in the last 3 Seconds?;Hast du in den letzten 3 Sekunden getötet?
+Have you Linked recently?;Hast du kürzlich eine Verbindung hergestellt?
+Have you Stunned an enemy Recently?;Hast du kürzlich einen Gegner betäubt?
+Have you Summoned a Totem Recently?;Hast du kürzlich ein Totem beschworen?
+Have you Suppressed Recently?;Hast du kürzlich unterdrückt?
+Have you Triggered a Trap Recently?;Hast du kürzlich eine Falle ausgelöst?
+Have you ^x3F6DB3Chilled ^7an enemy Recently?;Hast du kürzlich einen Gegner ^x3F6DB3gekühlt^7?
+Have you ^x3F6DB3Frozen ^7an enemy Recently?;Hast du kürzlich einen Gegner ^x3F6DB3eingefroren^7?
+Have you ^x3F6DB3Shattered ^7an enemy Recently?;Hast du kürzlich einen Gegner ^x3F6DB3zersplittert^7?
+Have you ^x60A060Poisoned ^7an enemy Recently?;Hast du kürzlich einen Gegner ^x60A060vergiftet^7?
+Have you ^xADAA47Shocked ^7an enemy Recently?;Hast du kürzlich einen Gegner ^xADAA47geschockt^7?
+Have you ^xB97123Ignited ^7an enemy Recently?;Hast du kürzlich einen Gegner ^xB97123entzündet^7?
+Have you been Crit Recently?;Hattest du kürzlich einen kritischen Treffer?
+Have you been Hit Recently?;Wurdest du kürzlich getroffen?
+Have you been Hit by an Attack Recently?;Wurdest du kürzlich von einem Angriff getroffen?
+Have you been Stunned Recently?;Wurdest du kürzlich betäubt?
+Have you been hit by ^x3F6DB3Cold ^7Recently?;Wurdest du kürzlich von ^x3F6DB3Kälte^7 getroffen?
+Have you been hit by ^xADAA47Light. ^7Recently?;Wurdest du kürzlich von ^xADAA47Blitz^7 getroffen?
+Have you been hit by ^xB97123Fire ^7Recently?;Wurdest du kürzlich von ^xB97123Feuer ^7getroffen?
+Have you cast Dash Recently?;Hast du kürzlich Dash gewirkt?
+Have you cast a Mark Spell Recently?;Hast du kürzlich einen Fluchzauber gewirkt?
+Have you caused ^xE05030Bleeding ^7Recently?;Hast du kürzlich ^xE05030Bluten ^7verursacht?
+Have you dealt a Non-Crit Recently?;Hast du kürzlich einen Nicht-Kritischen Treffer verursacht?
+Have you stopped taking DoT recently?;Hast du kürzlich aufgehört, Schaden über Zeit zu erleiden?
+Have you taken Spell Damage Recently?;Hast du kürzlich Zauberschaden erlitten?
+Have you taken a Savage Hit Recently?;Hast du kürzlich einen heftigen Treffer erlitten?
+Have you thrown a Trap or Mine Recently?;Hast du kürzlich eine Falle oder Mine geworfen?
+Have you used a Brand Skill recently?;Hast du kürzlich eine Zeichenfertigkeit benutzt?
+Have you used a Minion Skill Recently?;Hast du kürzlich eine Kreaturfertigkeit benutzt?
+Have you used a Movement Skill Recently?;Hast du kürzlich eine Bewegungsfertigkeit benutzt?
+Have you used a Retaliation Skill Recently?;Hast du kürzlich eine Vergeltungsfertigkeit benutzt?
+Have you used a Skill Recently?;Hast du kürzlich eine Fertigkeit benutzt?
+Have you used a Travel Skill Recently?;Hast du kürzlich eine Reisefertigkeit benutzt?
+Have you used a Vaal Skill Recently?;Hast du kürzlich eine Vaal-Fertigkeit verwendet?
+Have you used a Warcry Recently?;Hast du kürzlich einen Schlachtruf verwendet?
+Have you used a ^x3F6DB3Cold ^7Skill Recently?;Hast du kürzlich eine ^x3F6DB3Kälte^7-Fertigkeit verwendet?
+Have you used a ^xB97123Fire ^7Skill Recently?;Hast du kürzlich eine ^xB97123Feuer^7-Fertigkeit verwendet?
+Have your Herald Skills Crit Recently?;Haben deine Herold-Fertigkeiten kürzlich kritisch getroffen?
+Have your Minions Killed Recently?;Haben deine Kreaturen kürzlich getötet?
+Have your Minions been created Recently?;Wurden deine Kreaturen kürzlich erschaffen?
+Have your Skills Crit Recently?;Haben deine Fertigkeiten kürzlich kritisch getroffen?
+Have your Totems Hit Recently?;Haben deine Totems kürzlich getroffen?
+Have your Totems Hit with a Spell Recently?;Haben deine Totems kürzlich mit einem Zauber getroffen?
+Have your Totems Killed Recently?;Haben deine Totems kürzlich getötet?
+Heartstopper Mode:;Herzstopper-Modus:
+Help Alira;Alira helfen
+Help Kraityn;Kraityn helfen
+Help Oak;Oak helfen
+Herald of Agony:;Bote der Agonie:
+Herald of Ash:;Bote der Asche:
+Herald of the Hive:;Bote des Schwarms:
+Hex:;Fluch:
+Hexblast Replacement;Hexblast-Ersatz
+Highest damage type Override:;Höchsten Schadenstyp überschreiben:
+Hit;Treffer
+Holy Strike: Count skill damage once;Holy Strike: Fertigkeitsschaden nur einmal zählen
+How many spells cast in the last 8 seconds?;Wie viele Zauber wurden in den letzten 8 Sekunden gewirkt?
+Huge;Riesig
+Ice Nova:;Ice Nova:
+Ignore Jewel Limits;Juwelenbeschränkungen ignorieren
+Ignore Skill Hit Damage?;Fertigkeitstrefferschaden ignorieren?
+Impaled an enemy recently?;Kürzlich einen Gegner aufgespießt?
+Import Comparison Build;Vergleichs-Build importieren
+Import Item;Gegenstand importieren
+Import from Folder;Aus Ordner importieren
+Import...;Importieren ...
+In Combat;Im Kampf
+In Person (Online);Persönlich (online)
+Inc. magnitude of Hallowing Flame stacks;Erhöhte Stärke von Hallowing Flame-Stapeln
+Include all Watcher's Eye mods:;Alle Modifikatoren von Watcher's Eye einbeziehen:
+Include config option differences from compared build;Konfigurationsunterschiede des verglichenen Builds einbeziehen
+Include in ^x7070FFMana ^7spent Recently?;Bei ^x7070FFMana ^7, das kürzlich ausgegeben wurde, berücksichtigen?
+Include items from compared build;Gegenstände des verglichenen Builds einbeziehen
+Include passive tree nodes from compared build;Fertigkeitenbaum-Knoten des verglichenen Builds einbeziehen
+Include skill gem groups unique to compared build;Fertigkeitengruppen des verglichenen Builds einbeziehen
+Include support gems from compared build's active skill;Unterstützungsgemmen der aktiven Fertigkeit des verglichenen Builds einbeziehen
+Includes corruption implicit modifiers in the weighted sum.\nNote that there is a maximum search filter count which means this might cause other weights to not be included.;Bezieht verderbte implizite Modifikatoren in die gewichtete Summe ein.\nBeachte, dass es eine maximale Anzahl an Suchfiltern gibt. Dadurch werden möglicherweise andere Gewichtungen nicht berücksichtigt.
+Incubating;Ausbrütend
+Infecting;Infizierend
+Infusion:;Infusion:
+Initial effect;Anfänglicher Effekt
+Innervate:;Innervate:
+Instant Buyout;Sofortkauf
+Instant Buyout & In Person;Sofortkauf & persönlich
+Intensify:;Intensify:
+Invention:;Erfindung:
+Is Avian's Flight active?;Ist Avian's Flight aktiv?
+Is Avian's Might active?;Ist Avian's Might aktiv?
+Is Banner Planted?;Ist das Banner aufgestellt?
+Is Bastion of Hope active?;Ist Bastion of Hope aktiv?
+Is Cat's Agility active?;Ist Cat's Agility aktiv?
+Is Cat's Stealth active?;Ist Cat's Stealth aktiv?
+Is Champion's Intimidate active?;Ist Champion's Intimidate aktiv?
+Is Combat Rush active?;Ist Combat Rush aktiv?
+Is Disgorge active?;Ist Disgorge aktiv?
+Is Embrace Madness active?;Ist Embrace Madness aktiv?
+Is Feeding Frenzy active?;Ist Feeding Frenzy aktiv?
+Is Fresh Meat active?;Ist Fresh Meat aktiv?
+Is Infusion active?;Ist Infusion aktiv?
+Is Innervation active?;Ist Innervation aktiv?
+Is Magmatic Strikes active?;Sind Magmatic Strikes aktiv?
+Is Pendulum of Destruction active?;Ist Pendulum of Destruction aktiv?
+Is Physical Aegis depleted?;Ist Physical Aegis erschöpft?
+Is Slipstream active?:;Ist Slipstream aktiv?:
+Is enemy affected by Hallowing Flame?;Ist der Gegner von Hallowing Flame betroffen?
+Is the enemy Bleeding?;Blutet der Gegner?
+Is the enemy Blinded?;Ist der Gegner geblendet?
+Is the enemy Crushed?;Ist der Gegner zerquetscht?
+Is the enemy Cursed?;Ist der Gegner verflucht?
+Is the enemy Debilitated?;Ist der Gegner geschwächt?
+Is the enemy Excommunicated?;Ist der Gegner exkommuniziert?
+Is the enemy Exposed to ^x3F6DB3Cold?;Ist der Gegner ^x3F6DB3Kälte ausgesetzt?
+Is the enemy Exposed to ^xADAA47Lightning?;Ist der Gegner ^xADAA47Blitz ausgesetzt?
+Is the enemy Exposed to ^xB97123Fire?;Ist der Gegner ^xB97123Feuer ausgesetzt?
+Is the enemy Hindered?;Ist der Gegner behindert?
+Is the enemy Intimidated?;Ist der Gegner eingeschüchtert?
+Is the enemy Maimed?;Ist der Gegner verstümmelt?
+Is the enemy Moving?;Bewegt sich der Gegner?
+Is the enemy Pacified?;Ist der Gegner besänftigt?
+Is the enemy Poisoned?;Ist der Gegner vergiftet?
+Is the enemy Rare or Unique?;Ist der Gegner selten oder einzigartig?
+Is the enemy Stunned?;Ist der Gegner betäubt?
+Is the enemy Taunted?;Ist der Gegner verspottet?
+Is the enemy Unnerved?;Ist der Gegner entnervt?
+Is the enemy ^x3F6DB3Brittle?;Ist der Gegner ^x3F6DB3spröde?
+Is the enemy ^x3F6DB3Chilled ^7by your Hits?;Ist der Gegner ^x3F6DB3durch deine Treffer gekühlt ^7?
+Is the enemy ^x3F6DB3Chilled?;Ist der Gegner ^x3F6DB3gekühlt?
+Is the enemy ^x3F6DB3Frozen?;Ist der Gegner ^x3F6DB3gefroren?
+Is the enemy ^xADAA47Sapped?;Ist der Gegner ^xADAA47geschwächt?
+Is the enemy ^xADAA47Shocked?;Ist der Gegner ^xADAA47geschockt?
+Is the enemy ^xB97123Burning?;Brennt der Gegner ^xB97123?
+Is the enemy ^xB97123Ignited?;Ist der Gegner ^xB97123entzündet?
+Is the enemy ^xB97123Scorched?;Ist der Gegner ^xB97123versengt?
+Is the enemy ^xE05030Life^7% higher than yours?;Hat der Gegner ^xE05030% Leben^7 mehr als du?
+Is the enemy a Boss?;Ist der Gegner ein Boss?
+Is the enemy at Close Range?;Ist der Gegner in Nahkampfreichweite?
+Is the enemy covered in Ash?;Ist der Gegner mit Asche bedeckt?
+Is the enemy covered in Frost?;Ist der Gegner mit Frost bedeckt?
+Is the enemy in RF or Scorching Ray:;Ist der Gegner in RF oder Scorching Ray:
+Is the enemy in a ^x3F6DB3Chilling ^7area?;Ist der Gegner in einem ^x3F6DB3gekühlten ^7Bereich?
+Is the enemy in the Frost Shield area?;Ist der Gegner im Bereich von Frost Shield?
+Is the enemy in your Link beams?;Ist der Gegner in deinen Link-Strahlen?
+Is the enemy marked with Signal Prey?;Ist der Gegner mit Signal Prey markiert?
+Is the enemy near you Linked target?;Ist der Gegner in der Nähe deines verbundenen Ziels?
+Is the enemy near you?;Ist der Gegner in deiner Nähe?
+Is the enemy non-Poisoned?;Ist der Gegner nicht vergiftet?
+Is the enemy on Brine Ground?;Ist der Gegner auf Brine Ground?
+Is the enemy on Consecrated Ground?;Ist der Gegner auf Geweihtem Boden?
+Is the enemy on Full ^xE05030Life?;Ist der Gegner bei vollem ^xE05030Leben?
+Is the enemy on Fungal Ground?;Ist der Gegner auf Fungal Ground?
+Is the enemy on Low ^xE05030Life?;Ist der Gegner bei niedrigem ^xE05030Leben?
+Is the enemy on Profane Ground?;Ist der Gegner auf Profane Ground?
+Is the enemy on ^xADAA47Brittle ^7Ground?;Ist der Gegner auf ^xADAA47zerbrechlichem ^7Boden?
+Is the enemy on ^xADAA47Sapped ^7Ground?;Befindet sich der Gegner auf ^xADAA47geschwächtem ^7Boden?
+Is the enemy on ^xADAA47Shocked ^7Ground?;Befindet sich der Gegner auf ^xADAA47geschocktem ^7Boden?
+Is the enemy on ^xB97123Scorched ^7Ground?;Befindet sich der Gegner auf ^xB97123versengtem ^7Boden?
+Items:;Gegenstände:
+Jewel Slot:;Juwelenfassung:
+Kill all;Alle töten
+Killed a Rare or Unique enemy Recently?;Kürzlich einen seltenen oder einzigartigen Gegner getötet?
+Killed a poisoned enemy in the last 2 Seconds?;In den letzten 2 Sekunden einen vergifteten Gegner getötet?
+Killed a taunted enemy recently?;Kürzlich einen verspotteten Gegner getötet?
+Killed enemy affected by your DoT Recently?;Kürzlich einen Gegner getötet, der von deinem Schaden über Zeit betroffen war?
+Large;Groß
+Last 25% of attached duration?;Letzte 25 % der angehängten Dauer?
+Last 50% of attached duration?;Letzte 50 % der angehängten Dauer?
+Lightning;Blitz
+Link Skills:;Verknüpfungsfertigkeiten:
+Linked To Minion?;Mit Kreatur verbunden?
+Lost a Non-Vaal Guard Skill buff recently?;Kürzlich einen Buff einer Nicht-Vaal-Wächterfertigkeit verloren?
+Lost an Endurance Charge in the past 8s?;In den letzten 8s eine Ausdauerladung verloren?
+Lowest Resonance Count:;Niedrigste Resonanzanzahl:
+Major God:;Großer Gott:
+Mana Burn Stacks:;Mana-Brandstapel:
+Manabond:;Manabond:
+Manage Config Sets;Konfigurations-Sets verwalten
+Map Prefix Modifiers:;Präfix-Modifikatoren der Karte:
+Map Suffix Modifiers:;Suffix-Modifikatoren der Karte:
+Map Tier;Kartenstufe
+Max Effect;Max. Effekt
+Max Hit;Max. Treffer
+Maximum;Maximum
+Maximum effect;Maximaler Effekt
+Meat Shield:;Meat Shield:
+Medium;Mittel
+Melee;Nahkampf
+Melee distance to enemy:;Nahkampfreichweite zum Gegner:
+Minimum;Minimum
+Minion;Kreatur
+Minion Life override:;Kreaturen-Leben überschreiben:
+Minion Skill;Kreaturfertigkeit
+Minion is Leeching ^x88FFFFEnergy Shield?;Raubt die Kreatur ^x88FFFFEnergieschild?
+Minion is always on Full ^x88FFFFEnergy Shield?;Hat die Kreatur immer volles ^x88FFFFEnergieschild?
+Minion on Brine Ground?;Kreatur auf Brine Ground?
+Minion on Profane Ground?;Kreatur auf Profanem Boden?
+Minor God:;Kleiner Gott:
+Mirrored Items:;Gespiegelte Gegenstände:
+Missing Unreserved ^x7070FFMana^7 %:;Fehlendes nicht reserviertes ^x7070FFMana^7 %:
+Missing unreserved Life % (override):;Fehlendes unreserviertes Leben % (Überschreibung):
+Misty Reflection:;Nebelbild:
+Mod Browser;Modifikator-Browser
+Molten Shell:;Molten Shell:
+Momentum:;Schwung:
+Multi-part area skills:;Mehrteilige Flächenfertigkeiten:
+Nearest Totem Life override:;Leben des nächsten Totems überschreiben:
+No;Nein
+No summoned Totems in the past 2 seconds?;In den letzten 2 Sekunden keine Totems beschworen?
+Nothing;Nichts
+Number of times you've Blocked in the past 10s;Anzahl der Blockvorgänge in den letzten 10 s
+Open URL;URL öffnen
+Overkill damage:;Überschussschaden:
+Overlay comparison;Overlay-Vergleich
+Pact calc mode:;Pakt-Berechnungsmodus:
+Perforate:;Perforate:
+Phys as ^xADAA47Lightning;Phys. als ^xADAA47Blitz
+Phys as ^xB97123Fire;Phys. als ^xB97123Feuer
+Physical;Physisch
+Physical Aegis:;Physische Ägis:
+Placed duration of Mine / Traps:;Dauer platzierter Minen/Fallen:
+Plague Bearer:;Plague Bearer:
+Player is cursed by:;Spieler ist verflucht mit:
+Please Wait;Bitte warten
+Poacher's Mark:;Poacher's Mark:
+Predator:;Predator:
+Preview;Vorschau
+Price Item;Gegenstand bewerten
+Pride Aura Effect:;Pride-Aura-Effekt:
+Pride:;Pride:
+Projectile;Geschoss
+Projectile Spell;Geschosszauber
+Projectile Travelled through Flame Wall?;Geschoss durch Feuerwand geflogen?
+Projectile Weakness:;Projectile Weakness:
+Projectile travel distance:;Geschossflugdistanz:
+Punishment self-only;Punishment nur auf sich selbst
+Punishment:;Punishment:
+PvP Tvalue override (ms):;PvP-Tvalue-Überschreibung (ms):
+PvP damage scaling in effect;PvP-Schadensskalierung aktiv
+Query Options;Abfrageoptionen
+Rage Vortex:;Rage Vortex:
+Raise Spectre:;Raise Spectre:
+Raise Spiders:;Raise Spiders:
+Raise Zombie:;Raise Zombie:
+Random element mode:;Zufälliger Elementarmodus:
+Re-import Current;Aktuelles erneut importieren
+Re-import character from the game server:;Charakter erneut vom Spielserver importieren:
+Re-import the currently selected character.;Den aktuell ausgewählten Charakter erneut importieren.
+Reaper Consumed recently?;Hat Reaper kürzlich verzehrt?
+Red;Rot
+Regen ^xE05030Life;Regeneration ^xE05030Leben
+Repeat Mode:;Wiederholungsmodus:
+Requires an active Jewel Socket;Erfordert eine aktive Juwelenfassung
+Resistance penalty:;Widerstandsmalus:
+Resolute Technique;Unbeirrbare Haltung
+Resource gain calculation mode:;Berechnungsmodus für Ressourcengewinn:
+Ring Slot:;Ringplatz:
+Ruthless Support Mode:;Modus für Unerbittlich-Unterstützung:
+Sacrifice Minion on Attack;Kreatur bei Angriff opfern
+Sand Stance;Sandhaltung
+Sanguimancer Demon not on Low Life:;Sanguimancer Demon nicht auf niedrigem Leben:
+Scorching Ray Totem stage count:;Phasenanzahl des Scorching Ray-Totems:
+Scourge Mods:;Scourge-Modifikatoren:
+Searching...;Suche …
+Searing Exarch;Searing Exarch
+Seconds of chill on enemy?;Sekunden, die der Gegner unterkühlt ist?
+Seconds of freeze on enemy?;Sekunden, die der Gegner eingefroren ist?
+See All;Alle anzeigen
+Select a metric to calculate power report;Wähle eine Kennzahl für den Leistungsbericht
+Sentinel of Radiance Life override:;Leben von Sentinel of Radiance überschreiben:
+Show Minion Stats;Kreaturenwerte anzeigen
+Show only differences;Nur Unterschiede anzeigen
+Show only rows that differ between both builds. Disable to include unchanged rows.;Nur Zeilen anzeigen, die sich zwischen beiden Builds unterscheiden. Deaktivieren, um unveränderte Zeilen einzuschließen.
+Show stats for the minion instead of the player.;Werte der Kreatur statt des Spielers anzeigen.
+Shrapnel Ballista:;Shrapnel Ballista:
+Sigil of Power:;Siegel der Macht:
+Siphoning Trap:;Siphoning Trap:
+Skeleton ^xE05030Life:;Skelett ^xE05030Leben:
+Skill Part;Fertigkeitsteil
+Skill Stages;Fertigkeitsphasen
+Skill gems:;Fertigkeitsgemmen:
+Skill is targeting the Branded enemy;Fertigkeit zielt auf den gezeichneten Gegner
+Small;Klein
+Snipe:;Snipe:
+Socket Group;Fassungsgruppe
+Sorts the weights by the stats selected multiplied by a value;Sortiert die Gewichtungen nach den ausgewählten Werten, multipliziert mit einem Wert
+Soul of Abberath;Seele von Abberath
+Soul of Arakaali;Seele von Arakaali
+Soul of Garukhan;Seele von Garukhan
+Soul of Gruthkul;Seele von Gruthkul
+Soul of Lunaris;Seele von Lunaris
+Soul of Ralakesh;Seele von Ralakesh
+Soul of Ryslatha;Seele von Ryslatha
+Soul of Shakari;Seele von Shakari
+Soul of Solaris;Seele von Solaris
+Soul of Tukohama;Seele von Tukohama
+Soul of Yugul;Seele von Yugul
+Soul of the Brine King;Seele des Brinenkönigs
+Source rate for Intuitive Link;Quellenrate für Intuitive Link
+Spawned a corpse Recently?;Kürzlich eine Leiche erzeugt?
+Specify maximum number of item pages to retrieve per search from PoE Trade.;Maximale Anzahl der pro Suche von PoE Trade abgerufenen Gegenstandsseiten festlegen.
+Spectral Tiger:;Spektraltiger:
+Spectral Wolf:;Spektralwolf:
+Spell;Zauber
+Stance Skills:;Haltungfertigkeiten:
+Stance:;Haltung:
+Standard Boss;Standardboss
+Stat Weight Multipliers;Multiplikatoren der Wertgewichtung
+State:;Zustand:
+Steel Shards consumed:;Verbrauchte Stahlfragmente:
+Steel Skills:;Stahlfertigkeiten:
+Steel Wards:;Stahlwachen:
+Stone Golem Life override:;Leben des Steingolems überschreiben:
+Storm Rain of the Conduit:;Sturmregen des Leiters:
+Storm Rain:;Sturmregen:
+Stunned while Casting Recently?;Kürzlich beim Zaubern betäubt?
+Summon Elemental Relic:;Elementarreliquie beschwören:
+Summon Holy Relic:;Heilige Reliquie beschwören:
+Summon Lightning Golem:;Blitzgolem beschwören:
+Summon Reaper:;Beschwöre Schnitter:
+Summoned Golem in past 10 Seconds?;Golem in den letzten 10 Sekunden beschworen?
+Summoned Golem in past 8 Seconds?;Golem in den letzten 8 Sekunden beschworen?
+Summoned Spectre in past 8 Seconds?;Spektrum in den letzten 8 Sekunden beschworen?
+Summoned Zombie in past 8 Seconds?;Zombie in den letzten 8 Sekunden beschworen?
+Support gems:;Unterstützungsgemme:
+Swiftness # of Momentum Removed:;Schnelligkeit: # Momentum entfernt:
+Taken ^xB97123Fire ^7Damage from enemy Hit Recently?;Kürzlich ^xB97123Feuer^7schaden durch einen gegnerischen Treffer erlitten?
+Talisman Mods:;Talisman-Modifikatoren:
+Taunted an enemy Recently?;Kürzlich einen Gegner verspottet?
+Temporal Chains self-only;Temporale Ketten nur auf dich selbst
+Temporal Chains:;Temporale Ketten:
+The folder is not empty.;Der Ordner ist nicht leer.
+Thirst for Blood:;Blutdurst:
+This sets the import button to append to the current party lists instead of replacing them (curses will still replace);Damit wird die Importieren-Schaltfläche so eingestellt, dass sie die aktuellen Gruppenlisten ergänzt, anstatt sie zu ersetzen (Flüche werden weiterhin ersetzt).
+This shows the advanced info like what stats each aura/curse etc are adding, as well as enables the ability to edit them without a re-export\nDo not edit any boxes unless you know what you are doing, use copy/paste or import instead;Hier werden erweiterte Infos angezeigt, etwa welche Werte jede Aura/jeder Fluch usw. gewährt. Außerdem kannst du sie bearbeiten, ohne erneut zu exportieren.\nBearbeite keine Felder, wenn du nicht weißt, was du tust. Verwende stattdessen Kopieren/Einfügen oder Importieren.
+Time spent stationary;Verbrachte Zeit im Stillstand
+Tornado Shot:;Tornado Shot:
+Total Spectre Life override:;Gesamtes Leben von Spektren überschreiben:
+Total Void Spawn Life override:;Gesamtes Leben von Leerenbrut überschreiben:
+Toxic Rain:;Toxic Rain:
+Trader;Händler
+Trauma:;Trauma:
+Tree:;Fertigkeitenbaum:
+Trinity Support:;Trinity Support:
+Uber Pinnacle Boss;Uber-Gipfelboss
+Unbound Avatar:;Unbound Avatar:
+Unbuffed;Ohne Buffs
+Unhinge:;Unhinge:
+Unholy Trinity Support:;Unholy Trinity Support:
+Unique Map Modifiers:;Einzigartige Karten-Modifikatoren:
+Unlucky;Ungünstig
+Untyped;Ohne Typ
+Used a Ruby Flask recently?;Kürzlich ein Rubin-Fläschchen benutzt?
+Used a Sapphire Flask recently?;Kürzlich ein Saphir-Fläschchen benutzt?
+Used a Topaz Flask recently?;Kürzlich ein Topas-Fläschchen benutzt?
+Used a Warcry in the past 8 seconds?;In den letzten 8 Sekunden einen Kriegsschrei benutzt?
+Used an Amethyst Flask recently?;Kürzlich ein Amethyst-Fläschchen benutzt?
+Vaal Molten Shell:;Vaal Molten Shell:
+Vaal Rejuvenation Totem Life override:;Leben von Vaal Rejuvenation Totem überschreiben:
+Very Unlucky;Sehr ungünstig
+Vestigial;Überbleibsel
+View Skill Details;Fertigkeitsdetails anzeigen
+Vigilant Strike:;Vigilant Strike:
+Vixen's Curse;Vixens Fluch
+Voltaxic Burst:;Voltaxic Burst:
+Vortex:;Vortex:
+Vulnerability self-only;Verwundbarkeit nur auf sich selbst
+Vulnerability:;Verwundbarkeit:
+Warcry Power:;Kriegsschrei-Stärke:
+Warcry Skills:;Kriegsschrei-Fertigkeiten:
+Ward;Schutz
+Warlord's Mark:;Zeichen des Kriegsherrn:
+Wave of Conviction:;Welle der Überzeugung:
+Whether talisman enchant mods should be included. Disabled by default due to the maximum filter limit.;Ob Verzauberungsmodifikatoren von Talismanen einbezogen werden sollen. Standardmäßig deaktiviert, da der Filter eine maximale Anzahl hat.
+White;Weiß
+Witchhunter's Pyre:;Witchhunter's Pyre:
+Yellow;Gelb
+You must log in to use the search feature;Du musst dich anmelden, um die Suchfunktion zu verwenden
+X;X
+# of Empty Sockets:;Anzahl leerer Fassungen:
+# of Links:;Anzahl Verbindungen:
+-- Jewels --;-- Juwelen --
+Add Mod;Modifikator hinzufügen
+Add Mod Group;Modifikatorgruppe hinzufügen
+Adjust search weights;Suchgewichtung anpassen
+Auras;Auren
+Available Spectres:;Verfügbare Schemen:
+Blocked Stats;Gesperrte Werte
+Compare Power Report;Machtbericht vergleichen
+Compare with:;Vergleichen mit:
+Config set:;Konfigurations-Set:
+Curses;Flüche
+Difference;Unterschied
+Disabled;Deaktiviert
+Double click to add this jewel to your build.;Doppelklick, um dieses Juwel deinem Build hinzuzufügen.
+Enemy Conditions;Zustände des Gegners
+Enemy Modifiers;Modifikatoren des Gegners
+Enter a build code/URL below:;Build-Code/URL unten eingeben:
+Go to Import/Export Build tab and select a character first.;Wechsle zum Tab Importieren/Exportieren und wähle zuerst einen Charakter aus.
+Item Level:;Gegenstandsstufe:
+Link Skills;Fertigkeiten verknüpfen
+Listed:;Aufgelistet:
+Max Level:;Max. Stufe:
+Max Price:;Max. Preis:
+Metric:;Metrik:
+Mines:;Minen:
+No changes.;Keine Änderungen.
+No character selected.;Kein Charakter ausgewählt.
+No comparison build loaded.;Kein Vergleichs-Build geladen.
+Node List:;Knotenliste:
+Party Member Stats;Werte von Gruppenmitgliedern
+Paste a build code or URL to import as comparison:;Build-Code oder URL zum Importieren als Vergleich einfügen:
+Rebuild All;Alles neu aufbauen
+Refreshes passive tree, jewels, items, and skills.;Aktualisiert Fertigkeitenbaum, Juwelen, Gegenstände und Fertigkeiten.
+Required Stats;Erforderliche Werte
+Score Breakdown:;Punkteaufschlüsselung:
+Search:;Suchen:
+Show Advanced Info;Erweiterte Infos anzeigen
+Sort By:;Sortieren nach:
+Spectres in Build:;Kreaturen im Build:
+Spectres:;Kreaturen:
+Stat;Wert
+Stat to Sort By:;Wert zum Sortieren:
+Total Price: ;Gesamtpreis: 
+Tree set:;Fertigkeitenbaum-Set:
+Warcry Skills;Kriegsruf-Fertigkeiten
+Other trades:;Andere Handel:
+^x3F6DB3Barnacle ^7Stacks;^x3F6DB3Seepocken-^7Stapel
+^x3F6DB3Chill ^7+ ^xADAA47Shock ^7+ ^xB97123Ignite;^x3F6DB3Kälte ^7+ ^xADAA47Schock ^7+ ^xB97123Entzündung
+^x3F6DB3Chilling;^x3F6DB3Kühlend
+^x3F6DB3Cold;^x3F6DB3Kälte
+^x3F6DB3Hoarfrost ^7Stacks;^x3F6DB3Raureif ^7-Stapel
+^x7070FFMana ^7Regeneration Rate;^x7070FFMana ^7-Regenerationsrate
+^x88FFFFES ^7Recharge started past 2 seconds?;^x88FFFFEnergienschild ^7Aufladung begann vor mehr als 2 Sekunden?
+^x88FFFFEnergy Shield ^7Recharge started Recently?;^x88FFFFEnergieschild ^7Aufladung kürzlich begonnen?
+^xADAA47Lightning;^xADAA47Blitz
+^xADAA47Shock ^7Stacks;^xADAA47Schock ^7-Stapel
+^xADAA47Shocking;^xADAA47Schockend
+^xAF6025Balance of Terror ^7Curse Disable:;^xAF6025Balance of Terror ^7Fluch deaktivieren:
+^xB2B2B2;^xB2B2B2
+^xB97123Fire;^xB97123Feuer
+^xB97123Ignite^7 Stack Potential override:;^xB97123Entzündung^7 Stapelpotenzial überschreiben:
+^xB97123Igniting;^xB97123Entzündend
+^xB97123Scorch ^7Stacks;^xB97123Versengen ^7-Stapel
+^xD02090Chaos ^7Resistance;^xD02090Chaos- ^7Widerstand
+^xE05030Life ^7regen calculation mode:;^xE05030Leben^7-Regenerationsberechnung:
+^xFF9922Rage:;^xFF9922Wut:
+Yes;Ja

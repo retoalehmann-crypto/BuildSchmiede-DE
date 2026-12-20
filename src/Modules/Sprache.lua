@@ -64,7 +64,9 @@ function sprache:verarbeiten(inhalt)
 	for zeile in (inhalt .. "\n"):gmatch("([^\r\n]*)\r?\n") do
 		nummer = nummer + 1
 		if not (nummer == 1 and zeile:match("^%s*en%s*;%s*de%s*$")) then
-			if zeile ~= "" and zeile:sub(1, 1) ~= "#" then
+			-- Kommentare beginnen mit # und enthalten kein Semikolon; Schluessel wie
+			-- "# of Frenzy Charges" beginnen ebenfalls mit # und werden uebersetzt.
+			if zeile ~= "" and not (zeile:sub(1, 1) == "#" and not zeile:find(";", 1, true)) then
 				-- Ein Semikolon im englischen Text wird in de.csv als \; geschrieben,
 				-- damit es beim Trennen nicht als Feldtrenner zaehlt.
 				local trenn = "\1"

@@ -297,7 +297,7 @@ function TimelessJewelListControlClass:AddValueTooltip(tooltip, index, data)
 	tooltip:Clear()
 	if not self.noTooltip then
 		if self.list[index].label:match("B2B2B2") == nil then
-			tooltip:AddLine(16, "^7Double click to add this jewel to your build.")
+			tooltip:AddLine(16, L("^7Double click to add this jewel to your build."))
 			if self.build.timelessData.socketAllocate then
 				if socket and self.build.spec.allocNodes[socketId] then
 					tooltip:AddLine(16, "^7It will be socketed into " .. (data.socketLabel or self.sharedList.socket.label or socketId) .. ".")
@@ -319,7 +319,7 @@ function TimelessJewelListControlClass:AddValueTooltip(tooltip, index, data)
 			end
 		end
 		if next(sortedNodeLists) then
-			tooltip:AddLine(16, "^7Node List:")
+			tooltip:AddLine(16, L("^7Node List:"))
 			for _, sortedNodeList in pairs(sortedNodeLists) do
 				tooltip:AddLine(16, sortedNodeList)
 			end
@@ -347,6 +347,6 @@ function TimelessJewelListControlClass:OnSelClick(index, data, doubleClick)
 		end
 		itemsTab:PopulateSlots()
 		itemsTab:AddUndoState()
-		self.list[index].label = "^xB2B2B2" .. self.list[index].label
+		self.list[index].label = L("^xB2B2B2") .. self.list[index].label
 	end
 end

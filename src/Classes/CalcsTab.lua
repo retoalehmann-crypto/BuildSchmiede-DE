@@ -10,10 +10,10 @@ local m_max = math.max
 local m_floor = math.floor
 
 local buffModeDropList = {
-	{ label = "Unbuffed", buffMode = "UNBUFFED" },
-	{ label = "Buffed", buffMode = "BUFFED" },
-	{ label = "In Combat", buffMode = "COMBAT" },
-	{ label = "Effective DPS", buffMode = "EFFECTIVE" } 
+	{ label = L("Unbuffed"), buffMode = "UNBUFFED" },
+	{ label = L("Buffed"), buffMode = "BUFFED" },
+	{ label = L("In Combat"), buffMode = "COMBAT" },
+	{ label = L("Effective DPS"), buffMode = "EFFECTIVE" } 
 }
 
 ---@class CalcsTab: UndoHandler, ControlHost, Control
@@ -42,8 +42,8 @@ function CalcsTabClass:CalcsTab(build)
 	t_insert(self.controls, self.controls.search)
 
 	-- Special section for skill/mode selection
-	self:NewSection(3, "SkillSelect", 1, colorCodes.NORMAL, {{ defaultCollapsed = false, label = "View Skill Details", data = {
-		{ label = "Socket Group", { controlName = "mainSocketGroup", 
+	self:NewSection(3, "SkillSelect", 1, colorCodes.NORMAL, {{ defaultCollapsed = false, label = L("View Skill Details"), data = {
+		{ label = L("Socket Group"), { controlName = "mainSocketGroup", 
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 300, 16}, nil, function(index, value)
 				self.input.skill_number = index
 				self:AddUndoState()
@@ -57,14 +57,14 @@ function CalcsTabClass:CalcsTab(build)
 				end
 			}
 		}, },
-		{ label = "Active Skill", { controlName = "mainSkill", 
+		{ label = L("Active Skill"), { controlName = "mainSkill", 
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 300, 16}, nil, function(index, value)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				mainSocketGroup.mainActiveSkillCalcs = index
 				self.build.buildFlag = true
 			end)
 		}, },
-		{ label = "Skill Part", playerFlag = "multiPart", { controlName = "mainSkillPart", 
+		{ label = L("Skill Part"), playerFlag = "multiPart", { controlName = "mainSkillPart", 
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 250, 16}, nil, function(index, value)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
@@ -72,7 +72,7 @@ function CalcsTabClass:CalcsTab(build)
 				self:AddUndoState()
 				self.build.buildFlag = true
 			end)
-		}, },{ label = "Skill Stages", playerFlag = "multiStage", { controlName = "mainSkillStageCount",
+		}, },{ label = L("Skill Stages"), playerFlag = "multiStage", { controlName = "mainSkillStageCount",
 			control = new("EditControl"):EditControl(nil, {0, 0, 52, 16}, nil, nil, "%D", nil, function(buf)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
@@ -81,7 +81,7 @@ function CalcsTabClass:CalcsTab(build)
 				self.build.buildFlag = true
 			end)
 		}, },
-		{ label = "Active Mines", playerFlag = "mine", { controlName = "mainSkillMineCount",
+		{ label = L("Active Mines"), playerFlag = "mine", { controlName = "mainSkillMineCount",
 			control = new("EditControl"):EditControl(nil, {0, 0, 52, 16}, nil, nil, "%D", nil, function(buf)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
@@ -90,13 +90,13 @@ function CalcsTabClass:CalcsTab(build)
 				self.build.buildFlag = true
 			end)
 		}, },
-		{ label = "Show Minion Stats", flag = "haveMinion", { controlName = "showMinion", 
+		{ label = L("Show Minion Stats"), flag = "haveMinion", { controlName = "showMinion", 
 			control = new("CheckBoxControl"):CheckBoxControl(nil, {0, 0, 18}, nil, function(state)
 				self.input.showMinion = state
 				self:AddUndoState()
-			end, "Show stats for the minion instead of the player.")
+			end, L("Show stats for the minion instead of the player."))
 		}, },
-		{ label = "Minion", flag = "minion", { controlName = "mainSkillMinion",
+		{ label = L("Minion"), flag = "minion", { controlName = "mainSkillMinion",
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 160, 16}, nil, function(index, value)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
@@ -109,12 +109,12 @@ function CalcsTabClass:CalcsTab(build)
 				self.build.buildFlag = true
 			end)
 		} },
-		{ label = "Spectre Library", flag = "spectre", { controlName = "mainSkillMinionLibrary",
-			control = new("ButtonControl"):ButtonControl(nil, {0, 0, 100, 16}, "Manage Spectres...", function()
+		{ label = L("Spectre Library"), flag = "spectre", { controlName = "mainSkillMinionLibrary",
+			control = new("ButtonControl"):ButtonControl(nil, {0, 0, 100, 16}, L("Manage Spectres..."), function()
 				self.build:OpenSpectreLibrary()
 			end)
 		} },
-		{ label = "Minion Skill", flag = "haveMinion", { controlName = "mainSkillMinionSkill",
+		{ label = L("Minion Skill"), flag = "haveMinion", { controlName = "mainSkillMinionSkill",
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 200, 16}, nil, function(index, value)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance
@@ -123,7 +123,7 @@ function CalcsTabClass:CalcsTab(build)
 				self.build.buildFlag = true
 			end)
 		} },
-		{ label = "Calculation Mode", { 
+		{ label = L("Calculation Mode"), { 
 			controlName = "mode", 
 			control = new("DropDownControl"):DropDownControl(nil, {0, 0, 100, 16}, buffModeDropList, function(index, value)
 				self.input.misc_buffMode = value.buffMode
@@ -138,9 +138,9 @@ Buffed: Aura and buff skills apply. This is equivalent to standing in your hideo
 In Combat: Charges and combat buffs such as Onslaught will also apply. This will show your character sheet stats in combat.
 Effective DPS: Curses and enemy properties (such as resistances and status conditions) will also apply. This estimates your true DPS.]]) 
 		}, },
-		{ label = "Aura and Buff Skills", flag = "buffs", textSize = 12, { format = "{output:BuffList}", { breakdown = "SkillBuffs" } }, },
-		{ label = "Combat Buffs", flag = "combat", textSize = 12, { format = "{output:CombatList}" }, },
-		{ label = "Curses and Debuffs", flag = "effective", textSize = 12, { format = "{output:CurseList}", { breakdown = "SkillDebuffs" } }, },
+		{ label = L("Aura and Buff Skills"), flag = "buffs", textSize = 12, { format = "{output:BuffList}", { breakdown = "SkillBuffs" } }, },
+		{ label = L("Combat Buffs"), flag = "combat", textSize = 12, { format = "{output:CombatList}" }, },
+		{ label = L("Curses and Debuffs"), flag = "effective", textSize = 12, { format = "{output:CurseList}", { breakdown = "SkillDebuffs" } }, },
 	}}}, function(section)
 		self.build:RefreshSkillSelectControls(section.controls, self.input.skill_number, "Calcs")
 		section.controls.showMinion.state = self.input.showMinion

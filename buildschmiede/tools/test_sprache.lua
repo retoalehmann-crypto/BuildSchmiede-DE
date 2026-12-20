@@ -183,6 +183,26 @@ pruefe("Satz PoEURL Fehler", L("Failed to get PoEURL link. Try again later."), "
 pruefe("Baum-Link", L("Passive tree link:"), "Fertigkeitenbaum-Link:")
 pruefe("Alte Tattoos", L("Show Legacy Tattoos:"), "Alte Tattoos anzeigen:")
 
+-- 5e. Berechnungen, Vergleich, Handel, Gruppe, Konfiguration
+pruefe("Config: Raserei-Ladungen", L("# of Frenzy Charges (if not maximum):"), "Anzahl Rasereiladungen (falls nicht Maximum):")
+pruefe("Config: Farbcodes", L("# of Empty ^xE05030Red^7 Sockets"), "Anzahl leerer ^xE05030roter^7 Fassungen")
+pruefe("Config: Frage", L("Are you Elusive?"), "Bist du Flüchtig?")
+pruefe("Config: Begleiter", L("Are you Bleeding?"), "Blutest du?")
+pruefe("Config: Minion-Leben", L("Minion is always on Full ^x88FFFFEnergy Shield?"), "Hat die Kreatur immer volles ^x88FFFFEnergieschild?")
+pruefe("Config: Heralt", L("Herald of Agony:"), "Bote der Agonie:")
+pruefe("Config: Ausprägung", L("Aspect of the Cat:"), "Ausprägung der Katze:")
+pruefe("Config: Formel bleibt", L("# Carrion Golem = # Chaos Golem:"), "# Carrion Golem = # Chaos Golem:")
+pruefe("Vergleich: Spalte", L("Unbuffed"), "Ohne Buffs")
+pruefe("Vergleich: Nur Unterschiede", L("Show only differences"), "Nur Unterschiede anzeigen")
+pruefe("Vergleich: Vergleich mit", L("^7Compare with:"), "^7Vergleichen mit:")
+pruefe("Vergleich: Unterschied", L("^7Difference"), "^7Unterschied")
+pruefe("Handel: Suche laeuft", L("Searching..."), "Suche …")
+pruefe("Handel: Login", L("You must log in to use the search feature"), "Du musst dich anmelden, um die Suchfunktion zu verwenden")
+pruefe("Config: Browser", L("Mod Browser"), "Modifikator-Browser")
+pruefe("Config: Ja", L("Yes"), "Ja")
+pruefe("Config: Nein", L("No"), "Nein")
+pruefe("Gruppe: Kampf", L("Party"), "Gruppe")
+
 -- 6. Umschaltung
 sprache:setzeSprache("en")
 pruefe("Englisch: L('Calcs')", L("Calcs"), "Calcs")

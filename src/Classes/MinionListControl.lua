@@ -17,16 +17,16 @@ function MinionListClass:MinionListControl(anchor, rect, data, list, dest)
 	self.dest = dest
 	if dest then
 		self.dragTargetList = { dest }
-		self.label = "^7Available Spectres:"
-		self.controls.add = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, "Add", function()
+		self.label = L("^7Available Spectres:")
+		self.controls.add = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, L("Add"), function()
 			self:AddSel()
 		end)
 		self.controls.add.enabled = function()
 			return self.selValue ~= nil and not isValueInArray(dest.list, self.selValue)
 		end
 	else
-		self.label = "^7Spectres in Build:"
-		self.controls.delete = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, "Remove", function()
+		self.label = L("^7Spectres in Build:")
+		self.controls.delete = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, L("Remove"), function()
 			self:OnSelDelete(self.selIndex, self.selValue)
 		end)
 		self.controls.delete.enabled = function()
@@ -164,7 +164,7 @@ function SpawnListClass:AddValueTooltip(tooltip, index, value)
 			end
 			tooltip:AddLine(14, "^7Area Level: "..foundArea.level)
 			tooltip:AddSeparator(10)
-			tooltip:AddLine(14, "^7Spectres:")
+			tooltip:AddLine(14, L("^7Spectres:"))
 			for _, monsterName in ipairs(foundArea.monsterVarieties) do
 				tooltip:AddLine(14, " - " .. monsterName)
 			end
