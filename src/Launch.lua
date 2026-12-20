@@ -31,6 +31,18 @@ end
 function launch:OnInit()
 	self.devMode = false
 	self.installedMode = false
+	-- BuildSchmiede DE: Dieser Fork bezieht keine PoB-Community-Updates,
+	-- sonst wuerden sie die deutsche Uebersetzung ueberschreiben.
+	self.buildschmiede = true
+	self.buildschmiedeVersion = "?"
+	for _, pfad in ipairs({ "BuildSchmiede-Version.txt", "buildschmiede/version.txt", "../buildschmiede/version.txt" }) do
+		local f = io.open(pfad, "r")
+		if f then
+			self.buildschmiedeVersion = f:read("*l") or "?"
+			f:close()
+			break
+		end
+	end
 	self.versionNumber = "?"
 	self.versionBranch = "?"
 	self.versionPlatform = "?"
@@ -144,7 +156,7 @@ function launch:OnFrame()
 		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart)
 		Restart()
 	end
-	if not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
+	if not self.devMode and not self.buildschmiede and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then
 		-- Do an update check every 12 hours if the user keeps the program open
 		self:CheckForUpdate(true)
 	end
@@ -347,6 +359,12 @@ function launch:ApplyUpdate(mode)
 end
 
 function launch:CheckForUpdate(inBackground)
+	if self.buildschmiede then
+		-- BuildSchmiede DE: eigene Updates kommen spaeter ueber ein eigenes
+		-- Verteilarchiv; PoB-Community-Updates wuerden die Uebersetzung ersetzen.
+		self.updateAvailable = nil
+		return
+	end
 	if self.updateCheckRunning then
 		return
 	end
