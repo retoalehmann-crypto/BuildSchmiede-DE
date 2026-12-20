@@ -273,6 +273,22 @@ pruefe(#gGemData == 1 and gGemData[1].name == "Vortex" and gGemData[1].status ==
 pruefe(zielBuild.GemName(gemDataGleich.socketGroupList[1].gemList[1]) == "Vortex", "GemName liefert gemData.name")
 local gGemGleich = zielBuild.GemmenVergleich(gemDataGleich, gemDataZiel)
 pruefe(#gGemGleich == 0, "gleiche Gemme ueber gemData: keine Abweichung")
+-- PoB-unbekannte Gemme (nur skillId, kein gemData) wird gezaehlt, nicht verglichen
+local gemUnbekannt = { socketGroupList = { { gemList = { { enabled = true, level = 20, skillId = "SummonElementalRelic" } } } } }
+local gUnbekannt, infoUnbekannt = zielBuild.GemmenVergleich(gemDataGleich, gemUnbekannt)
+pruefe(#gUnbekannt == 0 and infoUnbekannt.unbekanntZiel == 1 and infoUnbekannt.unbekanntEigen == 0,
+	"unbekannte Gemme im Ziel wird gezaehlt")
+local gUnbekanntEigen, infoUnbekanntEigen = zielBuild.GemmenVergleich(gemUnbekannt, gemDataZiel)
+pruefe(infoUnbekanntEigen.unbekanntEigen == 1 and infoUnbekanntEigen.unbekanntZiel == 0,
+	"unbekannte Gemme im eigenen Build wird gezaehlt")
+-- DPS-Hinweis ohne Hauptfertigkeit
+pruefe(zielBuild.DpsHinweis(100, 0) == L("^x7FB0E0No main skill selected in the target build: DPS is not compared."),
+	"DPS-Hinweis: Ziel ohne Hauptfertigkeit")
+pruefe(zielBuild.DpsHinweis(0, 100) == L("^x7FB0E0No main skill selected in your build: right-click a skill group in the Skills tab."),
+	"DPS-Hinweis: eigener Build ohne Hauptfertigkeit")
+pruefe(zielBuild.DpsHinweis(100, 50) == nil, "DPS-Hinweis: kein Hinweis mit DPS")
+pruefe(L("^x7FB0E0No main skill selected in the target build: DPS is not compared.") ~= "^x7FB0E0No main skill selected in the target build: DPS is not compared.",
+	"DPS-Hinweis ist uebersetzt")
 
 local kennEigen = zielBuild.Kennwerte(build.calcsTab.mainOutput)
 local kennZiel = zielBuild.Kennwerte(ziel:GetOutput())
@@ -293,6 +309,28 @@ pruefe(tab.targetCode == code, "Reiter merkt sich den Code")
 pruefe(tab.status:match("Verglichen mit:") ~= nil, "Status zeigt Vergleich (" .. tab.status .. ")")
 pruefe(#tab.liste > 0, "Ergebnisliste gefuellt (" .. #tab.liste .. " Zeilen)")
 pruefe(#tab.zeilen > 0 and #tab.zeilen <= 22, "Ergebnisliste sichtbar (" .. #tab.zeilen .. " Zeilen)")
+local function hatZeile(liste, muster)
+	for _, z in ipairs(liste) do
+		if z.text and z.text:find(muster, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+local zielDps = zielBuild.Kennwerte(tab.zielEntry:GetOutput())[4].wert or 0
+if zielDps > 0 then
+	pruefe(not hatZeile(tab.liste, "keine Hauptfertigkeit"), "mit Hauptfertigkeit: kein DPS-Hinweis")
+else
+	pruefe(hatZeile(tab.liste, "keine Hauptfertigkeit"), "ohne Hauptfertigkeit: DPS-Hinweis in der Liste")
+end
+local gemZeile = false
+for _, z in ipairs(tab.liste) do
+	if z.text and z.text:find("PoB unbekannt", 1, true) then
+		gemZeile = true
+	end
+end
+local _, gv = zielBuild.GemmenVergleich(build.skillsTab, tab.zielEntry.skillsTab)
+pruefe(gemZeile == ((gv.unbekanntZiel or 0) > 0), "Hinweis zu unbekannten Gemmen passt zur Datenlage")
 if #tab.liste > 22 then
 	pruefe(tab.controls.weitere.shown, "Knopf 'Alle Knoten anzeigen' sichtbar")
 	tab.controls.weitere.onClick()

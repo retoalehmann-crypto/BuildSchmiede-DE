@@ -172,7 +172,7 @@ function ZielBuildTabClass:Vergleichen()
 	end
 	local build = self.build
 	local baum = zielBuild.BaumVergleich(build.spec, self.zielEntry.spec)
-	local gemmen = zielBuild.GemmenVergleich(build.skillsTab, self.zielEntry.skillsTab)
+	local gemmen, gemInfo = zielBuild.GemmenVergleich(build.skillsTab, self.zielEntry.skillsTab)
 	local eigenWerte = zielBuild.Kennwerte(build.calcsTab and build.calcsTab.mainOutput)
 	local zielWerte = zielBuild.Kennwerte(self.zielEntry:GetOutput())
 
@@ -224,8 +224,15 @@ function ZielBuildTabClass:Vergleichen()
 			end)
 		end
 	end
+	if (gemInfo.unbekanntZiel or 0) > 0 then
+		zeile(s_format(L("^x7FB0E0%d gems are unknown to PoB (e.g. from a new league) and are skipped."), gemInfo.unbekanntZiel))
+	end
 
 	kopf(L("Stats"))
+	local dpsHinweis = zielBuild.DpsHinweis(eigenWerte[4] and eigenWerte[4].wert, zielWerte[4] and zielWerte[4].wert)
+	if dpsHinweis then
+		zeile(dpsHinweis)
+	end
 	for i, w in ipairs(eigenWerte) do
 		local z = zielWerte[i].wert or 0
 		local e = w.wert or 0
