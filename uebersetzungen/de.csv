@@ -1646,3 +1646,31 @@ Link detected: %s;Link erkannt: %s
 Build code detected;Build-Code erkannt
 Invalid input - paste a build code or a link;Ungültige Eingabe - bitte einen Build-Code oder einen Link einfügen
 Import as new build;Als neuen Build importieren
+# Update-Funktion (Modules/Updater.lua)
+The update server response could not be read;Die Antwort des Update-Servers konnte nicht gelesen werden
+The release %s does not contain an installer;Im Release %s fehlt der Installer
+Checking for updates...;Suche nach Updates...
+Checking...;Prüfe...
+The update check could not be started.;Die Update-Suche konnte nicht gestartet werden.
+No connection to the update server (%s).;Keine Verbindung zum Update-Server (%s).
+Download: %s;Download: %s
+You are using the latest version (v%s).;Du verwendest die neueste Version (v%s).
+A new version is available:;Eine neue Version ist verfügbar:
+Installed: v%s    New: ^x50E050v%s%s;Installiert: v%s    Neu: ^x50E050v%s%s
+Update now;Jetzt aktualisieren
+What's new?;Was ist neu?
+Later;Später
+Update available;Update verfügbar
+^x50E050Update available;^x50E050Update verfügbar
+Version v%s%s - restarts automatically;Version v%s%s - startet automatisch neu
+Downloading update;Update herunterladen
+A new version (v%s) is available. You can download it here: %s;Version v%s ist verfügbar. Du kannst sie hier herunterladen: %s
+Downloading...;Wird heruntergeladen...
+The download could not be started.;Der Download konnte nicht gestartet werden.
+The download failed: %s;Der Download ist fehlgeschlagen: %s
+The downloaded file is incomplete or damaged. Please try again.;Die heruntergeladene Datei ist unvollständig oder beschädigt. Bitte versuche es noch einmal.
+BuildSchmiede DE v%s has been downloaded.\nThe program now closes, installs the update\nand starts again automatically.;BuildSchmiede DE v%s wurde heruntergeladen.\nDas Programm schliesst jetzt, installiert das Update\nund startet automatisch neu.
+Install now;Jetzt installieren
+Install update;Update installieren
+The installation could not be prepared (Update folder not writable).;Die Installation konnte nicht vorbereitet werden (Ordner "Update" nicht beschreibbar).
+Check for updates;Nach Updates suchen

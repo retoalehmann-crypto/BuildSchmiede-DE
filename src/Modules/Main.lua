@@ -22,6 +22,8 @@ sprache = LoadModule("Modules/Sprache")
 local karakterTabs = require("Modules.CharakterTabs")
 -- BuildSchmiede DE: einfache Ansicht / Expertenansicht
 local einfachModus = require("Modules.EinfachModus")
+-- BuildSchmiede DE: Update-Suche und Update-Download (GitHub-Releases)
+local updater = require("Modules.Updater")
 LoadModule("Modules/CalcFormat")
 LoadModule("Modules/Data")
 LoadModule("Modules/ModTools")
@@ -266,6 +268,25 @@ function main:Init()
 	self.controls.applyUpdate.shown = function()
 		return launch.updateAvailable and launch.updateAvailable ~= "none"
 	end
+	-- BuildSchmiede DE: eigene Update-Suche (GitHub-Releases) statt PoB-Updates
+	self.controls.bsUpdate = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {0, -24, 140, 20}, "", function()
+		updater:KnopfAktion()
+	end)
+	self.controls.bsUpdate.shown = function()
+		return not launch.devMode and launch.buildschmiede and updater.zustand ~= "laedt" and updater.zustand ~= "bereit"
+	end
+	self.controls.bsUpdate.enabled = function()
+		return updater.zustand ~= "prueft"
+	end
+	self.controls.bsUpdate.label = function()
+		if updater.zustand == "prueft" then
+			return L("^7Checking...")
+		end
+		if updater.neues then
+			return L("^x50E050Update available")
+		end
+		return L("Check for updates")
+	end
 	self.controls.checkUpdate = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {0, -24, 140, 20}, "", function()
 		launch:CheckForUpdate()
 	end)
@@ -423,8 +444,11 @@ function main:OnFrame()
 		if self.newModeChangeToTree then
 			self.modes[self.mode].viewMode = "TREE"
 		end
-		self.newModeChangeToTree = false
+			self.newModeChangeToTree = false
 	end
+
+	-- BuildSchmiede DE: Update-Suche und Download-Fortschritt
+	updater:Tick()
 
 	self.viewPort = { x = 0, y = 0, width = self.screenW, height = self.screenH }
 
@@ -606,6 +630,8 @@ function main:LoadSettings(ignoreBuild)
 				karakterTabs:Vormerken(node)
 			elseif node.elem == "EinfacheAnsicht" then
 				einfachModus:Vormerken(node)
+			elseif node.elem == "Updater" then
+				updater:Vormerken(node)
 			elseif node.elem == "Misc" then
 				if node.attrib.language then
 					sprache:setzeSprache(node.attrib.language)
@@ -860,6 +886,7 @@ function main:SaveSettings()
 		t_insert(setXML, karakterTabs:Speicherdaten())
 	end
 	t_insert(setXML, einfachModus:Speicherdaten())
+	t_insert(setXML, updater:Speicherdaten())
 	local res, errMsg = common.xml.SaveXMLFile(setXML, self.userPath.."Settings.xml")
 	if not res then
 		launch:ShowErrMsg("Error saving 'Settings.xml': %s", errMsg)
