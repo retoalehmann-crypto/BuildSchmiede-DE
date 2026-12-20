@@ -44,7 +44,7 @@ function BuildListClass:BuildListControl(anchor, rect, listMode)
 							local destPath = listMode:GetDestName(folder.path, build.fileName)
 							local res, msg = os.rename(build.fullFileName, destPath)
 							if not res then
-								main:OpenMessagePopup("Error", "Couldn't move '"..build.fullFileName.."' to '"..destPath.."': "..(msg or ""))
+								main:OpenMessagePopup(L("Error"), "Couldn't move '"..build.fullFileName.."' to '"..destPath.."': "..(msg or ""))
 								return
 							end
 						end
@@ -248,7 +248,7 @@ function BuildListClass:ReceiveDrag(type, build, source)
 					local destPath = self.listMode:GetDestName(targetSubPath, build.fileName)
 					local res, msg = os.rename(build.fullFileName, destPath)
 					if not res then
-						main:OpenMessagePopup("Error", "Couldn't move '"..build.fullFileName.."' to '"..destPath.."': "..(msg or ""))
+						main:OpenMessagePopup(L("Error"), "Couldn't move '"..build.fullFileName.."' to '"..destPath.."': "..(msg or ""))
 						return
 					end
 				end

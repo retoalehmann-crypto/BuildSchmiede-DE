@@ -32,9 +32,9 @@ local REALM_API_IDS = {
 
 -- Listed status display names and their API option values
 local LISTED_STATUS_OPTIONS = {
-	{ label = "Instant Buyout", apiValue = "securable" },
-	{ label = "Instant Buyout & In Person", apiValue = "available" },
-	{ label = "In Person (Online)", apiValue = "online" },
+	{ label = L("Instant Buyout"), apiValue = "securable" },
+	{ label = L("Instant Buyout & In Person"), apiValue = "available" },
+	{ label = L("In Person (Online)"), apiValue = "online" },
 	{ label = "Any", apiValue = "any" },
 }
 local LISTED_STATUS_LABELS = { }
@@ -318,10 +318,10 @@ function M.openPopup(item, slotName, primaryBuild)
 	local defenceEntries = {}
 	if not isUnique and item.armourData and item.base and item.base.armour then
 		local defences = {
-			{ key = "Armour", label = "Armour", tradeKey = "ar" },
-			{ key = "Evasion", label = "Evasion", tradeKey = "ev" },
-			{ key = "EnergyShield", label = "Energy Shield", tradeKey = "es" },
-			{ key = "Ward", label = "Ward", tradeKey = "ward" },
+			{ key = "Armour", label = L("Armour"), tradeKey = "ar" },
+			{ key = "Evasion", label = L("Evasion"), tradeKey = "ev" },
+			{ key = "EnergyShield", label = L("Energy Shield"), tradeKey = "es" },
+			{ key = "Ward", label = L("Ward"), tradeKey = "ward" },
 		}
 		for _, def in ipairs(defences) do
 			local val = item.armourData[def.key]
@@ -381,7 +381,7 @@ function M.openPopup(item, slotName, primaryBuild)
 	end
 
 	-- Realm dropdown
-	controls.realmLabel = new("LabelControl"):LabelControl({"TOPLEFT", nil, "TOPLEFT"}, {leftMargin, ctrlY, 0, 16}, "^7Realm:")
+	controls.realmLabel = new("LabelControl"):LabelControl({"TOPLEFT", nil, "TOPLEFT"}, {leftMargin, ctrlY, 0, 16}, L("^7Realm:"))
 	controls.realmDrop = new("DropDownControl"):DropDownControl({"LEFT", controls.realmLabel, "RIGHT"}, {4, 0, 80, 20}, {"PC", "PS4", "Xbox"}, function(index, value)
 		local realmApiId = REALM_API_IDS[value] or "pc"
 		fetchLeaguesForRealm(realmApiId)
@@ -393,7 +393,7 @@ function M.openPopup(item, slotName, primaryBuild)
 	end
 
 	-- League dropdown
-	controls.leagueLabel = new("LabelControl"):LabelControl({"LEFT", controls.realmDrop, "RIGHT"}, {12, 0, 0, 16}, "^7League:")
+	controls.leagueLabel = new("LabelControl"):LabelControl({"LEFT", controls.realmDrop, "RIGHT"}, {12, 0, 0, 16}, L("^7League:"))
 	controls.leagueDrop = new("DropDownControl"):DropDownControl({"LEFT", controls.leagueLabel, "RIGHT" }, { 4, 0, 160, 20 },
 		{ "Loading..." }, function(index, value)
 			local realmApiId = REALM_API_IDS[controls.realmDrop:GetSelValue()] or "pc"
@@ -411,7 +411,7 @@ function M.openPopup(item, slotName, primaryBuild)
 	if M.lastListedIndex then
 		controls.listedDrop:SetSel(M.lastListedIndex, true)
 	end
-	controls.listedLabel = new("LabelControl"):LabelControl({"RIGHT", controls.listedDrop, "LEFT"}, {-4, 0, 0, 16}, "^7Listed:")
+	controls.listedLabel = new("LabelControl"):LabelControl({"RIGHT", controls.listedDrop, "LEFT"}, {-4, 0, 0, 16}, L("^7Listed:"))
 
 	-- Fetch initial leagues for the selected realm
 	fetchLeaguesForRealm(REALM_API_IDS[controls.realmDrop:GetSelValue()] or "pc")
@@ -435,7 +435,7 @@ function M.openPopup(item, slotName, primaryBuild)
 
 		-- Item level
 		ctrlY = ctrlY + 4
-		controls.ilvlLabel = new("LabelControl"):LabelControl({"TOPLEFT", nil, "TOPLEFT"}, {leftMargin, ctrlY, 0, 16}, "^7Item Level:")
+		controls.ilvlLabel = new("LabelControl"):LabelControl({"TOPLEFT", nil, "TOPLEFT"}, {leftMargin, ctrlY, 0, 16}, L("^7Item Level:"))
 		controls.ilvlMin = tradeHelpers.newPlainNumericEdit(nil, { minFieldX - popupWidth / 2, ctrlY, fieldW, fieldH }, "", "Min", 4, true, rebuildUrl)
 		controls.ilvlMax = tradeHelpers.newPlainNumericEdit(nil, { maxFieldX - popupWidth / 2, ctrlY, fieldW, fieldH }, "", "Max", 4, true, rebuildUrl)
 		ctrlY = ctrlY + rowHeight
@@ -517,7 +517,7 @@ function M.openPopup(item, slotName, primaryBuild)
 
 	-- Search button
 	ctrlY = ctrlY + 8
-	controls.search = new("ButtonControl"):ButtonControl(nil, { 0, ctrlY, 110, 20 }, "Open URL", function()
+	controls.search = new("ButtonControl"):ButtonControl(nil, { 0, ctrlY, 110, 20 }, L("Open URL"), function()
 		Copy(uri)
 		OpenURL(uri)
 	end, nil)
@@ -526,7 +526,7 @@ function M.openPopup(item, slotName, primaryBuild)
 		return uri and uri ~= ""
 	end
 
-	controls.close = new("ButtonControl"):ButtonControl(nil, { popupWidth / 2 - 50, ctrlY, 60, 20 }, "Close", function()
+	controls.close = new("ButtonControl"):ButtonControl(nil, { popupWidth / 2 - 50, ctrlY, 60, 20 }, L("Close"), function()
 		main:ClosePopup()
 	end)
 
