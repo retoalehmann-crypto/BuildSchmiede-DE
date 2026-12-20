@@ -58,6 +58,7 @@ jobs:
           luajit ../buildschmiede/tools/test_tabs.lua < /dev/null
           luajit ../buildschmiede/tools/test_hub.lua < /dev/null
           luajit ../buildschmiede/tools/test_einfach.lua < /dev/null
+          luajit ../buildschmiede/tools/test_updater.lua < /dev/null
 
   windows-paket:
     name: Windows-Zip und Installer bauen

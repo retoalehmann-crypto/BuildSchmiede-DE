@@ -18,6 +18,9 @@ UninstPage uninstConfirm
 UninstPage instfiles
 
 !include "MUI2.nsh"
+!include "LogicLib.nsh"
+!include "WordFunc.nsh"
+!insertmacro VersionCompare
 !define MUI_ABORTWARNING
 !define MUI_ICON "${ICON}"
 !define MUI_UNICON "${ICON}"
@@ -39,12 +42,30 @@ UninstPage instfiles
 !insertmacro MUI_LANGUAGE "German"
 
 Var behalten
+Var alteVersion
+Var vergleich
+
+; Kein Downgrade: ist eine gleiche oder neuere Version installiert, nicht
+; "aktualisieren" (auch aus dem eingebauten Updater, dort still beenden).
+Function .onInit
+  ReadRegStr $alteVersion HKCU "Software\BuildSchmiedeDE" "Version"
+  ${If} $alteVersion != ""
+    ${VersionCompare} "${VERSION}" "$alteVersion" $vergleich
+    ${If} $vergleich == 1
+      ${IfNot} ${Silent}
+        MessageBox MB_OK|MB_ICONINFORMATION "BuildSchmiede DE $alteVersion ist bereits installiert. Eine aeltere Version wird nicht installiert."
+      ${EndIf}
+      Quit
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
 
 Section "BuildSchmiede DE" Hauptteil
   SectionIn RO
   SetOutPath "$INSTDIR"
   File /r "${SRCDIR}\*.*"
   WriteRegStr HKCU "Software\BuildSchmiedeDE" "InstallDir" "$INSTDIR"
+  WriteRegStr HKCU "Software\BuildSchmiedeDE" "Version" "${VERSION}"
   WriteUninstaller "$INSTDIR\Deinstallieren-BuildSchmiede-DE.exe"
 
   CreateShortCut "$DESKTOP\BuildSchmiede DE.lnk" "$INSTDIR\Path of Building.exe" "" "$INSTDIR\BuildSchmiede-DE.ico" 0
