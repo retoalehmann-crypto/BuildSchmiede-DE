@@ -28,10 +28,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: LuaJIT installieren
+      - name: LuaJIT und Lua-Module installieren
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q luajit luarocks liblua5.1-0-dev
+          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev
+          # PoB 2.69 nutzt Syntax des aktuellen LuaJIT v2.1 (z. B. "?.", "if x then return").
+          # Das Ubuntu-Paket ist zu alt, deshalb aus dem offiziellen Repo bauen.
+          git clone -b v2.1 --depth 1 https://github.com/LuaJIT/LuaJIT
+          sudo make -C LuaJIT -j"$(nproc)"
+          sudo make -C LuaJIT install
+          sudo ldconfig
+          luajit -v
           # PoB braucht lua-utf8 (auf Windows als lua-utf8.dll in runtime/)
           sudo luarocks --lua-version 5.1 install luautf8 0.3.0-1
 
@@ -58,10 +65,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: LuaJIT installieren
+      - name: LuaJIT und Lua-Module installieren
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q luajit luarocks liblua5.1-0-dev
+          sudo apt-get install -y -q build-essential luarocks liblua5.1-0-dev
+          # PoB 2.69 nutzt Syntax des aktuellen LuaJIT v2.1 (z. B. "?.", "if x then return").
+          # Das Ubuntu-Paket ist zu alt, deshalb aus dem offiziellen Repo bauen.
+          git clone -b v2.1 --depth 1 https://github.com/LuaJIT/LuaJIT
+          sudo make -C LuaJIT -j"$(nproc)"
+          sudo make -C LuaJIT install
+          sudo ldconfig
+          luajit -v
           # PoB braucht lua-utf8 (auf Windows als lua-utf8.dll in runtime/)
           sudo luarocks --lua-version 5.1 install luautf8 0.3.0-1
 
