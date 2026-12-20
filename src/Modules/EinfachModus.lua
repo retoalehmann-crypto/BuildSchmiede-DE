@@ -16,6 +16,8 @@ local t_insert = table.insert
 
 -- BuildSchmiede DE: gemeinsamer Import-Dialog (Build-Code oder Link)
 local buildImport = require("Modules.BuildImport")
+-- BuildSchmiede DE: Kennwerte-Kasten (Lebensbalken, Schaden, Ueberleben)
+local schnellansicht = require("Modules.Schnellansicht")
 
 local em = { }
 
@@ -80,6 +82,13 @@ function em:Aktiviere(bm)
 			return em.an
 		end
 	end
+	if not c.emStats then
+	-- Kennwerte-Kasten unter "Hauptfertigkeit" (nur einfache Ansicht)
+	c.emStats = schnellansicht.kasten({"TOPLEFT", side, "TOPLEFT"}, {0, 74, 300, 0}, bm)
+	c.emStats.IsShown = function()
+		return em.an
+	end
+end
 	self:anwenden()
 end
 
