@@ -163,3 +163,18 @@ Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightn
 "Socketed in" item must be set in order to add an imbued support.\nOnly one imbued support is allowed per item.;Der Gegenstand unter „Eingefasst in“ muss gesetzt sein, um eine eingeflößte Unterstützung hinzuzufügen.\nPro Gegenstand ist nur eine eingeflößte Unterstützung erlaubt.
 Only show Support gems;Nur Unterstützungsgemmen anzeigen
 Only show Active gems;Nur aktive Gemmen anzeigen
+
+# Reiter Fertigkeiten (Nachtrag: Tooltip-Hinweise, Rueckfragen)
+Note: \`count\` integer value scales the DPS of associated skill by a scalar.;Hinweis: Der ganzzahlige Wert \`count\` skaliert den DPS der zugehörigen Fertigkeit mit diesem Faktor.
+To be used with totems, minions, shot-gunning of projectiles (e.g., VD, magma-orbs),;Gedacht für Totems, Kreaturen, mehrfach getroffene Projektile (z. B. VD, Magma-Orbs),
+multi-hit projectiles (e.g. ball-lightning), traps, mines.;Projektile, die mehrfach treffen (z. B. Kugelblitz), Fallen und Minen.
+Note: this group is disabled because it is socketed in the inactive weapon set.;Hinweis: Diese Gruppe ist deaktiviert, weil sie in der inaktiven Waffenhand eingefasst ist.
+Source: ;Quelle: 
+Custom Modifiers;Eigene Modifikationen
+Active Skill #%d:;Aktive Fertigkeit Nr. %d:
+Active Skill #%d's Main Minion Skill:;Haupt-Kreaturfertigkeit von Fertigkeit Nr. %d:
+Inactive Gems:;Inaktive Gemmen:
+Delete Socket Group;Fertigkeitsgruppe löschen
+This socket group cannot be deleted as it is created by an equipped item.;Diese Fertigkeitsgruppe kann nicht gelöscht werden, weil sie durch einen ausgerüsteten Gegenstand entsteht.
+Are you sure you want to delete '%s'?;Soll '%s' wirklich gelöscht werden?
+Delete Skill Set;Skill-Set löschen
