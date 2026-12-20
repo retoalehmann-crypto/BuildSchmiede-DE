@@ -6,6 +6,7 @@ Aufruf (aus dem Repository-Wurzelverzeichnis):
     python3 buildschmiede/tools/sammle_ui_texte.py src/Classes/ItemsTab.lua ...
     python3 buildschmiede/tools/sammle_ui_texte.py --datei            # sortierte Textliste
     python3 buildschmiede/tools/sammle_ui_texte.py --streng DATEI ... # Exit 1, wenn Texte offen sind
+    ... --ausschluss LISTE   Texte, die nicht zu zaehlen sind (Datenwerte, Beispiele)
 
 Ausgewertet werden Aufrufe bekannter Oberflaechenfunktionen. Gemeldet wird jedes
 Argument, das aus genau einem String-Literal besteht. Aufrufe mit L("...") zaehlen
@@ -16,16 +17,29 @@ Item- und Gem-Namen kommen von dort und werden ueber die Umschaltung auf Englisc
 import re
 import sys
 
+# Funktion -> Indizes (ab 1) der Argumente, die sichtbarer Text sind.
+# Andere String-Argumente sind Schriftarten (z. B. "FONTIN SC" in AddLine),
+# Steuernamen (OpenPopup "save"/"edit"/"cancel") oder IDs.
 UI_FUNKTIONEN = {
-    "LabelControl", "ButtonControl", "CheckBoxControl", "SectionControl",
-    "EditBoxControl", "AddLine", "AddText", "AddDescription",
-    "OpenPopup", "OpenConfirmPopup", "OpenMessagePopup", "add",
+    "LabelControl": {3},
+    "ButtonControl": {3},
+    "CheckBoxControl": {3},
+    "SectionControl": {3},
+    "EditBoxControl": {3},
+    "AddLine": {2},
+    "AddText": {1},
+    "AddDescription": {1},
+    "OpenPopup": {3},
+    "OpenConfirmPopup": {1, 2, 3},
+    "OpenMessagePopup": {1, 2},
+    "add": {1},
 }
 
 # Symbole und reine Formatierung ohne Uebersetzungsbedarf
 IGNORIEREN = {
     "^7", "^7 ", "^9", "^8", "", " ", "...", "…", "+", "-", "x", "=", "?", "i",
     "<", ">", "|", ":", "/", "v", "^", "<<", ">>", "%", "#", "~", "*",
+    "I", "II", "III", "IV",  # roemische Ziffern, z. B. als Knopfbeschriftung
 }
 
 
@@ -48,8 +62,9 @@ def tokenize(text):
             m = re.match(r"\[(=*)\[", text[i:])
             if m:
                 ende = text.find("]" + m.group(1) + "]", i + len(m.group(0)))
-                ende = n if ende < 0 else ende
-                toks.append(("string", text[i + len(m.group(0)):ende], i, ende))
+                if ende < 0:
+                    raise SystemExit(f"nicht geschlossener Langstring bei Zeichen {i}")
+                toks.append(("string", text[i + len(m.group(0)):ende], i, ende + len(m.group(0))))
                 i = ende + len(m.group(0))
                 continue
         if c in "\"'":
@@ -123,17 +138,15 @@ def analyse(pfad):
         if fn not in UI_FUNKTIONEN:
             continue
         for k, a in enumerate(args):
-            # OpenPopup(breite, hoehe, titel, steuerelemente, "ok", "edit", "cancel"):
-            # ab dem 5. Argument stehen Steuernamen, keine Texte
-            if fn == "OpenPopup" and k >= 4:
+            if k + 1 not in UI_FUNKTIONEN[fn]:
                 continue
             if len(a) == 1 and a[0][0] == "string":
                 wert = a[0][1]
                 if wert in IGNORIEREN or not re.search(r"[A-Za-zÄÖÜäöüß]", wert):
                     continue
-                pos = a[0][2]
+                _, _, pos, ende = a[0]
                 zeile = max(n for n, s in enumerate(zeilenstarts, 1) if s <= pos)
-                treffer.append((zeile, fn, k + 1, wert))
+                treffer.append((zeile, fn, k + 1, wert, pos, ende))
     return treffer
 
 
@@ -141,20 +154,28 @@ def main():
     dateien = [a for a in sys.argv[1:] if not a.startswith("--")]
     nur_datei = "--datei" in sys.argv
     streng = "--streng" in sys.argv
+    ausschluss_pfad = None
+    if "--ausschluss" in sys.argv:
+        i = sys.argv.index("--ausschluss")
+        ausschluss_pfad = sys.argv[i + 1]
+        del sys.argv[i:i + 2]
+    ausschluss = set()
+    if ausschluss_pfad:
+        ausschluss = {z for z in open(ausschluss_pfad, encoding="utf-8").read().split("\n") if z}
     if not dateien:
         print(__doc__)
         return 2
     gesamt = 0
     alle = set()
     for d in dateien:
-        treffer = analyse(d)
+        treffer = [t for t in analyse(d) if t[3] not in ausschluss]
         gesamt += len(treffer)
         if not nur_datei:
             print(f"== {d}: {len(treffer)} offene Oberflaechentexte")
-            for zeile, fn, k, wert in treffer:
+            for zeile, fn, k, wert, _, _ in treffer:
                 kurz = wert.replace("\n", "\\n")
                 print(f"  {zeile:5d}  {fn:18s} #{k}  {kurz[:100]}")
-        for _, _, _, wert in treffer:
+        for _, _, _, wert, _, _ in treffer:
             alle.add(wert)
     if nur_datei:
         for wert in sorted(alle):

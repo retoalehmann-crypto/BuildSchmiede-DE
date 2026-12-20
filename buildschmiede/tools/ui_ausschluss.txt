@@ -1,0 +1,9 @@
+# Texte in UI-Aufrufen ohne Uebersetzungsbedarf
+Assets/intangibilitybg.png
+Assets/memorybg.png
+FONTIN SC
+FONTIN SC ITALIC
+# Beispiel-Gegenstaende im Hilfetext des Reiters Gegenstaende
+Scholar's Platinum Kris of Joy
+Goat's Horn
+Abberath's Horn
