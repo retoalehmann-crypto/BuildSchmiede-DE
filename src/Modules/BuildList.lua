@@ -45,29 +45,29 @@ function listMode:Init(selBuildName, subPath)
 	self.subPath = subPath or ""
 	self.list = { }
 
-	self.controls.new = new("ButtonControl"):ButtonControl({"TOP",self.anchor,"TOP"}, {-259, 0, 60, 20}, "New", function()
-		main:SetMode("BUILD", false, "Unnamed build")
+	self.controls.new = new("ButtonControl"):ButtonControl({"TOP",self.anchor,"TOP"}, {-259, 0, 70, 20}, L("New"), function()
+		main:SetMode("BUILD", false, L("Unnamed build"))
 	end)
-	self.controls.newFolder = new("ButtonControl"):ButtonControl({"LEFT",self.controls.new,"RIGHT"}, {8, 0, 90, 20}, "New Folder", function()
+	self.controls.newFolder = new("ButtonControl"):ButtonControl({"LEFT",self.controls.new,"RIGHT"}, {8, 0, 100, 20}, L("New Folder"), function()
 		self.controls.buildList:NewFolder()
 	end)
-	self.controls.open = new("ButtonControl"):ButtonControl({"LEFT",self.controls.newFolder,"RIGHT"}, {8, 0, 60, 20}, "Open", function()
+	self.controls.open = new("ButtonControl"):ButtonControl({"LEFT",self.controls.newFolder,"RIGHT"}, {8, 0, 70, 20}, L("Open"), function()
 		self.controls.buildList:LoadBuild(self.controls.buildList.selValue)
 	end)
 	self.controls.open.enabled = function() return self.controls.buildList.selValue ~= nil end
-	self.controls.copy = new("ButtonControl"):ButtonControl({"LEFT",self.controls.open,"RIGHT"}, {8, 0, 60, 20}, "Copy", function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"LEFT",self.controls.open,"RIGHT"}, {8, 0, 80, 20}, L("Copy"), function()
 		self.controls.buildList:RenameBuild(self.controls.buildList.selValue, true)
 	end)
 	self.controls.copy.enabled = function() return self.controls.buildList.selValue ~= nil end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {8, 0, 60, 20}, "Rename", function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"LEFT",self.controls.copy,"RIGHT"}, {8, 0, 90, 20}, L("Rename"), function()
 		self.controls.buildList:RenameBuild(self.controls.buildList.selValue)
 	end)
 	self.controls.rename.enabled = function() return self.controls.buildList.selValue ~= nil end
-	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.rename,"RIGHT"}, {8, 0, 60, 20}, "Delete", function()
+	self.controls.delete = new("ButtonControl"):ButtonControl({"LEFT",self.controls.rename,"RIGHT"}, {8, 0, 80, 20}, L("Delete"), function()
 		self.controls.buildList:DeleteBuild(self.controls.buildList.selValue)
 	end)
 	self.controls.delete.enabled = function() return self.controls.buildList.selValue ~= nil end
-	self.controls.sort = new("DropDownControl"):DropDownControl({"LEFT",self.controls.delete,"RIGHT"}, {8, 0, 140, 20}, buildSortDropList, function(index, value)
+	self.controls.sort = new("DropDownControl"):DropDownControl({"LEFT",self.controls.delete,"RIGHT"}, {8, 0, 210, 20}, buildSortDropList, function(index, value)
 		main.buildSortMode = value.sortMode
 		self:SortList()
 	end)
@@ -102,11 +102,11 @@ function listMode:Init(selBuildName, subPath)
 		self.controls.ExtBuildList = self:getPublicBuilds()
 	end
 
-	self.controls.searchText = new("EditControl"):EditControl({"TOP",self.anchor,"TOP"}, {0, 25, 640, 20}, self.filterBuildList, "Search", "%c%(%)", 100, function(buf)
+	self.controls.searchText = new("EditControl"):EditControl({"TOP",self.anchor,"TOP"}, {0, 25, 640, 20}, self.filterBuildList, L("Search"), "%c%(%)", 100, function(buf)
 		main.filterBuildList = buf
 		self:FilterBuildList()
 	end, nil, nil, true)
-	self.controls.searchText:SetPlaceholder("(e.g. class:assassin myfilename)")
+	self.controls.searchText:SetPlaceholder(L("(e.g. class:assassin myfilename)"))
 	self.controls.searchText.width = buildListWidth
 	self.controls.searchText.x = buildListOffset
 
@@ -149,7 +149,7 @@ function listMode:OnFrame(inputEvents)
 					local build = self.controls.buildList.copyBuild
 					if build.subPath ~= self.subPath then
 						if not buildListHelpers.CanMoveToSubPath(build, self.subPath) then
-							main:OpenMessagePopup("Error", "A folder cannot be copied into itself.")
+							main:OpenMessagePopup(L("Error"), L("A folder cannot be copied into itself."))
 						elseif build.folderName then
 							main:CopyFolder(build.fullFileName, main.buildPath..self.subPath..build.folderName)
 						else
@@ -163,9 +163,9 @@ function listMode:OnFrame(inputEvents)
 				elseif self.controls.buildList.cutBuild then
 					local build = self.controls.buildList.cutBuild
 					if build.subPath ~= self.subPath then
-						if not buildListHelpers.CanMoveToSubPath(build, self.subPath) then
-							main:OpenMessagePopup("Error", "A folder cannot be moved into itself.")
-						elseif build.folderName then
+				if not buildListHelpers.CanMoveToSubPath(build, self.subPath) then
+					main:OpenMessagePopup(L("Error"), L("A folder cannot be moved into itself."))
+				elseif build.folderName then
 							main:MoveFolder(build.folderName, main.buildPath..build.subPath, main.buildPath..self.subPath)
 						else
 							os.rename(build.fullFileName, self:GetDestName(self.subPath, build.fileName))
@@ -175,7 +175,7 @@ function listMode:OnFrame(inputEvents)
 					self.controls.buildList.cutBuild = nil
 				end
 			elseif event.key == "n" and IsKeyDown("CTRL") then
-				main:SetMode("BUILD", false, "Unnamed build")
+				main:SetMode("BUILD", false, L("Unnamed build"))
 			elseif event.key == "MOUSE4" then
 				self.controls.buildList.controls.path:Undo()
 			elseif event.key == "MOUSE5" then
