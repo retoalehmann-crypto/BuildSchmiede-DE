@@ -73,3 +73,10 @@ DPS;DPS;Community;;Abkürzung bleibt, keine Schreibung «SPS»
 Hit DPS;Treffer-DPS;Community;;Ableitung aus Hit Damage (Trefferschaden) und DPS
 DoT DPS;Schaden über Zeit;Community;;«DPS» entfällt, weil «über Zeit» bereits je Sekunde meint
 Effective Hit Pool;Verkraftbarer Schaden;BuildSchmiede;;PoB-eigener Wert, entspricht der EHP-Anzeige im Charakter-Reiter
+# Nachtrag Fertigkeiten-Reiter (Tooltip-Hinweise)
+Modifier;Modifikation;PoE-DE;poedb.tw/de/Ascendancy: «Portraitrahmen-Modifikation, Ascendancy»;
+Custom Modifiers;Eigene Modifikationen;BuildSchmiede;;PoB-eigene Modifikationen im Fertigkeiten-Tooltip
+Totem;Totem;PoE-DE;poedb.tw/de/Minion: «nicht mit Totems, Fallen oder Minen benutzt»;bleibt unveraendert
+Trap;Falle;PoE-DE;poedb.tw/de/Minion: «nicht mit Totems, Fallen oder Minen benutzt»;
+Mine;Mine;PoE-DE;poedb.tw/de/Minion: «nicht mit Totems, Fallen oder Minen benutzt»;
+Minion Skill;Kreaturfertigkeit;BuildSchmiede;;Zusammensetzung aus «Minion» (Kreatur, laut Glossar) und «Skill» (Fertigkeit)

@@ -95,6 +95,14 @@ pruefe("Skill-Sets Knopf Kopieren", ssl.controls.copy.label, "Kopieren")
 pruefe("Skill-Sets Knopf Loeschen", ssl.controls.delete.label, "Löschen")
 pruefe("Skill-Sets Knopf Umbenennen", ssl.controls.rename.label, "Umbenennen")
 pruefe("Skill-Sets Knopf Neu", ssl.controls.new.label, "Neu")
+-- Nachtrag: Texte aus sammle_ui_texte.py
+pruefe("Quelle-Label", L("^7Source: "), "^7Quelle: ")
+pruefe("Eigene Modifikationen", L("Custom Modifiers"), "Eigene Modifikationen")
+pruefe("Aktive Fertigkeit Nr.", L("^7Active Skill #%d:", 2), "^7Aktive Fertigkeit Nr. 2:")
+pruefe("Kreaturfertigkeit", L("^7Active Skill #%d's Main Minion Skill:", 1), "^7Haupt-Kreaturfertigkeit von Fertigkeit Nr. 1:")
+pruefe("Inaktive Gemmen", L("^7Inactive Gems:"), "^7Inaktive Gemmen:")
+pruefe("Rueckfrage Loeschen", L("Are you sure you want to delete '%s'?", "Frostblitz"), "Soll 'Frostblitz' wirklich gelöscht werden?")
+pruefe("Count-Hinweis mit Backticks", L("^8Note: `count` integer value scales the DPS of associated skill by a scalar."):sub(1, 31), "^8Hinweis: Der ganzzahlige Wert")
 
 -- 6. Umschaltung
 sprache:setzeSprache("en")

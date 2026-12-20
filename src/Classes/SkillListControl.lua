@@ -170,7 +170,7 @@ function SkillListClass:OnSelDelete(index, socketGroup)
 		end
 	end
 	if socketGroup.source then
-		main:OpenMessagePopup("Delete Socket Group", "This socket group cannot be deleted as it is created by an equipped item.")
+		main:OpenMessagePopup(L("Delete Socket Group"), L("This socket group cannot be deleted as it is created by an equipped item."))
 	elseif not socketGroup.gemList[1] then
 		t_remove(self.list, index)
 		self.skillsTab:RebuildImbuedSupportBySlot()
@@ -182,7 +182,7 @@ function SkillListClass:OnSelDelete(index, socketGroup)
 		self.skillsTab.build.buildFlag = true
 		self.selValue = nil
 	else
-		main:OpenConfirmPopup("Delete Socket Group", "Are you sure you want to delete '"..socketGroup.displayLabel.."'?", "Delete", function()
+		main:OpenConfirmPopup(L("Delete Socket Group"), L("Are you sure you want to delete '%s'?", socketGroup.displayLabel), L("Delete"), function()
 			t_remove(self.list, index)
 			self.skillsTab:RebuildImbuedSupportBySlot()
 			if self.skillsTab.displayGroup == socketGroup then
