@@ -1401,3 +1401,53 @@ Other trades:;Andere Handel:
 ^xE05030Life ^7regen calculation mode:;^xE05030Leben^7-Regenerationsberechnung:
 ^xFF9922Rage:;^xFF9922Wut:
 Yes;Ja
+
+# Teil 7: Ziel-Build-Vergleich (Issue #14)
+^7Load a target build from a build code or link (e.g. poe.ninja, pobb.in, pob.codes, Maxroll).;^7Lade einen Ziel-Build über einen Build-Code oder Link (z. B. poe.ninja, pobb.in, pob.codes, Maxroll).
+^7It is compared with your build. Your build is not changed.;^7Er wird mit deinem Build verglichen. Dein Build wird nicht geändert.
+This link is not supported yet. Supported are build codes and links from poe.ninja, pobb.in, pob.codes, Maxroll and similar sites.;Dieser Link wird noch nicht unterstützt. Unterstützt werden Build-Codes und Links von poe.ninja, pobb.in, pob.codes, Maxroll und ähnlichen Seiten.
+Ascendancy;Aszendenz
+Compared with: %s;Verglichen mit: %s
+Enter a build code or a link.;Build-Code oder Link eingeben.
+Extra nodes (%d);Überzählige Knoten (%d)
+Gems;Gemmen
+Jewel Socket;Juwelenfassung
+Keystone;Schlüsselfertigkeit
+Life;Leben
+Load;Laden
+Mana;Mana
+Mastery;Meisterschaft
+Missing nodes (%d);Fehlende Knoten (%d)
+No passive tree loaded.;Kein Fertigkeitenbaum geladen.
+Notable;Bedeutende Fertigkeit
+Passive Tree;Fertigkeitenbaum
+Quality;Qualität
+Show All Nodes;Alle Knoten anzeigen
+Small Passive;Kleine passive Fertigkeit
+Stats;Kennwerte
+Target Build;Ziel-Build
+The build code could not be read.;Der Build-Code konnte nicht gelesen werden.
+The page did not provide a valid build code.;Die Seite hat keinen gültigen Build-Code geliefert.
+The target build could not be downloaded: %s;Der Ziel-Build konnte nicht heruntergeladen werden: %s
+The target build uses a different tree version. Nodes that do not exist in your tree are skipped.;Der Ziel-Build verwendet eine andere Version des Fertigkeitenbaums. Knoten, die in deinem Baum nicht existieren, werden übersprungen.
+Total DPS;Gesamt-DPS
+Unlink Target;Ziel lösen
+Your build and the target build use different tree versions. Nodes that exist in only one of the trees are skipped.;Dein Build und der Ziel-Build verwenden unterschiedliche Versionen des Fertigkeitenbaums. Knoten, die nur in einem der beiden Bäume existieren, werden übersprungen.
+^7Allocated points: your build %d, target %d;^7Belegte Punkte: dein Build %d, Ziel %d
+^7Build code or link:;^7Build-Code oder Link:
+^7Click a node to search for it in the passive tree. Scroll with the mouse wheel.;^7Klicke auf einen Knoten, um ihn im Fertigkeitenbaum zu suchen. Mit dem Mausrad scrollen.
+^7Enter a target build first.;^7Gib zuerst einen Ziel-Build ein.
+^7Loading target build...;^7Ziel-Build wird geladen…
+^7Target build saved. Click "Compare" to load it.;^7Ziel-Build gespeichert. Klicke auf „Vergleichen“, um ihn zu laden.
+^7Target build saved. Click ;^7Ziel-Build gespeichert. Klicke 
+^7Unlinked from the target build.;^7Die Verknüpfung zum Ziel-Build wurde gelöst.
+^x50E050Done: All gems of the target build are present.;^x50E050Fertig: Alle Gemmen des Ziel-Builds sind vorhanden.
+^x50E050Done: Your passive tree matches the target build.;^x50E050Fertig: Dein Fertigkeitenbaum entspricht dem Ziel-Build.
+^xCC6666The build could not be opened.;^xCC6666Der Build konnte nicht geöffnet werden.
+missing, target:;fehlt, Ziel:
+not connected;nicht verbunden
+points;Punkte
+target:;Ziel:
+target;Ziel
+you;du
+your build:;dein Build:
