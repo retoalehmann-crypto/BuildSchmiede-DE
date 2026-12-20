@@ -14,6 +14,9 @@
 local s_format = string.format
 local t_insert = table.insert
 
+-- BuildSchmiede DE: gemeinsamer Import-Dialog (Build-Code oder Link)
+local buildImport = require("Modules.BuildImport")
+
 local em = { }
 
 em.an = true -- Standard: einfache Ansicht
@@ -157,67 +160,23 @@ function em:KopiereCode()
 	return true
 end
 
--- Statustext im Import-Popup (eigene deutsche Texte statt importCodeDetail)
-function em:ImportStatus(text)
-	if not text or text == "" then
-		return ""
-	end
-	local it = self.bm.importTab
-	if it.importCodeValid then
-		if it.importCodeSite then
-			local seite = buildSites and buildSites.websiteList and buildSites.websiteList[it.importCodeSite]
-			return colorCodes.POSITIVE .. s_format(L("Link detected: %s"), seite and seite.label or "?")
-		end
-		return colorCodes.POSITIVE .. L("Build code detected")
-	end
-	return colorCodes.NEGATIVE .. L("Invalid input - paste a build code or a link")
-end
-
-function em:aktualisiereImport(k)
-	local it = self.bm.importTab
-	it.controls.importCodeIn:SetText(k.eingabe.buf, true) -- true = Eingabe pruefen
-	k.status.label = self:ImportStatus(k.eingabe.buf)
-	k.ok.enabled = (it.importCodeValid and not it.importCodeFetching) and true or false
-end
-
-function em:Importiere(k)
-	local it = self.bm.importTab
-	self:aktualisiereImport(k)
-	if not k.ok:IsEnabled() then
-		return
-	end
-	-- immer als neuer Build (der offene Build bleibt unveraendert)
-	it.controls.importCodeMode.selIndex = 2
-	main:ClosePopup()
-	it.controls.importCodeGo.onClick()
-end
-
--- Popup "Build importieren": Code oder Link einfuellen, live pruefen
+-- Popup "Build importieren": Code oder Link einfuegen, live pruefen
+-- BuildSchmiede DE 0.2.3: gemeinsamer Dialog aus Modules/BuildImport.lua
 function em:ImportPopup()
-	local bm = self.bm
-	local it = bm and bm.importTab
+	local it = self.bm and self.bm.importTab
 	if not it then
 		return
 	end
-	local k = { }
-	k.label = new("LabelControl"):LabelControl(nil, {0, 18, 0, 16}, L("^7Paste a build code or a link to a build (e.g. pobb.in):"))
-	k.eingabe = new("EditControl"):EditControl(nil, {0, 40, 420, 20}, "", nil, nil, nil, function(buf)
-		em:aktualisiereImport(k)
-	end, nil, nil, true)
-	k.status = new("LabelControl"):LabelControl(nil, {0, 64, 0, 16}, "")
-	k.eingabe.enterFunc = function()
-		em:Importiere(k)
-	end
-	k.ok = new("ButtonControl"):ButtonControl(nil, {-45, 92, 120, 20}, L("Import as new build"), function()
-		em:Importiere(k)
-	end)
-	k.ok.enabled = false
-	k.cancel = new("ButtonControl"):ButtonControl(nil, {45, 92, 80, 20}, L("Cancel"), function()
-		main:ClosePopup()
-	end)
-	self.importKontrollen = k
-	self:aktualisiereImport(k)
-	main:OpenPopup(460, 124, L("Import build"), k, "ok", "eingabe")
+	return buildImport.Dialog({
+		titel = L("Import build"),
+		okText = L("Import as new build"),
+		onImport = function(code)
+			-- immer als neuer Build (der offene Build bleibt unveraendert)
+			it.controls.importCodeIn:SetText(code, true) -- true = Eingabe pruefen
+			it.controls.importCodeMode.selIndex = 2
+			it.controls.importCodeGo.onClick()
+		end,
+	})
 end
 
 -- Settings.xml

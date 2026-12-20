@@ -41,3 +41,4 @@ src/Modules/ZielBuildVergleich.lua
 src/Modules/BuildDisplayStats.lua
 src/Modules/EinfachModus.lua
 src/Modules/Updater.lua
+src/Modules/BuildImport.lua

@@ -10,6 +10,7 @@ local ordner = arg[0]:match("^(.*)[/\\]") or "."
 if not ordner:find("/") then ordner = "." end
 dofile(ordner .. "/lua_lader.lua")
 dofile("HeadlessWrapper.lua")
+local hz = dofile(ordner .. "/headless_zlib.lua")
 
 local fehler = 0
 local anzahl = 0
@@ -108,8 +109,11 @@ pruefe("Kopierzeit gesetzt", em.kopierZeit > 0, true)
 pruefe("Status 'Code kopiert'", c.emStatus.label():find("kopiert", 1, true) ~= nil, true)
 pruefe("Exportfeld danach leer", bm.importTab.controls.generateCodeOut.buf, "")
 
--- Teil 5: Import-Popup
+-- Teil 5: Import-Popup (mit echtem Build-Code, echte Inflate/Deflate)
 local popup
+local zlibOk = hz.installiere()
+local testCode = zlibOk and hz.kodiere('<PathOfBuilding><Build className="Templar" ascendClassName="Guardian" level="86"/></PathOfBuilding>')
+pruefe("Testcode erzeugt", testCode ~= nil and #testCode > 20, true)
 local altOpen = m.OpenPopup
 m.OpenPopup = function(self, w, h, titel, controls)
 	popup = { controls = controls, titel = titel }
@@ -117,25 +121,17 @@ m.OpenPopup = function(self, w, h, titel, controls)
 end
 em:ImportPopup()
 pruefe("Popup: Titel", popup.titel, "Build importieren")
-pruefe("Popup: leer ohne Meldung", popup.controls.status.label, "")
+pruefe("Popup: leer ohne Meldung", popup.controls.status.label(), "")
 pruefe("Popup: leer, Import aus", popup.controls.ok:IsEnabled(), false)
--- Headless: Inflate ist ein Stub (liefert ""), deshalb gilt jeder Text als Code.
--- Den Fehlerfall deshalb direkt ueber den Statustext pruefen.
-do
-	local it = bm.importTab
-	local altValid = it.importCodeValid
-	it.importCodeValid = false
-	pruefe("Status: ungueltig", em:ImportStatus("kein code"), "^xDD0022Ungültige Eingabe - bitte einen Build-Code oder einen Link einfügen")
-	it.importCodeValid = altValid
-end
 popup.controls.eingabe:SetText("kein code", true)
-pruefe("Popup: Text akzeptiert (Headless-Inflate)", popup.controls.status.label, "^x33FF77Build-Code erkannt")
+pruefe("Popup: Unsinn abgelehnt", popup.controls.status.label(), "^xDD0022Ungültige Eingabe - bitte einen Build-Code oder einen Link einfügen")
+pruefe("Popup: Unsinn, Import aus", popup.controls.ok:IsEnabled(), false)
 popup.controls.eingabe:SetText("https://pobb.in/abc123", true)
-pruefe("Popup: Link erkannt", popup.controls.status.label, "^x33FF77Link erkannt: pobb.in")
+pruefe("Popup: Link erkannt", popup.controls.status.label(), "^x33FF77Link erkannt: pobb.in")
 pruefe("Popup: Link, Import an", popup.controls.ok:IsEnabled(), true)
--- Headless: Inflate ist ein Stub und liefert "", deshalb gilt jeder Text als Code
-popup.controls.eingabe:SetText("eNqTAAA", true)
-pruefe("Popup: Code erkannt", popup.controls.status.label, "^x33FF77Build-Code erkannt")
+popup.controls.eingabe:SetText(testCode, true)
+pruefe("Popup: Code erkannt", popup.controls.status.label(), "^x33FF77Build-Code erkannt")
+pruefe("Popup: Code, Import an", popup.controls.ok:IsEnabled(), true)
 -- den eigentlichen Import (Download/Init) nicht ausloesen, sondern pruefen,
 -- dass er mit "als neuer Build" aufgerufen wird
 local importGo = bm.importTab.controls.importCodeGo
