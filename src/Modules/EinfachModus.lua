@@ -21,6 +21,9 @@ local schnellansicht = require("Modules.Schnellansicht")
 
 local em = { }
 
+em.KASTEN_Y = 80 -- Oberkante des Kennwerte-Kastens (einfache Ansicht)
+em.REIHE = 26 -- Abstand der Knopfreihen
+
 em.an = true -- Standard: einfache Ansicht
 em.kopierZeit = 0 -- bis wann "Code kopiert" angezeigt wird
 em.KOPIER_DAUER = 4 -- Sekunden
@@ -44,8 +47,8 @@ function em:Aktiviere(bm)
 	end
 
 	if not c.emToggle then
-		-- Umschalter in der Kopfleiste rechts neben der Stufe
-		c.emToggle = new("ButtonControl"):ButtonControl({"LEFT", c.characterLevel, "RIGHT"}, {10, 0, 90, 20}, "", function()
+		-- Umschalter in der Kopfleiste, rechts neben den Build-Speicherplaetzen
+		c.emToggle = new("ButtonControl"):ButtonControl({"LEFT", c.buildLoadouts, "RIGHT"}, {12, 0, 90, 20}, "", function()
 			em:Umschalten()
 		end)
 		c.emToggle.label = function()
@@ -83,12 +86,18 @@ function em:Aktiviere(bm)
 		end
 	end
 	if not c.emStats then
-	-- Kennwerte-Kasten unter "Hauptfertigkeit" (nur einfache Ansicht)
-	c.emStats = schnellansicht.kasten({"TOPLEFT", side, "TOPLEFT"}, {0, 74, 300, 0}, bm)
-	c.emStats.IsShown = function()
-		return em.an
+		-- Kennwerte-Kasten (nur einfache Ansicht), ersetzt dort die Original-Kennwertliste
+		c.emStats = schnellansicht.kasten({"TOPLEFT", side, "TOPLEFT"}, {0, em.KASTEN_Y, 300, 0}, bm)
+		c.emStats.IsShown = function()
+			return em.an
+		end
+		c.statBox.IsShown = function()
+			return not em.an
+		end
+		c.warnings.IsShown = function()
+			return not em.an
+		end
 	end
-end
 	self:anwenden()
 end
 
@@ -120,20 +129,33 @@ function em:anwenden()
 	end
 
 	if an then
-		-- Reihe 1: Baum | Fertigkeiten | Gegenstaende | Berechnungen
-		-- Reihe 2: Konfiguration | Build-Code kopieren | Build importieren
+		-- Reihe 1 (0):    Baum | Fertigkeiten | Gegenstaende         (Original-Breiten 100/92/72)
+		-- Reihe 2 (26):   Berechnungen | Konfiguration                   (100/110)
+		-- Reihe 3 (52):   Build-Code kopieren | Build importieren        (140/120)
+		-- dann:           Kennwerte-Kasten, Hauptfertigkeit + Auswahl
 		setzeKnopf(c.modeTree, "TOPLEFT", side, 0, 0)
-		c.modeConfig:SetAnchor("TOPLEFT", side, "TOPLEFT")
-		c.modeConfig.x = 0
-		c.modeConfig.y = 26
-		c.emCode:SetAnchor("LEFT", c.modeConfig, "RIGHT")
-		c.emCode.x = 4
-		c.emCode.y = 0
+		c.modeCalcs:SetAnchor("TOPLEFT", side, "TOPLEFT")
+		c.modeCalcs.x = 0
+		c.modeCalcs.y = em.REIHE
+		c.modeConfig:SetAnchor("LEFT", c.modeCalcs, "RIGHT")
+		c.modeConfig.x = 4
+		c.modeConfig.y = 0
+		c.emCode:SetAnchor("TOPLEFT", side, "TOPLEFT")
+		c.emCode.x = 0
+		c.emCode.y = 2 * em.REIHE
 		c.emImport:SetAnchor("LEFT", c.emCode, "RIGHT")
-		c.mainSkillLabel.y = 52
+		c.emImport.x = 4
+		c.emImport.y = 0
+		c.emStats:SetAnchor("TOPLEFT", side, "TOPLEFT")
+		c.emStats.x = 0
+		c.emStats.y = em.KASTEN_Y
+		c.mainSkillLabel.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
 	else
 		-- wie im Original
 		setzeKnopf(c.modeTree, "TOPLEFT", side, 0, 26)
+		c.modeCalcs:SetAnchor("LEFT", c.modeItems, "RIGHT")
+		c.modeCalcs.x = 4
+		c.modeCalcs.y = 0
 		c.modeConfig:SetAnchor("TOPRIGHT", side, "TOPLEFT")
 		c.modeConfig.x = 300
 		c.modeConfig.y = 0

@@ -296,7 +296,10 @@ up.zustand = "leer"
 pruefe("Startfenster: Knopf ohne Suche frei", k:IsEnabled(), true)
 launch.buildschmiede = true
 launch.devMode = false
-pruefe("Startfenster: Knopf sichtbar", k:IsShown(), true)
+-- BuildSchmiede DE: Fussleiste nur im Startfenster (MAIN), im Build-Fenster ausgeblendet
+	local mitModus = function(modus) local alt = m.mode; m.mode = modus; local r = k:IsShown(); m.mode = alt; return r end
+	pruefe("Startfenster: Knopf sichtbar", mitModus("MAIN"), true)
+	pruefe("Build-Fenster: Updater-Knopf versteckt", mitModus("BUILD"), false)
 
 -- Teil 10: Settings.xml
 local neu = require("Modules.Updater")

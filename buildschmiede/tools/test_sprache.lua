@@ -332,6 +332,8 @@ do
 		pruefe("Optionen: Tooltip", popupControls.sprache.tooltipText, "Oberflächensprache. Nach dem Speichern startet das Programm neu und öffnet den aktuellen Build wieder.")
 	end
 	pruefe("L('^7Menu language:')", L("^7Menu language:"), "^7Menüsprache:")
+	pruefe("L Farbcode: Update-Hinweis", L("^x50E050Update available"), "^x50E050Update verfügbar")
+	pruefe("L Farbcode: unbekannt bleibt", L("^x123456UnbekanntXYZ"), "^x123456UnbekanntXYZ")
 end
 
 print(fehler == 0 and "Alle Tests bestanden." or ("%d Fehler."):format(fehler))

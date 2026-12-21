@@ -1,0 +1,140 @@
+-- BuildSchmiede DE - Layout-Test des Build-Fensters (headless)
+--
+-- Nutzung aus pob_src/src:
+--   luajit ../buildschmiede/tools/test_layout.lua < /dev/null
+--
+-- Prueft bei einer typischen Fenstergroesse (1922x1043), dass sich in der
+-- einfachen und in der Expertenansicht keine Controls ueberlagern, dass die
+-- Seitenleisten-Knoepfe in der Seitenleiste bleiben und dass die Fussleiste
+-- des Startfensters im Build-Fenster ausgeblendet ist.
+
+local ordner = arg[0]:match("^(.*)[/\\]") or "."
+if not ordner:find("/") then ordner = "." end
+dofile(ordner .. "/lua_lader.lua")
+dofile("HeadlessWrapper.lua")
+
+_G.GetVirtualScreenSize = function() return 1922, 1043 end
+_G.DrawStringWidth = function(h, f, t)
+	if type(t) ~= "string" then
+		return 0
+	end
+	return #t * (h or 16) * 0.55
+end
+
+local fehler = 0
+local anzahl = 0
+local function pruefe(name, ist, soll)
+	anzahl = anzahl + 1
+	if ist == soll then
+		print(string.format("  ok    %s", name))
+	else
+		fehler = fehler + 1
+		print(string.format("  FEHLER %s: ist %s, soll %s", name, tostring(ist), tostring(soll)))
+	end
+end
+
+local m = __mainObject__.main
+local frame = function() runCallback("OnFrame") end
+
+local function sichtbar(host)
+	local liste = { }
+	for name, c in pairs(host.controls) do
+		if c.GetPos and c.GetSize and c:IsShown() then
+			local x, y = c:GetPos()
+			local w, h = c:GetSize()
+			if type(x) == "number" and type(y) == "number" and (w or 0) > 0 and (h or 0) > 0 then
+				liste[name] = { x, y, w, h }
+			end
+		end
+	end
+	return liste
+end
+
+-- Seitenleiste (x < 308)
+local function ueberlappungen(liste, linksGrenze)
+	local treffer = { }
+	local namen = { }
+	for name in pairs(liste) do
+		namen[#namen + 1] = name
+	end
+	table.sort(namen)
+	for i = 1, #namen do
+		local a = liste[namen[i]]
+		for j = i + 1, #namen do
+			local b = liste[namen[j]]
+			if linksGrenze == nil or (a[1] < linksGrenze and b[1] < linksGrenze) then
+				local x1, x2 = math.max(a[1], b[1]), math.min(a[1] + a[3], b[1] + b[3])
+				local y1, y2 = math.max(a[2], b[2]), math.min(a[2] + a[4], b[2] + b[4])
+				if x2 > x1 and y2 > y1 then
+					treffer[#treffer + 1] = namen[i] .. "/" .. namen[j]
+				end
+			end
+		end
+	end
+	return table.concat(treffer, ", ")
+end
+
+m:SetMode("BUILD", false, "Unnamed build")
+frame()
+frame()
+frame()
+local bm = m.modes.BUILD
+local em = bm.einfachModus
+
+-- Teil 1: einfache Ansicht
+pruefe("Start: einfache Ansicht", em.an, true)
+local s1 = sichtbar(bm)
+pruefe("Einfach: Seitenleiste ohne Ueberlappung", ueberlappungen(s1, 308), "")
+pruefe("Einfach: Kennwerte-Kasten sichtbar", s1.emStats ~= nil, true)
+pruefe("Einfach: Original-Kennwertliste versteckt", s1.statBox, nil)
+local rechts = 0
+for _, name in ipairs({ "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeConfig", "emCode", "emImport" }) do
+	local c = s1[name]
+	pruefe("Einfach: Knopf vorhanden " .. name, c ~= nil, true)
+	if c then
+		rechts = math.max(rechts, c[1] + c[3])
+	end
+end
+pruefe("Einfach: Knoepfe enden vor dem Baum", rechts <= 308, true)
+local letztesY = 0
+if s1.mainSkillLabel then
+	letztesY = s1.mainSkillLabel[2]
+end
+pruefe("Einfach: Hauptfertigkeit unter dem Kasten", letztesY, s1.emStats[2] + s1.emStats[4] + 8)
+
+-- Teil 2: Experte (Original-Layout)
+em:Umschalten()
+frame()
+local s2 = sichtbar(bm)
+-- modeConfig und modeNotes beruehren sich im Original-PoB um 2 px
+local ohneAlt = { }
+for k, v in pairs(s2) do
+	ohneAlt[k] = v
+end
+ohneAlt.modeNotes = nil
+pruefe("Experte: Seitenleiste ohne neue Ueberlappung", ueberlappungen(ohneAlt, 308), "")
+pruefe("Experte: Original-Kennwertliste sichtbar", s2.statBox ~= nil, true)
+pruefe("Experte: Kasten versteckt", s2.emStats, nil)
+
+-- Teil 3: Kopfleiste und Fussleiste
+em:Umschalten()
+frame()
+local s3 = sichtbar(bm)
+local toggleKopf = { }
+for k, v in pairs(s3) do
+	toggleKopf[k] = v
+end
+toggleKopf.emCode, toggleKopf.emImport, toggleKopf.emStats, toggleKopf.emStatus = nil, nil, nil, nil
+toggleKopf.mainSkillLabel, toggleKopf.mainSocketGroup, toggleKopf.mainSkill, toggleKopf.mainSkillPart = nil, nil, nil, nil
+toggleKopf.modeTree, toggleKopf.modeSkills, toggleKopf.modeItems, toggleKopf.modeCalcs, toggleKopf.modeConfig = nil, nil, nil, nil
+pruefe("Kopfleiste: keine Ueberlappung", ueberlappungen(toggleKopf), "")
+local m2 = sichtbar(m)
+pruefe("Startfenster: Fussleiste im Build-Fenster versteckt", m2.options, nil)
+pruefe("Startfenster: Version im Build-Fenster versteckt", m2.versionLabel, nil)
+
+if fehler == 0 then
+	print(string.format("Alle %d Tests bestanden.", anzahl))
+	os.exit(0)
+end
+print(string.format("%d von %d Tests fehlgeschlagen.", fehler, anzahl))
+os.exit(1)

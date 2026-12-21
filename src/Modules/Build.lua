@@ -1553,6 +1553,8 @@ function buildMode:OnFrame(inputEvents)
 	local hovered = self.controls.statBox and self.controls.statBox.hoveredLine
 	self:SetDisplayStat(hovered, false)
 	self:DrawControls(main.viewPort)
+	-- BuildSchmiede DE: Ebene zuruecksetzen, sonst zeichnet Main (Fussleiste, Popups) ueber allem
+	SetDrawLayer(nil, 0)
 	if self.controls.breakdown.pinned and self.breakdownInputs and not self.selControl then
 		self:SelectControl(self.controls.breakdown)
 	end

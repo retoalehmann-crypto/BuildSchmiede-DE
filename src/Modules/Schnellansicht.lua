@@ -12,6 +12,7 @@ local ipairs = ipairs
 local s_format = string.format
 local m_max = math.max
 local m_floor = math.floor
+local m_min = math.min
 
 local hub = require("Modules.StartHub")
 
@@ -64,15 +65,30 @@ function sa.kennwerte(output)
 	if not schaden or schaden <= 0 then
 		schaden = (output.TotalDPS or 0) + (output.TotalDotDPS or 0)
 	end
-	return {
+	local zeilen = {
 		{ label = L("Damage per second"), text = schadenText(schaden) },
 		{ label = L("Effective Hit Pool"), text = hub.zahl(output.TotalEHP) },
 	}
+	-- kleinster Elementarwiderstand; fehlende Widerstaende zaehlen als 0
+	if output.FireResist or output.ColdResist or output.LightningResist then
+		local minRes = m_min(output.FireResist or 0, output.ColdResist or 0, output.LightningResist or 0)
+		local farbe = minRes >= 0 and colorCodes.POSITIVE or colorCodes.NEGATIVE
+		zeilen[#zeilen + 1] = { label = L("Resistances"), text = farbe .. s_format("%+d%%", m_floor(minRes + 0.5)) }
+	end
+	return zeilen
 end
 
 -- Hoehe des Kastens fuer eine Kennwertliste
-function sa.hoehe(anzahlBalken, anzahlZeilen)
+function sa.hoeheAus(anzahlBalken, anzahlZeilen)
 	return sa.TITEL_HOEHE + anzahlBalken * sa.BALKEN_HOEHE + sa.TRENNER + anzahlZeilen * sa.ZEILEN_HOEHE + 8
+end
+
+-- Hoehe eines Kastens: sa.hoehe(kasten) oder sa.hoehe(anzahlBalken, anzahlZeilen)
+function sa.hoehe(a, b)
+	if type(a) == "table" then
+		return sa.hoeheAus(#a:Balken(), #a:Zeilen())
+	end
+	return sa.hoeheAus(a or 0, b or 0)
 end
 
 local SchnellansichtClass = newClass("SchnellansichtControl", "Control", "TooltipHost")
@@ -82,8 +98,8 @@ function SchnellansichtClass:SchnellansichtControl(anchor, rect, bm)
 	self:TooltipHost()
 	self.bm = bm
 	self.tooltipText = L("The most important values of your build. Hover over the bars for details.")
-	self.height = function()
-		return sa.hoehe(#self:Balken(), #self:Zeilen())
+	self.height = function(control)
+		return sa.hoehe(control, true)
 	end
 	return self
 end
