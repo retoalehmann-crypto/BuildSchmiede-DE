@@ -2,10 +2,10 @@ name: BM Diagnose (temporaer)
 
 on:
   pull_request:
-    branches: [bm-diag]
 
 jobs:
   diag:
+    if: github.event.pull_request.head.ref == 'bm/diag'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
