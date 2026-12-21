@@ -311,6 +311,15 @@ function main:Init()
 	self.controls.devMode.shown = function()
 		return launch.devMode
 	end
+	-- BuildSchmiede DE: Fussleiste nur im Startfenster (im Build-Fenster deckt die
+	-- Seitenleiste den Platz, sonst ueberlagern sich Knoepfe und Baum-Fusszeile)
+	for _, name in ipairs({ "options", "about", "language", "applyUpdate", "bsUpdate", "checkUpdate", "forkLabel", "versionLabel", "devMode" }) do
+		local c = self.controls[name]
+		local basisShown = c.Control and c.Control.IsShown
+		c.IsShown = function(control)
+			return main.mode ~= "BUILD" and (basisShown and basisShown(control) or control:GetProperty("shown")) or false
+		end
+	end
 
 	self.mainBarHeight = 58
 
@@ -480,11 +489,13 @@ function main:OnFrame()
 	local totalToastHeight = ToastNotification:Render()
 	self.mainBarHeight = 58 + totalToastHeight
 
-	-- Draw main controls
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, self.screenH - 58, 312, 58)
-	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, 0, self.screenH - 54, 308, 54)
+	-- Draw main controls (Fussleiste nur im Startfenster)
+	if self.mode ~= "BUILD" then
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, 0, self.screenH - 58, 312, 58)
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, 0, self.screenH - 54, 308, 54)
+	end
 	self:DrawControls(self.viewPort)
 
 	if self.popups[1] then

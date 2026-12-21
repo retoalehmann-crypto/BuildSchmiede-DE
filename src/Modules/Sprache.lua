@@ -110,16 +110,27 @@ function L(text, ...)
 	end
 	local ergebnis = text
 	if sprache.aktiv == "de" then
-		-- Farbcode auch nach fuehrenden Leerzeichen entfernen (z. B. "  ^9(Current)")
-		local farbe, kern = text:match("^(%s*%^%d)(.*)$")
-		if not kern then
-			farbe, kern = nil, text
+		-- 1. vollstaendiger Text als Schluessel (CSV kann Farbcodes enthalten)
+		local de = sprache.tabelle[text]
+		if not de then
+			-- Farbcode auch nach fuehrenden Leerzeichen entfernen (z. B. "  ^9(Current)")
+			local farbe, kern = text:match("^(%s*%^%d)(.*)$")
+			if not kern then
+				-- BuildSchmiede DE: auch ^xRRGGBB abtrennen (z. B. "^x50E050Update available")
+				farbe, kern = text:match("^(%s*%^x%x%x%x%x%x%x)(.*)$")
+			end
+			if not kern then
+				farbe, kern = nil, text
+			end
+			local ohneFarbe = sprache.tabelle[kern]
+			if ohneFarbe then
+				de = (farbe or "") .. ohneFarbe
+			else
+				sprache.fehlend[kern] = true
+			end
 		end
-		local de = sprache.tabelle[kern]
 		if de then
-			ergebnis = (farbe or "") .. de
-		else
-			sprache.fehlend[kern] = true
+			ergebnis = de
 		end
 	end
 	if select("#", ...) > 0 then
