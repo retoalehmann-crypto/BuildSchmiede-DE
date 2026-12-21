@@ -2,10 +2,11 @@
 # BuildSchmiede DE: Windows-Rauchtest unter Wine (x86-64-Runner).
 #
 # Startet das gebaute Windows-Paket unter Xvfb/Wine, prueft, dass der Prozess
-# laeuft, wartet auf das Ende der Baumberechnung, klickt die Haupt-Tabs durch,
+# laeuft, wartet auf das Ende des Ladebalkens ("Processing tree...", unter
+# Wine deutlich langsamer als unter Windows), klickt die Haupt-Tabs durch,
 # sucht mit tesseract (falls vorhanden) den Knopf "Tattoos" in der Baum-Leiste,
 # oeffnet das Zuruecksetzen-Fenster und legt PNG-Screenshots in $AUSGABE ab
-# (Standard /tmp/rauchtest, nur Fensterbereich bis 1440x840, Roh-XWD wird geloescht).
+# (Standard /tmp/rauchtest, nur Fensterbereich bis 1440x840).
 #
 # Nutzung: buildschmiede/tools/windows_rauchtest.sh <Paketordner> [Start-Wartezeit in s]
 set -u
@@ -38,10 +39,14 @@ klick() {
 taste() {
 	command -v xdotool > /dev/null && xdotool key "$1"
 }
+# Gruenanteil (g - r) im Ladebalken-Bereich: > 0,05 = Baum laedt noch
+gruen() {
+	convert "$AUSGABE/$1.png" -crop "$BALKEN" +repage -format "%[fx:mean.g-mean.r]" info: 2>/dev/null
+}
 
 cd "$PAKET" || exit 2
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-timeout 1500 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+timeout 2400 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -78,12 +83,28 @@ if command -v xdotool > /dev/null; then
 fi
 KX() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
 KY() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
+BX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 300 * s }')
+BXX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 890 * s }')
+BY=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 742 * s }')
+BALKEN="$BX"x30+"$BXX"+"$BY"
 
-# Auf das Ende der Baumberechnung warten (max. 150 s)
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+# Warten, bis der Ladebalken verschwunden ist (max. 20 Minuten)
+LADUNG=0
+for i in $(seq 1 40); do
 	pgrep -f "Path of Building.exe" > /dev/null || break
-	sleep 10
+	shot ladung
+	GR=$(gruen ladung)
+	echo "Ladebalken-Check $i: g-r=${GR}"
+	LADUNG=$i
+	if [ -n "$GR" ] && awk -v g="$GR" 'BEGIN { exit !(g < 0.05) }'; then
+		echo "Baum geladen (Check $i)"
+		break
+	fi
+	sleep 30
 done
+rm -f "$AUSGABE/ladung.png"
+sleep 3
+
 klick "$(KX 60)" "$(KY 88)"; sleep 4          # Tab "Baum"
 shot 1_baum
 klick "$(KX 127)" "$(KY 88)"; sleep 4         # Tab "Fertigkeiten"
