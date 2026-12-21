@@ -1361,6 +1361,22 @@ function buildMode:OnFrame(inputEvents)
 		return
 	end
 
+	-- BuildSchmiede DE 0.3: Charakter aus dem Startfenster importieren,
+	-- F8 laedt den zuletzt importierten Charakter neu (GGG-Profil).
+	local gggProfil = require("Modules.GggProfil")
+	if gggProfil.anstehenderImport then
+		local quelle = gggProfil.anstehenderImport
+		gggProfil.anstehenderImport = nil
+		gggProfil:NeuLaden(quelle)
+	end
+	for _, event in ipairs(inputEvents) do
+		if event.type == "KeyDown" and event.key == "F8"
+			and not IsKeyDown("CTRL") and not IsKeyDown("ALT") and not IsKeyDown("SHIFT") then
+			gggProfil:NeuLaden()
+			break
+		end
+	end
+
 	if self.abortSave and not launch.devMode then
 		self:CloseBuild()
 	end

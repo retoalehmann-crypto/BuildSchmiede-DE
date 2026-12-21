@@ -18,6 +18,8 @@ LoadModule("GameVersions")
 LoadModule("Modules/Common")
 -- BuildSchmiede DE: Uebersetzungsschicht, global wie ToastNotification
 sprache = LoadModule("Modules/Sprache")
+-- BuildSchmiede DE: Spielbegriffe (Gegenstaende/Gems) deutsch oder englisch
+spielbegriffe = LoadModule("Modules/Spielbegriffe")
 -- BuildSchmiede DE: offene Builds als Tabs (Modul: CharakterTabs.lua, Singleton ueber require)
 local karakterTabs = require("Modules.CharakterTabs")
 -- BuildSchmiede DE: einfache Ansicht / Expertenansicht
@@ -552,6 +554,12 @@ function main:OnFrame()
 				local tabName = (self.modes[self.mode].viewMode and self.modes[self.mode].viewMode:lower() or "Build List") .. " tab"
 				self:OpenAboutPopup(tabName or 1)
 				break
+			elseif event.type == "KeyUp" and (event.key == "l" or event.key == "L") and IsKeyDown("CTRL") and IsKeyDown("ALT") then
+				-- BuildSchmiede DE: Spielbegriffe sofort umschalten (Strg+Alt+L)
+				spielbegriffe:wechseln()
+				self:SaveSettings()
+				launch:ShowErrMsg("^7"..L(spielbegriffe:knopfText()))
+				break
 			end
 		end
 	end
@@ -652,9 +660,22 @@ function main:LoadSettings(ignoreBuild)
 				einfachModus:Vormerken(node)
 			elseif node.elem == "Updater" then
 				updater:Vormerken(node)
+			elseif node.elem == "GggProfil" then
+				-- BuildSchmiede DE 0.3: zuletzt importierter Charakter (F8)
+				if node.attrib.account and node.attrib.character then
+					self.gggQuelle = {
+						account = node.attrib.account,
+						character = node.attrib.character,
+						league = node.attrib.league,
+						realm = node.attrib.realm or "pc",
+					}
+				end
 			elseif node.elem == "Misc" then
 				if node.attrib.language then
 					sprache:setzeSprache(node.attrib.language)
+				end
+				if node.attrib.gameTerms then
+					spielbegriffe:setzeModus(node.attrib.gameTerms)
 				end
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
@@ -867,8 +888,17 @@ function main:SaveSettings()
 		t_insert(sharedItemList, set)
 	end
 	t_insert(setXML, sharedItemList)
+	if self.gggQuelle and self.gggQuelle.account and self.gggQuelle.character then
+		t_insert(setXML, { elem = "GggProfil", attrib = {
+			account = self.gggQuelle.account,
+			character = self.gggQuelle.character,
+			league = self.gggQuelle.league,
+			realm = self.gggQuelle.realm,
+		} })
+	end
 	t_insert(setXML, { elem = "Misc", attrib = {
 		language = sprache.aktiv,
+		gameTerms = spielbegriffe.modus,
 		buildSortMode = self.buildSortMode,
 		connectionProtocol = tostring(launch.connectionProtocol),
 		proxyURL = launch.proxyURL,
@@ -967,6 +997,7 @@ function main:OpenOptionsPopup(savedState)
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
 	savedState = savedState or {
 		sprache = sprache.aktiv,
+		gameTerms = spielbegriffe.modus,
 		nodePowerTheme = self.nodePowerTheme,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
@@ -1102,6 +1133,18 @@ function main:OpenOptionsPopup(savedState)
 	if not self.spracheWahl then
 		self.spracheWahl = sprache.aktiv
 	end
+
+	nextRow()
+	controls.spielbegriffe = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 150, 18 }, {
+		{ label = "Deutsch", code = "de" },
+		{ label = "English", code = "en" },
+	}, function(index, value)
+		-- sofort wirksam, kein Neustart noetig
+		spielbegriffe:setzeModus(value.code)
+	end)
+	controls.spielbegriffeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.spielbegriffe, "LEFT" }, { defaultLabelSpacingPx, 0, 0, 16 }, L("^7Game terms:"))
+	controls.spielbegriffe.tooltipText = L("Names of items, skills and currencies as shown in the game. Switch anytime with Ctrl+Alt+L.")
+	controls.spielbegriffe:SelByValue(spielbegriffe.modus, "code")
 
 	nextRow()
 	controls.nodePowerTheme = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, {
@@ -1343,6 +1386,7 @@ function main:OpenOptionsPopup(savedState)
 	end)
 	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, {45, -10, 80, 20}, L("Cancel"), function()
 		self.spracheWahl = savedState.sprache
+		spielbegriffe:setzeModus(savedState.gameTerms or spielbegriffe.modus)
 		self.nodePowerTheme = savedState.nodePowerTheme
 		self.colorPositive = savedState.colorPositive
 		updateColorCode("POSITIVE", self.colorPositive)

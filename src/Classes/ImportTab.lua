@@ -846,6 +846,9 @@ function ImportTabClass:DownloadPassiveTree(realm)
 			charData.jewels = responseLua.items
 			local deleteJewels = self.controls.siteCharImportTreeClearJewels.state
 			self:ImportPassiveTreeAndJewels(charData, deleteJewels)
+			-- BuildSchmiede DE 0.3: Quelle fuer F8 merken
+			require("Modules.GggProfil"):QuelleMerken(accountName, charListData.name,
+				self.lastLeague or charListData.league, realm.realmCode)
 		end)
 end
 
@@ -882,6 +885,9 @@ function ImportTabClass:DownloadItems(realm)
 			local clearSkills = self.controls.siteCharImportItemsClearSkills.state
 			local ignoreWeaponSwap = self.controls.siteCharImportItemsIgnoreWeaponSwap.state
 			self:ImportItemsAndSkills(charData, clearItems, clearSkills, ignoreWeaponSwap)
+			-- BuildSchmiede DE 0.3: Quelle fuer F8 merken
+			require("Modules.GggProfil"):QuelleMerken(accountName, charListData.name,
+				self.lastLeague or charListData.league, realm.realmCode)
 		end)
 end
 function ImportTabClass:DownloadSiteCharacterList(realm)
@@ -986,6 +992,20 @@ function ImportTabClass:DownloadSiteCharacterList(realm)
 							league = league,
 						})
 					end
+					-- BuildSchmiede DE 0.3: Haupt- und Standardliga kennzeichnen
+					local gggProfil = require("Modules.GggProfil")
+					gggProfil:Ligen(function()
+						for _, eintrag in ipairs(self.controls.siteCharSelectLeague.list) do
+							if eintrag.league and not eintrag.label:find("^x") then
+								local art = gggProfil:LigaArt(eintrag.league)
+								if art == "aktuell" then
+									eintrag.label = eintrag.league .. " ^8(" .. L("current league") .. ")"
+								elseif art == "standard" then
+									eintrag.label = eintrag.league .. " ^8(" .. L("Standard") .. ")"
+								end
+							end
+						end
+					end)
 					t_insert(self.controls.siteCharSelectLeague.list, {
 						label = L("All"),
 					})

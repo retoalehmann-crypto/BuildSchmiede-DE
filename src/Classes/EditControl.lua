@@ -8,6 +8,10 @@ local m_min = math.min
 local m_floor = math.floor
 local protected_replace = "*"
 local utf8 = require('lua-utf8')
+-- BuildSchmiede DE: Eingabetexte nicht durch Spielbegriffe ersetzen
+-- (Cursor- und Auswahlberechnung nutzen den eingegebenen Text).
+local DrawString = SB_OriginalDrawString or DrawString
+local DrawStringWidth = SB_OriginalDrawStringWidth or DrawStringWidth
 
 local function lastLine(str)
 	local lastLineIndex = 1
