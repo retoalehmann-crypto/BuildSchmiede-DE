@@ -4,8 +4,8 @@
 # Startet das gebaute Windows-Paket unter Xvfb/Wine, prueft, dass der Prozess
 # laeuft, wartet auf das Ende der Baumberechnung, klickt die Haupt-Tabs durch,
 # sucht mit tesseract (falls vorhanden) den Knopf "Tattoos" in der Baum-Leiste,
-# oeffnet das Zuruecksetzen-Fenster und legt Screenshots in $AUSGABE ab
-# (Standard /tmp/rauchtest).
+# oeffnet das Zuruecksetzen-Fenster und legt PNG-Screenshots in $AUSGABE ab
+# (Standard /tmp/rauchtest, nur Fensterbereich bis 1440x840, Roh-XWD wird geloescht).
 #
 # Nutzung: buildschmiede/tools/windows_rauchtest.sh <Paketordner> [Start-Wartezeit in s]
 set -u
@@ -25,7 +25,8 @@ sleep 2
 
 shot() {
 	xwd -root -silent -out "$AUSGABE/$1.xwd" 2>/dev/null && \
-		convert "$AUSGABE/$1.xwd" "$AUSGABE/$1.png" 2>/dev/null
+		convert "$AUSGABE/$1.xwd" -crop 1440x840+0+0 +repage "$AUSGABE/$1.png" 2>/dev/null
+	rm -f "$AUSGABE/$1.xwd"
 }
 klick() {
 	if command -v xdotool > /dev/null; then
@@ -65,18 +66,18 @@ fi
 # Groesstes App-Fenster suchen -> Skalierung (PoB-Skalierung folgt der Fensterbreite)
 SCALE="1.000"
 if command -v xdotool > /dev/null; then
-	BEST=0; BW=0
+	BW=0
 	for w in $(xdotool search --onlyvisible --class "path of building" 2>/dev/null); do
 		eval "$(xdotool getwindowgeometry --shell "$w" 2>/dev/null)"
-		if [ "${WIDTH:-0}" -gt "$BW" ]; then BW=$WIDTH; BH=$HEIGHT; BEST=$w; fi
+		if [ "${WIDTH:-0}" -gt "$BW" ]; then BW=$WIDTH; BH=$HEIGHT; fi
 	done
 	if [ "$BW" -gt 0 ]; then
-		SCALE=$(printf "%.3f" "$(echo "$BW / 1280" | bc -l)")
-		echo "Fenster ${BW}x${BH} (id $BEST), Skalierung $SCALE"
+		SCALE=$(awk -v w="$BW" 'BEGIN { printf "%.3f", w / 1280 }')
+		echo "Fenster ${BW}x${BH}, Skalierung $SCALE"
 	fi
 fi
-KX() { printf "%d" "$(echo "$1 * $SCALE" | bc -l)"; }
-KY() { printf "%d" "$(echo "$2 * $SCALE" | bc -l)"; }
+KX() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
+KY() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
 
 # Auf das Ende der Baumberechnung warten (max. 150 s)
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
@@ -97,11 +98,20 @@ shot 5_baum_zurueck
 # Knopf "Baum/Tattoos zuruecksetzen" in der Baum-Leiste per OCR finden
 TREFFER=""
 if command -v tesseract > /dev/null; then
-	convert "$AUSGABE/5_baum_zurueck.png" -crop 1920x260+0+0 +repage -resize 200% \
-		"$AUSGABE/ocr_oben.png" 2>/dev/null
-	tesseract "$AUSGABE/ocr_oben.png" "$AUSGABE/ocr_oben" -l deu --psm 11 tsv > /dev/null 2>&1
-	cp "$AUSGABE/ocr_oben.tsv" "$AUSGABE/ocr_oben.tsv.bak" 2>/dev/null
-	TREFFER=$(awk -F'\t' 'tolower($12) ~ /tattoo/ {print $7" "$8" "$9" "$10; exit}' "$AUSGABE/ocr_oben.tsv" 2>/dev/null)
+	for Q in 5_baum_zurueck 1_baum; do
+		convert "$AUSGABE/$Q.png" -resize 200% -colorspace Gray -normalize -threshold 55% \
+			"$AUSGABE/ocr_$Q.png" 2>/dev/null
+		for MODUS in 11 6; do
+			for SPR in deu eng; do
+				tesseract "$AUSGABE/ocr_$Q.png" "$AUSGABE/ocr_${Q}_${MODUS}_$SPR" -l $SPR --psm $MODUS tsv \
+					> /dev/null 2>&1
+			done
+		done
+	done
+	for T in "$AUSGABE"/ocr_*_*.tsv; do
+		[ -z "$TREFFER" ] || break
+		TREFFER=$(awk -F'\t' 'tolower($12) ~ /tatto|tatlo|zuruecksetzen|zurucksetzen/ {print $7" "$8" "$9" "$10; exit}' "$T" 2>/dev/null)
+	done
 fi
 if [ -n "$TREFFER" ]; then
 	set -- $TREFFER
@@ -109,7 +119,6 @@ if [ -n "$TREFFER" ]; then
 	echo "Reset-Knopf bei ($MX,$MY) gefunden"
 	klick "$MX" "$MY"; sleep 3
 	shot 6_reset_popup
-	# Fokus im Popup verlagern, damit Tooltips/Hover keine Rolle spielen
 	taste Escape; sleep 2
 	shot 7_nach_escape
 else
