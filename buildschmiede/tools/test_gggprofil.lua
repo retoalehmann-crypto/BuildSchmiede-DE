@@ -177,6 +177,33 @@ local importQuelle = io.open("Classes/ImportTab.lua"):read("*a")
 pruefe("Quelle im Import-Tab", importQuelle:find("QuelleMerken(accountName", 1, true) ~= nil, true)
 pruefe("Liga-Kennzeichnung", importQuelle:find('gggProfil:LigaArt(eintrag.league)', 1, true) ~= nil, true)
 
+-- 6. Settings.xml: GggProfil laden, Misc-Zweig bleibt vollstaendig
+local altUser = main.userPath
+local testPfad = "/tmp/buildschmiede_ggg/settings/"
+os.execute("mkdir -p " .. testPfad)
+local settingsDatei = io.open(testPfad .. "Settings.xml", "w")
+settingsDatei:write('<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding>\n'
+	.. '\t<GggProfil account="Konto" character="Held" league="Standard" realm="pc"/>\n'
+	.. '\t<Misc buildSortMode="LEVEL" proxyURL="http://proxy.test:1"/>\n'
+	.. '</PathOfBuilding>\n')
+settingsDatei:close()
+main.userPath = testPfad
+main.gggQuelle = nil
+main.buildSortMode = "NAME"
+main:LoadSettings(true)
+main.userPath = altUser
+pruefe("Settings: gggQuelle geladen", main.gggQuelle and main.gggQuelle.character, "Held")
+pruefe("Settings: gggQuelle Konto", main.gggQuelle and main.gggQuelle.account, "Konto")
+pruefe("Settings: Misc buildSortMode", main.buildSortMode, "LEVEL")
+pruefe("Settings: Misc proxyURL", launch.proxyURL, "http://proxy.test:1")
+main.userPath = testPfad
+main:SaveSettings()
+main.userPath = altUser
+local gespeichert = io.open(testPfad .. "Settings.xml"):read("*a")
+pruefe("Settings: GggProfil gespeichert",
+	gespeichert:find('<GggProfil account="Konto" character="Held"', 1, true) ~= nil, true)
+pruefe("Settings: Misc gespeichert", gespeichert:find("<Misc ", 1, true) ~= nil, true)
+
 if fehler > 0 then
 	print(("FEHLER: %d"):format(fehler))
 	os.exit(1)

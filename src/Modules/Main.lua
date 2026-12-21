@@ -660,13 +660,6 @@ function main:LoadSettings(ignoreBuild)
 				einfachModus:Vormerken(node)
 			elseif node.elem == "Updater" then
 				updater:Vormerken(node)
-			elseif node.elem == "Misc" then
-				if node.attrib.language then
-					sprache:setzeSprache(node.attrib.language)
-				end
-				if node.attrib.gameTerms then
-					spielbegriffe:setzeModus(node.attrib.gameTerms)
-				end
 			elseif node.elem == "GggProfil" then
 				-- BuildSchmiede DE 0.3: zuletzt importierter Charakter (F8)
 				if node.attrib.account and node.attrib.character then
@@ -676,6 +669,13 @@ function main:LoadSettings(ignoreBuild)
 						league = node.attrib.league,
 						realm = node.attrib.realm or "pc",
 					}
+				end
+			elseif node.elem == "Misc" then
+				if node.attrib.language then
+					sprache:setzeSprache(node.attrib.language)
+				end
+				if node.attrib.gameTerms then
+					spielbegriffe:setzeModus(node.attrib.gameTerms)
 				end
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
