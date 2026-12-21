@@ -307,7 +307,7 @@ function CompareEntryClass:RefreshSkillSelectControls(controls, mainGroup, suffi
 	end
 
 	if #controls.mainSocketGroup.list == 0 then
-		controls.mainSocketGroup.list[1] = { val = 1, label = "<No skills added yet>" }
+		controls.mainSocketGroup.list[1] = { val = 1, label = L("<No skills added yet>") }
 		hideAllSkillControls()
 		return
 	end

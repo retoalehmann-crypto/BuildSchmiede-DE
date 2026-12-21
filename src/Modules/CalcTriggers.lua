@@ -369,10 +369,10 @@ local function CWCHandler(env)
 					breakdown.SimData = {
 						rowList = { },
 						colList = {
-							{ label = "Rate", key = "rate" },
-							{ label = "Skill Name", key = "skillName" },
-							{ label = "Slot Name", key = "slotName" },
-							{ label = "Gem Index", key = "gemIndex" },
+							{ label = L("Rate"), key = "rate" },
+							{ label = L("Skill Name"), key = "skillName" },
+							{ label = L("Slot Name"), key = "slotName" },
+							{ label = L("Gem Index"), key = "gemIndex" },
 						},
 					}
 					for _, rateData in ipairs(simBreakdown.rates) do
@@ -861,10 +861,10 @@ local function defaultTriggerHandler(env, config)
 						breakdown.SimData = {
 							rowList = { },
 							colList = {
-								{ label = "Rate", key = "rate" },
-								{ label = "Skill Name", key = "skillName" },
-								{ label = "Slot Name", key = "slotName" },
-								{ label = "Gem Index", key = "gemIndex" },
+								{ label = L("Rate"), key = "rate" },
+								{ label = L("Skill Name"), key = "skillName" },
+								{ label = L("Slot Name"), key = "slotName" },
+								{ label = L("Gem Index"), key = "gemIndex" },
 							},
 						}
 						for _, rateData in ipairs(simBreakdown.rates) do

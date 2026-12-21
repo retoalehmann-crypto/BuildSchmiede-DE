@@ -33,15 +33,15 @@ local resistTypeList = { "Fire", "Cold", "Lightning", "Chaos" }
 
 -- Damage is shifted to external allies before Frost Shield, so this is also the order in which pools are drained.
 local allyLifePoolList = {
-	{ key = "minion", life = "TotalMinionLife", mitigation = "MinionAllyDamageMitigation", redirect = "takenFromMinionBeforeYou", fallback = "Multiplier:MinionLife", label = "Minion Life" },
-	{ key = "radianceSentinel", life = "TotalRadianceSentinelLife", mitigation = "RadianceSentinelAllyDamageMitigation", redirect = "takenFromRadianceSentinelBeforeYou", label = "Total Sentinel of Radiance Life" },
-	{ key = "spectres", life = "TotalSpectreLife", mitigation = "SpectreAllyDamageMitigation", redirect = "takenFromSpectresBeforeYou", label = "Total Spectre Life" },
-	{ key = "totems", life = "TotalTotemLife", mitigation = "TotemAllyDamageMitigation", redirect = "takenFromTotemsBeforeYou", label = "Nearest Totem Life" },
-	{ key = "vaalRejuvenationTotems", life = "TotalVaalRejuvenationTotemLife", mitigation = "VaalRejuvenationTotemAllyDamageMitigation", redirect = "takenFromVaalRejuvenationTotemsBeforeYou", label = "Total Vaal Rejuvenation Totem Life" },
-	{ key = "voidSpawn", life = "TotalVoidSpawnLife", mitigation = "VoidSpawnAllyDamageMitigation", redirect = "takenFromVoidSpawnBeforeYou", label = "Total Void Spawn Life" },
-	{ key = "stoneGolem", life = "TotalStoneGolemLife", mitigation = "StoneGolemAllyDamageMitigation", redirect = "takenFromStoneGolemBeforeYou", meleeOnly = true, label = "Total Stone Golem Life" },
-	{ key = "soulLink", life = "AlliedEnergyShield", mitigation = "SoulLinkMitigation", label = "Total Allied Energy shield" },
-	{ key = "frostShield", life = "FrostShieldLife", mitigation = "FrostShieldDamageMitigation", label = "Frost Shield Life" },
+	{ key = "minion", life = "TotalMinionLife", mitigation = "MinionAllyDamageMitigation", redirect = "takenFromMinionBeforeYou", fallback = "Multiplier:MinionLife", label = L("Minion Life") },
+	{ key = "radianceSentinel", life = "TotalRadianceSentinelLife", mitigation = "RadianceSentinelAllyDamageMitigation", redirect = "takenFromRadianceSentinelBeforeYou", label = L("Total Sentinel of Radiance Life") },
+	{ key = "spectres", life = "TotalSpectreLife", mitigation = "SpectreAllyDamageMitigation", redirect = "takenFromSpectresBeforeYou", label = L("Total Spectre Life") },
+	{ key = "totems", life = "TotalTotemLife", mitigation = "TotemAllyDamageMitigation", redirect = "takenFromTotemsBeforeYou", label = L("Nearest Totem Life") },
+	{ key = "vaalRejuvenationTotems", life = "TotalVaalRejuvenationTotemLife", mitigation = "VaalRejuvenationTotemAllyDamageMitigation", redirect = "takenFromVaalRejuvenationTotemsBeforeYou", label = L("Total Vaal Rejuvenation Totem Life") },
+	{ key = "voidSpawn", life = "TotalVoidSpawnLife", mitigation = "VoidSpawnAllyDamageMitigation", redirect = "takenFromVoidSpawnBeforeYou", label = L("Total Void Spawn Life") },
+	{ key = "stoneGolem", life = "TotalStoneGolemLife", mitigation = "StoneGolemAllyDamageMitigation", redirect = "takenFromStoneGolemBeforeYou", meleeOnly = true, label = L("Total Stone Golem Life") },
+	{ key = "soulLink", life = "AlliedEnergyShield", mitigation = "SoulLinkMitigation", label = L("Total Allied Energy shield") },
+	{ key = "frostShield", life = "FrostShieldLife", mitigation = "FrostShieldDamageMitigation", label = L("Frost Shield Life") },
 }
 
 local function buildAllyLifePools(output)
@@ -1377,14 +1377,14 @@ function calcs.defence(env, actor)
 			if breakdown then
 				breakdown.LifeRecharge = { }
 				breakdown.multiChain(breakdown.LifeRecharge, {
-					label = "Recharge rate:",
+					label = L("Recharge rate:"),
 					base = { "%.1f ^8(%d%% per second)", output.Life * base, base * 100 },
 					{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
 					{ "%.2f ^8(more/less)", more },
 					total = s_format("= %.1f ^8per second", recharge),
 				})
 				breakdown.multiChain(breakdown.LifeRecharge, {
-					label = "Effective Recharge rate:",
+					label = L("Effective Recharge rate:"),
 					base = { "%.1f", recharge },
 					{ "%.2f ^8(recovery rate modifier)", output.LifeRecoveryRateMod },
 					total = s_format("= %.1f ^8per second", output.LifeRecharge),
@@ -1396,14 +1396,14 @@ function calcs.defence(env, actor)
 			if breakdown then
 				breakdown.EnergyShieldRecharge = { }
 				breakdown.multiChain(breakdown.EnergyShieldRecharge, {
-					label = "Recharge rate:",
+					label = L("Recharge rate:"),
 					base = { "%.1f ^8(%d%% per second)", output.EnergyShield * base, base * 100 },
 					{ "%.2f ^8(increased/reduced)", 1 + inc/100 },
 					{ "%.2f ^8(more/less)", more },
 					total = s_format("= %.1f ^8per second", recharge),
 				})
 				breakdown.multiChain(breakdown.EnergyShieldRecharge, {
-					label = "Effective Recharge rate:",
+					label = L("Effective Recharge rate:"),
 					base = { "%.1f", recharge },
 					{ "%.2f ^8(recovery rate modifier)", output.EnergyShieldRecoveryRateMod },
 					total = s_format("= %.1f ^8per second", output.EnergyShieldRecharge),
@@ -1747,16 +1747,16 @@ function calcs.buildDefenceEstimations(env, actor)
 	else
 		if breakdown then
 			breakdown["totalEnemyDamage"] = { 
-				label = "Total damage from the enemy",
+				label = L("Total damage from the enemy"),
 				rowList = { },
 				colList = {
-					{ label = "Type", key = "type" },
-					{ label = "Value", key = "value" },
-					{ label = "Mult", key = "mult" },
-					{ label = "Crit", key = "crit" },
-					{ label = "Conversion", key = "convMult" },
-					{ label = "Final", key = "final" },
-					{ label = "From", key = "from" },
+					{ label = L("Type"), key = "type" },
+					{ label = L("Value"), key = "value" },
+					{ label = L("Mult"), key = "mult" },
+					{ label = L("Crit"), key = "crit" },
+					{ label = L("Conversion"), key = "convMult" },
+					{ label = L("Final"), key = "final" },
+					{ label = L("From"), key = "from" },
 				},
 			}
 		end
@@ -1900,11 +1900,11 @@ function calcs.buildDefenceEstimations(env, actor)
 			output[damageType.."TakenDamage"] = output[damageType.."EnemyDamage"] * actor.damageShiftTable[damageType][damageType] / 100
 			if breakdown then
 				breakdown[damageType.."TakenDamage"] = { 
-					label = "Taken",
+					label = L("Taken"),
 					rowList = { },
 					colList = {
-						{ label = "Type", key = "type" },
-						{ label = "Value", key = "value" },
+						{ label = L("Type"), key = "type" },
+						{ label = L("Value"), key = "value" },
 					},
 				}
 				t_insert(breakdown[damageType.."TakenDamage"].rowList, {
@@ -1932,11 +1932,11 @@ function calcs.buildDefenceEstimations(env, actor)
 		output["totalTakenDamage"] = 0
 		if breakdown then
 			breakdown["totalTakenDamage"] = { 
-				label = "Total damage taken from the enemy after taken as",
+				label = L("Total damage taken from the enemy after taken as"),
 				rowList = { },
 				colList = {
-					{ label = "Type", key = "type" },
-					{ label = "Value", key = "value" },
+					{ label = L("Type"), key = "type" },
+					{ label = L("Value"), key = "value" },
 				},
 			}
 		end
@@ -2002,7 +2002,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			if breakdown then
 				breakdown[damageType.."TakenDotMult"] = { }
 				breakdown.multiChain(breakdown[damageType.."TakenDotMult"], {
-					label = "DoT Multiplier:",
+					label = L("DoT Multiplier:"),
 					{ "%.2f ^8(resistance)", (1 - resist / 100) },
 					{ "%.2f ^8(%s damage reduction)", (1 - reduction / 100), damageType:lower() },
 					{ "%.2f ^8(increased/reduced damage taken)", (1 + takenInc / 100) },
@@ -2017,13 +2017,13 @@ function calcs.buildDefenceEstimations(env, actor)
 	output["totalTakenHit"] = 0
 	if breakdown then
 		breakdown["totalTakenHit"] = { 
-			label = "Total damage taken after mitigation",
+			label = L("Total damage taken after mitigation"),
 			rowList = { },
 			colList = {
-				{ label = "Type", key = "type" },
-				{ label = "Incoming", key = "incoming" },
-				{ label = "Mult", key = "mult" },
-				{ label = "Value", key = "value" },
+				{ label = L("Type"), key = "type" },
+				{ label = L("Incoming"), key = "incoming" },
+				{ label = L("Mult"), key = "mult" },
+				{ label = L("Value"), key = "value" },
 			},
 		}
 	end
@@ -3339,14 +3339,14 @@ function calcs.buildDefenceEstimations(env, actor)
 
 			if breakdown then
 				breakdown[maxHitCurType] = {
-					label = "Maximum hit damage breakdown",
+					label = L("Maximum hit damage breakdown"),
 					rowList = {},
 					colList = {
-						{ label = "Type", key = "type" },
-						{ label = "Pool", key = "pool" },
-						{ label = "Incoming", key = "incoming" },
-						{ label = "Multi", key = "multi" },
-						{ label = "Taken", key = "taken" },
+						{ label = L("Type"), key = "type" },
+						{ label = L("Pool"), key = "pool" },
+						{ label = L("Incoming"), key = "incoming" },
+						{ label = L("Multi"), key = "multi" },
+						{ label = L("Taken"), key = "taken" },
 					},
 				}
 				
@@ -3425,12 +3425,12 @@ function calcs.buildDefenceEstimations(env, actor)
 							breakdown.TotalBuildDegen = breakdown.TotalBuildDegen or { 
 								rowList = { },
 								colList = {
-									{ label = "Base Type", key = "type" },
-									{ label = "Final Type", key = "type2" },
-									{ label = "Base", key = "base" },
-									{ label = "Taken As Percent", key = "conv" },
-									{ label = "Multiplier", key = "mult" },
-									{ label = "Total", key = "total" },
+									{ label = L("Base Type"), key = "type" },
+									{ label = L("Final Type"), key = "type2" },
+									{ label = L("Base"), key = "base" },
+									{ label = L("Taken As Percent"), key = "conv" },
+									{ label = L("Multiplier"), key = "mult" },
+									{ label = L("Total"), key = "total" },
 								}
 							}
 							t_insert(breakdown.TotalBuildDegen.rowList, {
@@ -3444,11 +3444,11 @@ function calcs.buildDefenceEstimations(env, actor)
 							breakdown[damageConvertedType.."BuildDegen"] = breakdown[damageConvertedType.."BuildDegen"] or { 
 								rowList = { },
 								colList = {
-									{ label = "Base Type", key = "type" },
-									{ label = "Base", key = "base" },
-									{ label = "Taken As Percent", key = "conv" },
-									{ label = "Multiplier", key = "mult" },
-									{ label = "Total", key = "total" },
+									{ label = L("Base Type"), key = "type" },
+									{ label = L("Base"), key = "base" },
+									{ label = L("Taken As Percent"), key = "conv" },
+									{ label = L("Multiplier"), key = "mult" },
+									{ label = L("Total"), key = "total" },
 								}
 							}
 							t_insert(breakdown[damageConvertedType.."BuildDegen"].rowList, {
@@ -3474,27 +3474,27 @@ function calcs.buildDefenceEstimations(env, actor)
 			local totalEnergyShieldDegen = 0
 			if breakdown then
 				breakdown.NetLifeRegen = { 
-						label = "Total Life Degen",
+						label = L("Total Life Degen"),
 						rowList = { },
 						colList = {
-							{ label = "Type", key = "type" },
-							{ label = "Degen", key = "degen" },
+							{ label = L("Type"), key = "type" },
+							{ label = L("Degen"), key = "degen" },
 						},
 					}
 				breakdown.NetManaRegen = { 
-						label = "Total Mana Degen",
+						label = L("Total Mana Degen"),
 						rowList = { },
 						colList = {
-							{ label = "Type", key = "type" },
-							{ label = "Degen", key = "degen" },
+							{ label = L("Type"), key = "type" },
+							{ label = L("Degen"), key = "degen" },
 						},
 					}
 				breakdown.NetEnergyShieldRegen = { 
-						label = "Total Energy Shield Degen",
+						label = L("Total Energy Shield Degen"),
 						rowList = { },
 						colList = {
-							{ label = "Type", key = "type" },
-							{ label = "Degen", key = "degen" },
+							{ label = L("Type"), key = "type" },
+							{ label = L("Degen"), key = "degen" },
 						},
 					}
 			end
@@ -3592,13 +3592,13 @@ function calcs.buildDefenceEstimations(env, actor)
 									breakdown.TotalDegen = breakdown.TotalDegen or { 
 										rowList = { },
 										colList = {
-											{ label = "Source", key = "source" },
-											{ label = "Base Type", key = "type" },
-											{ label = "Final Type", key = "type2" },
-											{ label = "Base", key = "base" },
-											{ label = "Taken As Percent", key = "conv" },
-											{ label = "Multiplier", key = "mult" },
-											{ label = "Total", key = "total" },
+											{ label = L("Source"), key = "source" },
+											{ label = L("Base Type"), key = "type" },
+											{ label = L("Final Type"), key = "type2" },
+											{ label = L("Base"), key = "base" },
+											{ label = L("Taken As Percent"), key = "conv" },
+											{ label = L("Multiplier"), key = "mult" },
+											{ label = L("Total"), key = "total" },
 										}
 									}
 									t_insert(breakdown.TotalDegen.rowList, {
@@ -3613,12 +3613,12 @@ function calcs.buildDefenceEstimations(env, actor)
 									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or { 
 										rowList = { },
 										colList = {
-											{ label = "Source", key = "source" },
-											{ label = "Base Type", key = "type" },
-											{ label = "Base", key = "base" },
-											{ label = "Taken As Percent", key = "conv" },
-											{ label = "Multiplier", key = "mult" },
-											{ label = "Total", key = "total" },
+											{ label = L("Source"), key = "source" },
+											{ label = L("Base Type"), key = "type" },
+											{ label = L("Base"), key = "base" },
+											{ label = L("Taken As Percent"), key = "conv" },
+											{ label = L("Multiplier"), key = "mult" },
+											{ label = L("Total"), key = "total" },
 										}
 									}
 									t_insert(breakdown[damageConvertedType.."EnemyDegen"].rowList, {
@@ -3661,13 +3661,13 @@ function calcs.buildDefenceEstimations(env, actor)
 									breakdown.TotalDegen = breakdown.TotalDegen or { 
 										rowList = { },
 										colList = {
-											{ label = "Source", key = "source" },
-											{ label = "Base Type", key = "type" },
-											{ label = "Final Type", key = "type2" },
-											{ label = "Base", key = "base" },
-											{ label = "Taken As Percent", key = "conv" },
-											{ label = "Multiplier", key = "mult" },
-											{ label = "Total", key = "total" },
+											{ label = L("Source"), key = "source" },
+											{ label = L("Base Type"), key = "type" },
+											{ label = L("Final Type"), key = "type2" },
+											{ label = L("Base"), key = "base" },
+											{ label = L("Taken As Percent"), key = "conv" },
+											{ label = L("Multiplier"), key = "mult" },
+											{ label = L("Total"), key = "total" },
 										}
 									}
 									t_insert(breakdown.TotalDegen.rowList, {
@@ -3682,12 +3682,12 @@ function calcs.buildDefenceEstimations(env, actor)
 									breakdown[damageConvertedType.."EnemyDegen"] = breakdown[damageConvertedType.."EnemyDegen"] or { 
 										rowList = { },
 										colList = {
-											{ label = "Source", key = "source" },
-											{ label = "Base Type", key = "type" },
-											{ label = "Base", key = "base" },
-											{ label = "Taken As Percent", key = "conv" },
-											{ label = "Multiplier", key = "mult" },
-											{ label = "Total", key = "total" },
+											{ label = L("Source"), key = "source" },
+											{ label = L("Base Type"), key = "type" },
+											{ label = L("Base"), key = "base" },
+											{ label = L("Taken As Percent"), key = "conv" },
+											{ label = L("Multiplier"), key = "mult" },
+											{ label = L("Total"), key = "total" },
 										}
 									}
 									t_insert(breakdown[damageConvertedType.."EnemyDegen"].rowList, {
@@ -3715,27 +3715,27 @@ function calcs.buildDefenceEstimations(env, actor)
 				local totalEnergyShieldDegen = 0
 				if breakdown then
 					breakdown.ComprehensiveNetLifeRegen = { 
-							label = "Total Life Degen",
+							label = L("Total Life Degen"),
 							rowList = { },
 							colList = {
-								{ label = "Type", key = "type" },
-								{ label = "Degen", key = "degen" },
+								{ label = L("Type"), key = "type" },
+								{ label = L("Degen"), key = "degen" },
 							},
 						}
 					breakdown.ComprehensiveNetManaRegen = { 
-							label = "Total Mana Degen",
+							label = L("Total Mana Degen"),
 							rowList = { },
 							colList = {
-								{ label = "Type", key = "type" },
-								{ label = "Degen", key = "degen" },
+								{ label = L("Type"), key = "type" },
+								{ label = L("Degen"), key = "degen" },
 							},
 						}
 					breakdown.ComprehensiveNetEnergyShieldRegen = { 
-							label = "Total Energy Shield Degen",
+							label = L("Total Energy Shield Degen"),
 							rowList = { },
 							colList = {
-								{ label = "Type", key = "type" },
-								{ label = "Degen", key = "degen" },
+								{ label = L("Type"), key = "type" },
+								{ label = L("Degen"), key = "degen" },
 							},
 						}
 				end

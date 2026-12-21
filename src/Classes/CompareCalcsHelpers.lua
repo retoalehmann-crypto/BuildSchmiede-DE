@@ -264,7 +264,7 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 							end
 							return false
 						end)
-						tooltip:AddLine(12, "^x808080  Common:")
+						tooltip:AddLine(12, L("^x808080  Common:"))
 						for _, pair in ipairs(common) do
 							local pVal, sourceType, sourceName, modName = M.FormatModRow(pair[1], sectionData, primaryBuild)
 							local cVal = M.FormatModRow(pair[2], sectionData, compareEntry)
@@ -384,10 +384,10 @@ function M.DrawSkillBreakdownPanel(build, breakdownKey, label, cellX, cellY, cel
 
 	-- Process rows: compute display strings and measure column widths
 	local colDefs = {
-		{ label = "Value", key = "displayValue" },
-		{ label = "Stat", key = "name" },
-		{ label = "Source", key = "source" },
-		{ label = "Source Name", key = "sourceName" },
+		{ label = L("Value"), key = "displayValue" },
+		{ label = L("Stat"), key = "name" },
+		{ label = L("Source"), key = "source" },
+		{ label = L("Source Name"), key = "sourceName" },
 	}
 
 	local rows = {}

@@ -443,7 +443,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 		SetDrawColor(1, 1, 1)
 		if self:IsSearchActive() and self:GetMatchCount() == 0 then
-			DrawString(0, 0 , "LEFT", lineHeight, "VAR", "<No matches>")
+			DrawString(0, 0 , "LEFT", lineHeight, "VAR", L("<No matches>"))
 		end
 		SetViewport()
 		SetDrawLayer(nil, 0)

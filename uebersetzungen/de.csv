@@ -1683,3 +1683,747 @@ Import Build;Build importieren
 Stats at a glance;Kennwerte auf einen Blick
 The most important values of your build. Hover over the bars for details.;Die wichtigsten Kennwerte deines Builds. Fahr mit der Maus über die Balken für Details.
 Resistances;Widerstände
+% Not Inflict ManaBurn;% kein Mana verbrennen
+% chance to inflict 1 additional poison;% Chance, 1 zusätzliches Gift zuzufügen
+% chance to inflict 1 additional poison (Main Hand);% Chance, 1 zusätzliches Gift zuzufügen (Haupthand)
+% chance to inflict 1 additional poison (Off Hand);% Chance, 1 zusätzliches Gift zuzufügen (Nebenhand)
+% to not Consume;% nicht verbrauchen
+<No matches>;<Keine Treffer>
+Accuracy;Treffgenauigkeit
+Active Brand Limit;Aktives Brand-Limit
+Active Mine Limit;Aktives Minen-Limit
+Active Totem Limit;Aktives Totem-Limit
+Active Trap Limit;Aktives Fallen-Limit
+Added Max;Max hinzugefügt
+Added Min;Min hinzugefügt
+Aegis;Ägide
+Ailment Threshold;Beeintr.-Schwelle
+Ancestral Cry;Ahnenruf
+Area of Effect Mod;Flächenwirkungsmod.
+Area of Effect modifiers;Flächenwirkungs-Modifikatoren
+Armour Defense;Rüstungsverteidigung
+Attack Speed before increased Attack Speed;Angriffsgeschwindigkeit vor Erhöhung
+Attack time;Angriffszeit
+Attack/Cast Speed;Angriffs-/Zaubergeschw.
+Attacks per second;Angriffe pro Sekunde
+Attributes;Attribute
+Aura Duration;Aurdauer
+Aura Effect Mod;Auraeffekt-Mod.
+Aura Uptime;Aura-Uptime
+Auto Clear Output:;Ausgabe auto löschen:
+Average Bleed Roll;Ø-Bluten-Wurf
+Average Ignite Roll;Ø-Entzündungs-Wurf
+Average Seq More;Ø Seq. Mehr
+Avg. Active Traps;Ø aktive Fallen
+Avoid All Dmg Ch.;Alle Schäden vermeiden
+Avoid Chaos Chance;Chaos vermeiden
+Avoid Cold Chance;Kälte vermeiden
+Avoid Fire Chance;Feuer vermeiden
+Avoid Lightning Ch.;Blitz vermeiden
+Avoid Physical Ch.;Phys. Schaden verm. Ch.
+Avoid Proj Ch.;Projektile vermeiden
+Base;Basis
+Base Type;Grundtyp
+Base from Armours;Basis durch Rüstung
+Base from Gear;Basis durch Ausr.
+Battlemage's Cry;Schlachtmagierruf
+Bleed;Bluten
+Bleed Avoid Ch.;Bluten verm. Ch.
+Bleed Chance;Blutungschance
+Bleed Duration;Blutungsdauer
+Bleed Effect;Blutungseffekt
+Blind Avoid Ch.;Blindheit verm. Ch.
+Blind Duration;Blindheitsdauer
+Block;Blocken
+Block Chance Reduction;Blockchance-Reduktion
+Block Stun Duration;Block-Erholungszeit
+Bounces Count;Anzahl Abpraller
+Brittle Avoid Ch.;Sprödigkeit verm. Ch.
+Brittle Duration;Sprödigkeitsdauer
+Brittle Effect;Sprödigkeitswirkung
+Brittle Effect Mod;Sprödigkeits-Mod.
+Building Tree...;Fertigkeitsbaum wird aufgebaut...
+Burning Ground;Brennender Boden
+Burst Damage;Explosionsschaden
+CWDT Threshold;CWDT-Schwelle
+Cast time;Zauberzeit
+Casts per second;Zauber pro Sekunde
+Category;Kategorie
+Caustic Ground;Ätzender Boden
+Chance to Bleed;Chance auf Bluten
+Chance to Brittle;Chance auf Sprödigkeit
+Chance to Explode;Explosionschance
+Chance to Freeze;Einfrierchance
+Chance to Hit;Trefferchance
+Chance to Ignite;Entzündungschance
+Chance to Poison;Giftchance
+Chance to Sap;Chance auf Veröden
+Chance to Scorch;Versengungschance
+Chance to Shock;Schockchance
+Channel time;Kanalisierungszeit
+Chaos Dmg. Reduct;Chaos-Schadensminderung
+Chaos Recoup;Chaos-Rückgewinn.
+Chaos Resist;Chaoswiderstand
+Chaos Taken as;Chaos als erlitten
+Charge on crit %;Ladung bei Krit %
+Charges;Ladungen
+Charges/s;Ladungen/s
+Chill Avoid Ch.;Kühlen verm. Ch.
+Chill Duration;Kältedauer
+Chill Effect;Kälteeffekt
+Chill Effect Mod;Kältewirkungs-Mod.
+Cold Dmg. Reduct;Kälteschadensminderung
+Cold Recoup;Kälte-Rückgewinn.
+Cold Resist;Kältewiderstand
+Cold Taken as;Kälte als erlitten
+Configured Brittle;Konfig. Spröde
+Configured Chill;Eingestelltes Kühlend
+Configured Sap;Konfig. Veröden
+Configured Scorch;Eingestelltes Versengen
+Configured Shock;Eingestelltes Schock
+Conversion;Umwandlung
+Conversions;Umwandlungen
+Converted Damage;Umgewandelter Schaden
+Cooldown Recovery;Abklingzeit-Erholung
+Corpse Level;Leichenstufe
+Corpse Life;Leichenleben
+Corr Blood Immune;Verderbtes Blut immun
+Crit;Krit
+Crit Bifurcates;Krits verzweigen sich
+Crit Effect Mod;Krit-Effekt-Mod.
+Crit Impale Chance;Aufspießchance bei Krit
+Crit Reduction;Kritische Reduktion
+Crits;Krits
+Cruel Labyrinth;Graues Labyrinth
+Culling Strike;Hinrichtung
+Current;Aktuell
+Current Brittle;Aktuell zerbrechlich
+Current Chill;Aktuell kühlend
+Current Sap;Aktuell verödet
+Current Scorch;Aktuell versengend
+Current Shock;Aktuell geschockt
+Curse Avoid Ch.;Fluchvermeidung
+Curse Effect Mod;Flucheffekt-Mod.
+Curse Effect on You;Flucheffekt auf dich
+Curse Limit;Fluchlimit
+DPS Multiplier;DPS-Multiplikator
+Damage Avoidance;Schadensvermeidung
+Damage Mod.;Schadensmod.
+Damage Taken;Erlittener Schaden
+Damaging Hits;Schädigende Treffer
+Debuff Dur. Mult.;Schwächungsdauer-Multi.
+Decay;Verfall
+Decay Duration;Verfallsdauer
+Dedication to the Goddess;Hingabe an die Göttin
+Degen;Deg.
+Degens;DoTs
+Description;Beschreibung
+Dex. Required;Gesch. erforderlich
+Dmg. Mit. Regen;Schadensmind. Regen.
+Dmg. per Ignite;Schaden je Entzündung
+Dmg. per Poison;Schaden pro Gift
+DoT Multiplier:;DoT-Multiplikator:
+DoT taken;Erlittener DoT
+Dodge;Ausweichen
+Dodge Chance;Ausweichchance
+Dots and Build Degens;DoTs & Build-Degens
+Duration;Dauer
+Duration Mod;Dauermod.
+ES % per second;ES % pro Sekunde
+ES Bypass %;ES-Umgehung %
+ES Cost;ES-Kosten
+ES Gain Rate;ES-Gewinnrate
+ES Gain on Kill;ES bei Tötung
+ES Gain per Hit;ES pro Treffer
+ES Leech Cap;ES-Raubgrenze
+ES Leech Rate;ES-Raubrate
+ES Leech per Hit;ES-Raub je Treffer
+ES on Block;ES bei Blocken
+ES on Spell Block;ES bei Zauberblocken
+ES on Suppression;ES bei Unterdrückung
+ES per second;ES/Sek.
+Edit Sources...;Quellen bearbeiten...
+Eff. DoT Multi;Eff. DoT-Multi
+Eff. Maximum Hit Taken;Max. erlittener Treffer
+Eff. Source Rate;Eff. Quellenrate
+Effect of Blind;Effekt von Blindheit
+Effect of Chill;Kühleffekt
+Effect of Elusive;Effekt von Flüchtigkeit
+Effective "Health" Pool;Effektiver „Lebens“-Pool
+Effective Accuracy vs Enemy;Effektive Treffgenauigkeit gegen Gegner
+Effective DPS Mod;Eff. DPS-Mod.
+Effective DPS modifier:;Modifikator für effektiven DPS:
+Effective DoT Pool;Effektiver DoT-Pool
+Effective Recharge rate:;Effektive Aufladerate:
+Efficiency;Effizienz
+Efficiency More/less;Effizienz: mehr/weniger
+Empowered Spells;Ermächtigte Zauber
+Endurance;Ausdauer
+Enemy Block;Gegnerblockchance
+Enemy Conversion modifiers;Umwandlungsmodifikatoren des Gegners
+Enemy Damage;Gegnerschaden
+Enemy Degens;Gegner-Degens
+Enemy ES Recovery;Gegner-ES-Wiederherst.
+Enemy Evasion modifiers;Gegner-Ausweichwert-Mods
+Enemy Life Recovery;Gegner-Leben-Wiederherst.
+Enemy Mana Recovery;Gegner-Mana-Wiederherst.
+Enemy PvP Multiplier;Gegner-PvP-Multi
+Enemy miss chance;Fehlchance des Gegners
+Enemy modifiers;Gegner-Mods
+Energy Shield leech;Energieschildraub
+Energy Shield regen;ES-Regeneration
+Enkindling Orb;Anfachungskugel
+Eternal Labyrinth;Ewiges Labyrinth
+Exerted Attacks;Verstärkte Angriffe
+Exerting Warcries;Kampfschreie verstärken
+Explosions /s;Explosionen/s
+Exposure Effect;Expositionseffekt
+Faster Recoup;Schnellere Rückgewinnung
+FasterRecoup;Schnellere Rückgewinnung
+Final;Endgültig
+Final Type;Endgültiger Typ
+Fire Dmg. Reduct;Feuerschadensminderung
+Fire Recoup;Feuer zurückgew.
+Fire Resist;Feuerwiderstand
+Fire Taken as;Feuer als
+Fist of War;Faust des Krieges
+Flasks;Fläschchen
+Fork Count;Abprallanzahl
+Fortification;Stärkung
+Freeze Avoid Ch.;Einfriervermeidung
+Freeze Chance;Einfrierchance
+Freeze Duration;Einfrierdauer
+Freeze Effect;Einfriereffekt
+Frenzy;Frenzy
+From;Von
+Frost Shield;Frost Shield
+Frost Shield Life;Frostschild-Leben
+Gain;Erhalten
+Gain frequency:;Erhaltshäufigkeit:
+Gem Index;Gemme-Index
+Gem Level;Gemmenstufe
+Gem Quality;Gemmenqualität
+Generic Flask Charges/s;Generische Fläschchenfüllungen/s
+Generic Flask Effect;Fläschcheneffekt
+Generic Flask Recovery Rate;Fläschchen-Wiederherstellung
+Global Base;Globale Basis
+Guaranteed Brittles;Garantierte Sprödigkeit
+Guaranteed Chills;Garantierte Kühlung
+Guaranteed Saps;Garantierte Ätzungen
+Guaranteed Scorches;Garantierte Versengungen
+Guaranteed Shocks;Garantierter Schock
+Harvest;Ernte
+Heist;Heist
+Herald Buff Mod;Herold-Buff-Mod.
+Hinder Immune;Hinderungsimmun
+Hit Over Time Avg.;Treffer über Zeit (Ø)
+Hit Over Time Max.;Treffer über Zeit (Max.)
+Hit taken;Erlittene Treffer
+Hit taken Mult.;Treffer-Erlitten-Multi
+Hits before death;Treffer bis zum Tod
+IIQ for Normal Mobs;IIQ für normale Monster
+IIR for Magic Mobs;IIR für magische Monster
+Ignite;Entzündung
+Ignite Avoid Ch.;Entzündungsvermeidung
+Ignite Chance;Entzündungschance
+Ignite Duration;Entzündungsdauer
+Ignite Effect;Entzündungswirkung
+Impale;Aufspießen
+Impale + Hit DPS;Aufspieß.- und Treffer-DPS
+Impale Avoid Ch.;Aufspießvermeidung
+Impale Chance;Aufspießchance
+Impale Dur. Mod;Aufspießdauer-Mod.
+Impale Duration;Aufspießdauer
+Inc. Cast Speed;Erhöhte Zaubergeschw.
+Inc. Charges Gain;Erhöhter Ladungsgewinn
+Inc. Charges Used;Mehr Ladungen verbraucht
+Inc. Crit Chance;Erhöhte Krit-Chance
+Inc. Duration;Erhöhte Dauer
+Inc. Effect;Erhöhte Wirkung
+Inc. Item Quantity;Erhöhte Gegenstandsmenge
+Inc. Item Rarity;Mehr Seltenheit
+Inc. Magic Effect;Erhöhte Magiewirkung
+Inc. Recovery;Mehr Wiederherstellung
+Inc. Recovery Rate;Höhere Wiederherstellung
+Inc. Warcry Speed;Kriegsschrei-Geschw.+
+Inc. from Tree;Erhöht durch Baum
+Inc/red;Erh./verr.
+Incoming;Eingehend
+Increased Energy Shield Regeneration Rate;Erhöhte Energieschild-Regenerationsrate
+Increased Life Regeneration Rate;Erhöhte Lebensregenerationsrate
+Increased Mana Regeneration Rate;Erhöhte Manaregeneration
+Increased Rage Regeneration Rate;Erhöhte Wutregeneration
+Infernal Cry;Infernal Cry
+Inherent Rage Loss;Natürlicher Wutverlust
+Inputs;Eingaben
+Instilling Orb;Instilling Orb
+Int. Required;Benötigte Int.
+Interrupt Avoid Ch.;Unterbr.-Vermeid.-Ch.
+Intimidating Cry;Intimidating Cry
+Knockback Chance;Rückstoßchance
+Knockback Dist.;Rückstoßdistanz
+Knockback Immune;Immun gegen Rückstoß
+Leech & Gain on Hit;Raub & Erhalt bei Treffer
+Less Dmg. Taken;Weniger erlitt. Schaden
+Life % Cost;Leben-Kosten in %
+Life % per second;Leben in % pro Sekunde
+Life Flask Charges/s;Leben-Fläsch.-Ladungen/s
+Life Flask Recovery Rate;Leben-Fläschchen-Wiederherstellung
+Life Flasks;Leben-Fläschchen
+Life Gain Rate;Leben-Erhaltungsrate
+Life Gain on Kill;Leben bei Tötung
+Life Gain per Hit;Leben pro Treffer
+Life Leech Cap;Leben-Raubgrenze
+Life Leech Rate;Leben-Raubrate
+Life Leech per Hit;Lebensraub pro Treffer
+Life Reserve Mod;Leben-Reservierungs-Mod.
+Life leech;Lebenraub
+Life on Block;Leben bei Block
+Life on Suppression;Leben bei Unterdrückung
+Life per second;Leben pro Sekunde
+Life regen;Lebensregeneration
+Light Radius;Lichtradius
+Light Radius Mod;Lichtradius-Mod.
+Light Recoup;Blitz-Rückgewinnung
+Light. Dmg. Reduct;Blitz-Schadensminderung
+Lightning Resist;Blitzwiderstand
+Lightning Taken as;Blitzschaden als
+Link Effect Mod;Link-Effekt-Mod.
+List:;Liste:
+MCM;MCM
+MH Att. per second;HH-Angriffe pro Sekunde
+MH Average Hit;Durchschnittstreffer Haupthand
+MH Chance to Hit;HH-Treffergenauigkeit
+MH Crit Chance;Krit. Trefferchance Haupthand
+MH Crit Effect Mod;Krit. Effekt-Mod. Haupthand
+MH Crit Multiplier;Krit. Multiplikator Haupthand
+MH DMG Mod.;HH-Schadensmod.
+MH Eff. DPS Mod;Eff. DPS-Mod. Haupthand
+MH Eff. DoT Multi;HH eff. DoT-Multi
+MH Hit Damage;HH-Trefferschaden
+MH Impale Chance;HH-Aufspießen-Chance
+MH Inc. Att. Speed;HH erh. Angriffstempo
+MH Inc. Crit Chance;HH-Krit.-Chance erhöht
+MH K.B. Chance;HH-Rückstoßchance
+MH K.B. Dist.;HH-Rückstoßdistanz
+MH More Att. Speed;HH mehr Angriffstempo
+MH PvP Average Hit;HH PvP-Treffer
+MH Source Chaos;Haupthand-Chaosquelle
+MH Source Cold;HH-Kältequelle
+MH Source Fire;HH-Feuerquelle
+MH Source Lightning;Haupthand-Blitzquelle
+MH Source Physical;HH-Physische Quelle
+MH Stored Damage;HH gespeich. Schaden
+MH Stun Duration;HH-Betäubungsdauer
+MH Stun Threshold;NH Betäubungsschwelle
+MH Total Increased;NH insgesamt erhöht
+MH Total More;NH insgesamt mehr
+Magic Utility Flask Effect;Effekt magischer Nutzfläschchen
+Maim Immune;Immun gg. Verst.
+Main Hand;Haupthand
+Main hand modifiers;Haupthand-Modifikatoren
+Mana % Cost;Mana-Kosten %
+Mana % per second;Mana % pro Sekunde
+Mana Flask Charges/s;Mana-Fläschchen-Ladungen/s
+Mana Flask Recovery Rate;Mana-Fläschchen-Wiederherstellungsrate
+Mana Flasks;Mana-Fläschchen
+Mana Gain Rate;Mana-Zuwachsrate
+Mana Gain on Kill;Mana bei Tötung
+Mana Gain per Hit;Mana pro Treffer
+Mana Leech Cap;Mana-Raublimit
+Mana Leech Rate;Mana-Raubrate
+Mana Leech per Hit;Mana-Raub pro Treffer
+Mana Reserve Mod;Manareservierung
+Mana leech;Mana-Raub
+Mana on Block;Mana bei Blocken
+Mana per second;Mana pro Sekunde
+Mana regen;Mana-Reg.
+ManaBurn inc Rate;Erhöhte ManaBrand-Rate
+ManaBurn more Rate;Mehr ManaBrand-Rate
+Manage GGPK versions;GGPK-Versionen verwalten
+Massive;Massiv
+Max;Max.
+Max Bleed Stacks;Max. Blutungsstapel
+Max Chain Count;Max. Kettenanzahl
+Max Effective APS;Max. effektive APS
+Max Ignite Stacks;Max. Entzündungsstapel
+Max Impale Stacks;Max. Aufspießungsstapel
+Max Sust. Fuses;Max. Dauerzünder
+Maximum Brittle;Maximale Sprödigkeit
+Maximum Chill;Maximale Kühlung
+Maximum Hit Taken;Max. erlittener Treffer
+Maximum Rage;Maximale Wut
+Maximum Sap;Max. Versengen
+Maximum Scorch;Maximale Versengung
+Maximum Shock;Maximaler Schock
+Maximum Stacks;Maximale Stapel
+Maximum hit damage breakdown;Max. Trefferschaden-Aufschlüsselung
+Melee Evade Ch.;Nahk. Ausweichch.
+Melee avoid chance;Nahkampf-Ausweichchance
+Merciless Labyrinth;Gnadenloses Labyrinth
+Mind over Matter %;Geist über Materie %
+Mine Aura Radius;Minen-Auraradius
+Mine Deton. Radius;Minendetonationsradius
+Mine Throw Rate;Minenwurfrate
+Mine Throw Time;Minenwurfzeit
+Minimum Stacks;Mindeststapel
+Minion ;Kreatur
+Minion Ally;Verbündeter
+Minion Life;Kreaturenleben
+Mitigated hits;Abgewehrte Treffer
+More Cast Speed;Mehr Zaubertempo
+More Energy Shield Regeneration Rate;Mehr Energieschild-Regenerationsrate
+More Life Regeneration Rate;Mehr Lebensregenerationsrate
+More Mana Regeneration Rate;Mehr Manaregeneration
+More Rage Regeneration Rate;Mehr Wutregeneration
+More Recovery;Mehr Wiederherst.
+More Recovery Rate;Mehr Wiederherst.-Rate
+More Warcry Speed;Mehr Kriegsschrei-Tempo
+More/less;Mehr/weniger
+Move speed;Bewegungsgeschw.
+Movement Speed;Bewegungstempo
+Mult;Mult.
+Multi;Mehrfach
+Multiplier;Multiplikator
+Name;Name
+Nearest Totem Life;Leben nächstes Totem
+Net Avg.;Netto-Ø
+Net Max.;Netto-Max.
+Node Name;Knotenname
+Non-Damaging Ailments;Nicht schäd. Beeinträcht.
+Normal Hits/Cast;Normale Treffer/Zauber
+Normal Labyrinth;Normales Labyrinth
+OH Att. per second;NH Angriffe pro Sek.
+OH Average Hit;NH Ø-Treffer
+OH Chance to Hit;NH Treffchance
+OH Crit Chance;NH Krit-Chance
+OH Crit Effect Mod;NH Kritischer Effektmod.
+OH Crit Multiplier;NH Krit-Multi
+OH DMG Mod.;NH Schadensmod.
+OH Eff. DPS Mod;NH eff. DPS-Mod.
+OH Eff. DoT Multi;OH eff. DoT-Multi
+OH Hit Damage;NH Trefferschaden
+OH Impale Chance;NH Aufspießchance
+OH Inc. Att. Speed;NH erh. Angriffstempo
+OH Inc. Crit Chance;OH erhöhte Krit-Chance
+OH K.B. Chance;NH Rückstoßchance
+OH K.B. Dist.;NH Rückstoßdistanz
+OH More Att. Speed;OH mehr Angriffsgeschw.
+OH PvP Average Hit;NH PvP-Treffer
+OH Source Chaos;NH Chaosquelle
+OH Source Cold;NH Kältequelle
+OH Source Fire;NH Feuerquelle
+OH Source Lightning;NH Blitzquelle
+OH Source Physical;NH Physische Quelle
+OH Stored Damage;NH gespeich. Schaden
+OH Stun Duration;NH Betäubungsdauer
+OH Stun Threshold;NH Betäubungsschwelle
+OH Total Increased;NH Insgesamt erhöht
+OH Total More;NH Insgesamt mehr
+Off Hand;Nebenhand
+Off hand modifiers;Nebenhand-Modifikatoren
+Offence/Defence;Offensive/Defensive
+Omni. Required;Omni. erforderlich
+On Kill Monster Explosion;Monsterexplosion bei Tötung
+One Handed Sword;Einhandschwert
+Other Ailment Defences;Andere Beeintr.-Abwehr
+Other Avoidance;Andere Vermeidungen
+Other Defences;Andere Verteidigung
+Other Effects;Andere Effekte
+Overlap Chance;Überlappungschance
+Pact of Beidat;Pakt von Beidat
+Pact of Ghorr;Pakt von Ghorr
+Pact of K'Tash;Pakt von K'Tash
+Pact of Lycia;Pakt von Lycia
+Pastebin.com;Pastebin.com
+PastebinP.com;PastebinP.com
+Per Point;Pro Punkt
+Phys Recoup;Phys. Rückgew.
+Phys. Dmg. Reduct;Phys. Schadensreduktion
+Physical Taken as;Physischer Schaden als
+Pierce Count;Durchbohrungen
+Placement speed:;Platzierungstempo:
+Player modifiers;Spielermodifikatoren
+Points;Punkte
+Poison;Gift
+Poison Avoid Ch.;Giftvermeidungs-Ch.
+Poison Duration;Giftdauer
+Poison Effect;Gifteffekt
+Poison Stack Limits;Giftstapel-Limits
+Poison Stacks;Giftstapel
+Pool;Pool
+Power;Macht
+Press Ctrl+F5 to re-export\ndata from the game;Drücke Strg+F5, um die Daten\naus dem Spiel neu zu exportieren
+Prevented Life Loss# Gesamt: 1349 Ersetzungen, 754 verschiedene Texte;Verhindertes Lebenverlust
+Proj. Evade Ch.;Geschoss-Ausw. Ch.
+Proj. Speed Mod;Geschossgeschw.-Mod.
+Projectile Count;Geschossanzahl
+Projectile avoid chance;Geschoss-Ausweichchance
+Pulses Per Trap;Impulse pro Falle
+PvP Average Dmg;PvP Ø-Schaden
+PvP Hit taken;PvP-Treffer erl.
+PvP Multiplier;PvP-Multiplikator
+Quantity Multiplier;Mengenmultiplikator
+Radius;Radius
+Rage Effect;Wuteffekt
+Rage Loss Delay;Wutverlust-Verz.
+Rage per second;Wut pro Sekunde
+Rallying Cry;Anspornschrei
+Rate;Rate
+Recharge Delay;Aufladeverz.
+Recharge Rate;Wiederaufladerate
+Recharge rate:;Wiederaufladerate:
+Recoup;Rückgew.
+Recoup Avg.;Rückgew. Ø
+Recoup Max.;Rückgew. Max.
+Recoup and Hit Taken Over Time;Rückgew. und erlitt. Trefferschaden über Zeit
+Recovery;Erholung
+Recovery modifiers;Erholungsmod.
+Reflect taken;Erlitt. reflektiert
+Rentry.co;Rentry.co
+Repeat Count;Wdh.-Anzahl
+Reservation;Reservierung
+Reservation Eff.;Reservierungseffekt
+Reserve Duration;Reservierungsdauer
+Reserve Uptime;Reservierungszeit
+Reserved;Reserviert
+Resists;Widerstände
+Resulting ailment effect;Resultierende Beeinträchtigungswirkung
+Run All;Alle ausführen
+Runecraft Bench;Runenveredelungsbank
+Sap Avoid Ch.;Sap-Vermeidungs-Ch.
+Sap Duration;Erschöpfungsdauer
+Sap Effect;Sap-Effekt
+Sap Effect Mod;Sap-Effekt-Mod.
+Sceptre;Zepter
+Scorch Avoid Ch.;Versengung vermeiden
+Scorch Duration;Versengungsdauer
+Scorch Effect;Versengungseffekt
+Scorch Effect Mod;Versengungseffekt-Mod.
+Scripts >>;Skripte >>
+Seal Gain Rate;Siegel-Aufbaurate
+Secondary Duration;Sekundärdauer
+Secondary Radius;Sekundärradius
+Secondary Uptime;Sekundärverfügbarkeit
+Seismic Cry;Seismischer Ruf
+Self hit Damage;Selbsttrefferschaden
+Sentinel of Radiance;Sentinel of Radiance
+Shock Avoid Ch.;Schockvermeidungs-Ch.
+Shock Chance;Schockchance
+Shock Duration;Schockdauer
+Shock Effect;Schockeffekt
+Shock Effect Mod;Schockeffekt-Mod.
+Show Masteries:;Meisterschaften:
+Silence Avoid Ch.;Verstummen vermeiden
+Skill;Fertigkeit
+Skill Average Hit;Ø Fertigkeitstreffer
+Skill Damage over Time;Fertigkeitsschaden über Zeit
+Skill DoT DPS;Fertigkeits-DoT-DPS
+Skill Duration;Fertigkeitsdauer
+Skill Hit Damage;Fertigkeitsschaden
+Skill Name;Fertigkeitsname
+Skill PvP Average Hit;Ø PvP-Fertigkeitstreffer
+Skill PvP DPS;PvP-Fertigkeits-DPS
+Skill Trigger Rate;Fert.-Auslösungsrate
+Skill type-specific Stats;Fertigkeitstyp-spezifische Werte
+Skill types;Fertigkeitstypen
+Slot Name;Platzname
+Small Explosions;Kleine Explosionen
+Soul Gain Prevent.;Seelengewinn-Verh.
+Soul Link;Seelenbindung
+Soul Refund Chance;Seelenrückerst.-Chance
+Source;Quelle
+Source Chaos;Chaosquelle
+Source Cold;Kältequelle
+Source Fire;Feuerquelle
+Source Lightning;Blitzquelle
+Source Name;Quellenname
+Source Physical;Physische Quelle
+Sources;Quellen
+Spec File Path;Spez.-Dateipfad
+Spectre Ally;Spektrengefährte
+Spell Ddg. Chance;Zauberausweichchance
+Spell Suppression;Zauberunterdrückung
+Spell avoid chance;Zaubervermeidungschance
+Spendable;Verfügbar
+Split Count;Teilungsanzahl
+Stack Potential;Stapelpotenzial
+Stacks on Enemy;Stapel auf Gegner
+Stone Golem Ally;Steingolem-Verbündeter
+Stored Damage;Gespeicherter Schaden
+Stored Uses;Gespeicherte Einsätze
+Str. Required;Benötigte Stärke
+Strike Targets;Getroffene Ziele
+Stun Avoid Chance;Betäubung vermeiden
+Stun Chance;Betäubungschance
+Stun Duration;Betäubungsdauer
+Stun Threshold;Betäubungsschwelle
+Super Hits/Cast;Super-Treffer/Zauber
+Suppression Ch.;Unterdrückungschance
+Suppression Effect;Unterdrückungseffekt
+Sustainable Trauma;Nachhaltiges Trauma
+Taken;Erhalten
+Taken As;Erhalten als
+Taken As Percent;Als Prozent erhalten
+Taken Chaos dmg;Erlitt. Chaos-Sch.
+Taken Cold dmg;Erlitt. Kälte-Sch.
+Taken Fire dmg;Erlitt. Feuer-Sch.
+Taken From Block;Schaden durch Blocken
+Taken Lightning dmg;Erhaltener Blitzschaden
+Taken Phys dmg;Erlitt. phys. Sch.
+Taken as Chaos;Als Chaos erhalten
+Taken as Cold;Als Kälte erhalten
+Taken as Fire;Als Feuer erlitten
+Taken as Lightning;Als Blitz erlitten
+Taken as Physical;Als phys. erlitten
+Tertiary Duration;Tertiäre Dauer
+Tertiary Radius;Tertiärer Radius
+Tertiary Uptime;Tertiäre Uptime
+Throwing rate:;Wurfrate:
+Throwing time:;Wurfzeit:
+Time before death;Zeit bis zum Tod
+Tincture Limit;Tinkturenlimit
+Tinctures;Tinkturen
+Total;Gesamt
+Total Allied Energy shield;Gesamtes verbündetes Energieschild
+Total Attributes;Gesamtattribute
+Total Base;Gesamtbasis
+Total Energy Shield Degen;Gesamte Energieschild-Degeneration
+Total Increased;Gesamte Erhöhung
+Total Life Degen;Lebensdegen. gesamt
+Total Mana Degen;Manadegen. gesamt
+Total More;Mehr gesamt
+Total Multiplier;Gesamtmultiplikator
+Total Poison DPS;Gesamter Gift-DPS
+Total Pool;Gesamter Vorrat
+Total Recoverable;Wiederherstellbar ges.
+Total Scorch;Gesamtes Versengen
+Total Sentinel of Radiance Life;Gesamtes Leben des Strahlenden Wächters
+Total Shock;Gesamter Schock
+Total Spectre Life;Gesamtes Schemenleben
+Total Stone Golem Life;Steingolem-Leben gesamt
+Total Vaal Rejuvenation Totem Life;Gesamtes Leben des Vaal-Erneuerungstotems
+Total Void Spawn Life;Leerenbrut-Leben gesamt
+Total damage from the enemy;Gesamtschaden des Gegners
+Total damage taken after mitigation;Erlittener Gesamtschaden nach Schadensminderung
+Total damage taken from the enemy after taken as;Erlittener Gesamtschaden des Gegners nach Umwandlung in erlittenen Schaden
+Totem Ally;Totem-Verb.
+Totem Armour;Totem-Rüstung
+Totem Block Chance;Totem-Blockchance
+Totem Chaos Res;Totem-Chaoswiderstand
+Totem Cold Res;Totem-Kältewiderst.
+Totem Dur. Mod;Totem-Dauer-Mod.
+Totem Duration;Totem-Dauer
+Totem ES;Totem-ES
+Totem Fire Res;Totem-Feuerwiderst.
+Totem Life;Totem-Leben
+Totem Life Mod;Totem-Leben-Mod.
+Totem Light. Res;Totem-Blitzwiderstand
+Totem Place Time;Totem-Platzierungszeit
+Totem modifiers;Totem-Modifikatoren
+Trap Throw Rate;Fallenauswurfrate
+Trap Throw Time;Fallenauswurfzeit
+Trap Trigg. Radius;Fallen-Auslöseradius
+Trauma;Trauma
+Trauma per second before increased Attack Speed;Trauma pro Sekunde vor erhöhter Angriffsgeschwindigkeit
+Trigger Rate Cap;Auslösefrequenzlimit
+Tvalue Override (ms);T-Wert-Überschreibung (ms)
+Type;Typ
+Unmitigated %;Nicht gemindert %
+Unreserved;Nicht reserviert
+Uptime;Aktivzeit
+Uses per second;Verwendungen pro Sek.
+Utility Flask Charges/s;Nutzen-Fläschchen-Ladungen/s
+Utility Flasks;Nutzen-Fläschchen
+Vaal Rejuv. Totem;Vaal-Rejuv.-Totem
+Value;Wert
+Variable;Variabel
+Very Large;Sehr groß
+Void Spawn Ally;Leerenbrut-Verb.
+Warcry Cast Time;Schlachtruf-Zauberzeit
+Warcry Effect Mod;Schlachtruf-Effekt-Mod.
+Wave Pulse Rate;Wellenpulsrate
+Weapon Range;Waffenreichweite
+Wither Effect;Verwelken-Effekt
+^7Base value for enum types;^7Basiswert für Aufzählungstypen
+^7Click to modify this stats weight multiplier.;^7Klicke, um diesen Gewichtungsmultiplikator der Werte zu ändern.
+^7Column width in the grid;^7Spaltenbreite im Raster
+^7Data from:;^7Daten aus:
+^7Field name in the dat file;^7Feldname in der Datendatei
+^7Hold ALT to show raw data.;^7ALT für Rohdaten halten.
+^7Name:;^7Name:
+^7Reference to another dat file;^7Verweis auf eine andere Datendatei
+^7Source from DAT files:;^7Quelle aus DAT-Dateien:
+^7Source from GGPK/Steam PoE path:;^7Quelle aus GGPK-/Steam-PoE-Pfad:
+^7Spec File location:;^7Speicherort der Baumdatei:
+^x808080  Common:;^x808080  Allgemein:
+^xBBBBBBMissing slot;^xBBBBBBFehlender Platz
+inflict # additional poisons;# zusätzliche Gifte verursachen
+inflict # additional poisons (Main Hand);# zusätzliche Gifte verursachen (Haupthand)
+inflict # additional poisons (Off Hand);# zusätzliche Gifte verursachen (Nebenhand)
+pob.codes;pob.codes
+poedb.tw;poedb.tw
+# of Empowered;Ermächtigte
+All Types:;Alle Typen:
+Avg Dmg Effect;Ø Schadenseffekt
+Beam Chains;Strahlketten
+Cascades;Kaskaden
+Effective Impact;Effektiver Einschlag
+Max 1-Hit Impact;Max. Treffereinschlag
+Number of Exerts;Ermächtigungen
+Physical:;Physisch:
+Projectiles;Geschosse
+Shared:;Gemeinsam:
+Total:;Gesamt:
+True;Wahr
+{0:output:ChaosMin} to {0:output:ChaosMax};{0:output:ChaosMin} bis {0:output:ChaosMax}
+{0:output:ColdMin} to {0:output:ColdMax};{0:output:ColdMin} bis {0:output:ColdMax}
+{0:output:FireMin} to {0:output:FireMax};{0:output:FireMin} bis {0:output:FireMax}
+{0:output:IgniteChaosMin} to {0:output:IgniteChaosMax};{0:output:IgniteChaosMin} bis {0:output:IgniteChaosMax}
+{0:output:IgniteColdMin} to {0:output:IgniteColdMax};{0:output:IgniteColdMin} bis {0:output:IgniteColdMax}
+{0:output:IgniteFireMin} to {0:output:IgniteFireMax};{0:output:IgniteFireMin} bis {0:output:IgniteFireMax}
+{0:output:IgniteLightningMin} to {0:output:IgniteLightningMax};{0:output:IgniteLightningMin} bis {0:output:IgniteLightningMax}
+{0:output:IgnitePhysicalMin} to {0:output:IgnitePhysicalMax};{0:output:IgnitePhysicalMin} bis {0:output:IgnitePhysicalMax}
+{0:output:LightningMin} to {0:output:LightningMax};{0:output:LightningMin} bis {0:output:LightningMax}
+{0:output:MainHand.BleedPhysicalMin} to {0:output:MainHand.BleedPhysicalMax};{0:output:MainHand.BleedPhysicalMin} bis {0:output:MainHand.BleedPhysicalMax}
+{0:output:MainHand.ChaosMin} to {0:output:MainHand.ChaosMax};{0:output:MainHand.ChaosMin} bis {0:output:MainHand.ChaosMax}
+{0:output:MainHand.ColdMin} to {0:output:MainHand.ColdMax};{0:output:MainHand.ColdMin} bis {0:output:MainHand.ColdMax}
+{0:output:MainHand.FireMin} to {0:output:MainHand.FireMax};{0:output:MainHand.FireMin} bis {0:output:MainHand.FireMax}
+{0:output:MainHand.IgniteChaosMin} to {0:output:MainHand.IgniteChaosMax};{0:output:MainHand.IgniteChaosMin} bis {0:output:MainHand.IgniteChaosMax}
+{0:output:MainHand.IgniteColdMin} to {0:output:MainHand.IgniteColdMax};{0:output:MainHand.IgniteColdMin} bis {0:output:MainHand.IgniteColdMax}
+{0:output:MainHand.IgniteFireMin} to {0:output:MainHand.IgniteFireMax};{0:output:MainHand.IgniteFireMin} bis {0:output:MainHand.IgniteFireMax}
+{0:output:MainHand.IgniteLightningMin} to {0:output:MainHand.IgniteLightningMax};{0:output:MainHand.IgniteLightningMin} bis {0:output:MainHand.IgniteLightningMax}
+{0:output:MainHand.IgnitePhysicalMin} to {0:output:MainHand.IgnitePhysicalMax};{0:output:MainHand.IgnitePhysicalMin} bis {0:output:MainHand.IgnitePhysicalMax}
+{0:output:MainHand.LightningMin} to {0:output:MainHand.LightningMax};{0:output:MainHand.LightningMin} bis {0:output:MainHand.LightningMax}
+{0:output:MainHand.PhysicalMin} to {0:output:MainHand.PhysicalMax};{0:output:MainHand.PhysicalMin} bis {0:output:MainHand.PhysicalMax}
+{0:output:MainHand.PoisonChaosMin} to {0:output:MainHand.PoisonChaosMax};{0:output:MainHand.PoisonChaosMin} bis {0:output:MainHand.PoisonChaosMax}
+{0:output:MainHand.PoisonColdMin} to {0:output:MainHand.PoisonColdMax};{0:output:MainHand.PoisonColdMin} bis {0:output:MainHand.PoisonColdMax}
+{0:output:MainHand.PoisonFireMin} to {0:output:MainHand.PoisonFireMax};{0:output:MainHand.PoisonFireMin} bis {0:output:MainHand.PoisonFireMax}
+{0:output:MainHand.PoisonLightningMin} to {0:output:MainHand.PoisonLightningMax};{0:output:MainHand.PoisonLightningMin} bis {0:output:MainHand.PoisonLightningMax}
+{0:output:MainHand.PoisonPhysicalMin} to {0:output:MainHand.PoisonPhysicalMax};{0:output:MainHand.PoisonPhysicalMin} bis {0:output:MainHand.PoisonPhysicalMax}
+{0:output:MainHand.TotalMin} to {0:output:MainHand.TotalMax};{0:output:MainHand.TotalMin} bis {0:output:MainHand.TotalMax}
+{0:output:MaxExplosiveArrowFuseCalculated} Fuses;{0:output:MaxExplosiveArrowFuseCalculated} Sicherungen
+{0:output:OffHand.BleedPhysicalMin} to {0:output:OffHand.BleedPhysicalMax};{0:output:OffHand.BleedPhysicalMin} bis {0:output:OffHand.BleedPhysicalMax}
+{0:output:OffHand.ChaosMin} to {0:output:OffHand.ChaosMax};{0:output:OffHand.ChaosMin} bis {0:output:OffHand.ChaosMax}
+{0:output:OffHand.ColdMin} to {0:output:OffHand.ColdMax};{0:output:OffHand.ColdMin} bis {0:output:OffHand.ColdMax}
+{0:output:OffHand.FireMin} to {0:output:OffHand.FireMax};{0:output:OffHand.FireMin} bis {0:output:OffHand.FireMax}
+{0:output:OffHand.IgniteChaosMin} to {0:output:OffHand.IgniteChaosMax};{0:output:OffHand.IgniteChaosMin} bis {0:output:OffHand.IgniteChaosMax}
+{0:output:OffHand.IgniteColdMin} to {0:output:OffHand.IgniteColdMax};{0:output:OffHand.IgniteColdMin} bis {0:output:OffHand.IgniteColdMax}
+{0:output:OffHand.IgniteFireMin} to {0:output:OffHand.IgniteFireMax};{0:output:OffHand.IgniteFireMin} bis {0:output:OffHand.IgniteFireMax}
+{0:output:OffHand.IgniteLightningMin} to {0:output:OffHand.IgniteLightningMax};{0:output:OffHand.IgniteLightningMin} bis {0:output:OffHand.IgniteLightningMax}
+{0:output:OffHand.IgnitePhysicalMin} to {0:output:OffHand.IgnitePhysicalMax};{0:output:OffHand.IgnitePhysicalMin} bis {0:output:OffHand.IgnitePhysicalMax}
+{0:output:OffHand.LightningMin} to {0:output:OffHand.LightningMax};{0:output:OffHand.LightningMin} bis {0:output:OffHand.LightningMax}
+{0:output:OffHand.PhysicalMin} to {0:output:OffHand.PhysicalMax};{0:output:OffHand.PhysicalMin} bis {0:output:OffHand.PhysicalMax}
+{0:output:OffHand.PoisonChaosMin} to {0:output:OffHand.PoisonChaosMax};{0:output:OffHand.PoisonChaosMin} bis {0:output:OffHand.PoisonChaosMax}
+{0:output:OffHand.PoisonColdMin} to {0:output:OffHand.PoisonColdMax};{0:output:OffHand.PoisonColdMin} bis {0:output:OffHand.PoisonColdMax}
+{0:output:OffHand.PoisonFireMin} to {0:output:OffHand.PoisonFireMax};{0:output:OffHand.PoisonFireMin} bis {0:output:OffHand.PoisonFireMax}
+{0:output:OffHand.PoisonLightningMin} to {0:output:OffHand.PoisonLightningMax};{0:output:OffHand.PoisonLightningMin} bis {0:output:OffHand.PoisonLightningMax}
+{0:output:OffHand.PoisonPhysicalMin} to {0:output:OffHand.PoisonPhysicalMax};{0:output:OffHand.PoisonPhysicalMin} bis {0:output:OffHand.PoisonPhysicalMax}
+{0:output:OffHand.TotalMin} to {0:output:OffHand.TotalMax};{0:output:OffHand.TotalMin} bis {0:output:OffHand.TotalMax}
+{0:output:PhysicalMin} to {0:output:PhysicalMax};{0:output:PhysicalMin} bis {0:output:PhysicalMax}
+{0:output:PoisonChaosMin} to {0:output:PoisonChaosMax};{0:output:PoisonChaosMin} bis {0:output:PoisonChaosMax}
+{0:output:PoisonColdMin} to {0:output:PoisonColdMax};{0:output:PoisonColdMin} bis {0:output:PoisonColdMax}
+{0:output:PoisonFireMin} to {0:output:PoisonFireMax};{0:output:PoisonFireMin} bis {0:output:PoisonFireMax}
+{0:output:PoisonLightningMin} to {0:output:PoisonLightningMax};{0:output:PoisonLightningMin} bis {0:output:PoisonLightningMax}
+{0:output:PoisonPhysicalMin} to {0:output:PoisonPhysicalMax};{0:output:PoisonPhysicalMin} bis {0:output:PoisonPhysicalMax}
+{0:output:TotalMin} to {0:output:TotalMax};{0:output:TotalMin} bis {0:output:TotalMax}

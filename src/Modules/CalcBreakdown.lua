@@ -146,7 +146,7 @@ return function(modDB, output, actor)
 		end
 		if useRes then
 			breakdown.multiChain(out, {
-				label = "Effective DPS modifier:",
+				label = L("Effective DPS modifier:"),
 				{ "%.2f ^8(%s)",                             1 - effectiveResist / 100, resistForm },
 				{ "%.2f ^8(increased/reduced damage taken)", 1 + taken / 100 },
 				{ "%.2f ^8(more/less damage taken)",         takenMore },

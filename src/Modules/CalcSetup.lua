@@ -1572,7 +1572,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 				if not group then
 					-- Create a new group for this skill
-					group = { label = "On Kill Monster Explosion", enabled = true, gemList = { }, source = "Explode", noSupports = true }
+					group = { label = L("On Kill Monster Explosion"), enabled = true, gemList = { }, source = "Explode", noSupports = true }
 					t_insert(build.skillsTab.socketGroupList, group)
 				end
 				-- Update the group
