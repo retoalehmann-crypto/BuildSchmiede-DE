@@ -176,6 +176,13 @@ pruefe("F8 in Build.lua", buildQuelle:find('event.key == "F8"', 1, true) ~= nil,
 local importQuelle = io.open("Classes/ImportTab.lua"):read("*a")
 pruefe("Quelle im Import-Tab", importQuelle:find("QuelleMerken(accountName", 1, true) ~= nil, true)
 pruefe("Liga-Kennzeichnung", importQuelle:find('gggProfil:LigaArt(eintrag.league)', 1, true) ~= nil, true)
+local hub = require("Modules.StartHub")
+local altH = main.screenH
+main.screenH = 1080
+pruefe("Startfenster: Zeilen bei 1080", hub:maxZeilen(), 22)
+main.screenH = 720
+pruefe("Startfenster: Zeilen bei 720", hub:maxZeilen(), 2)
+main.screenH = altH
 
 -- 6. Settings.xml: GggProfil laden, Misc-Zweig bleibt vollstaendig
 local altUser = main.userPath

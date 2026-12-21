@@ -147,7 +147,10 @@ hub.ZEILEN_HOEHE = 18
 hub.CHAR_START = 300 -- Abstand vom Kartenanfang bis zum Abschnitt
 
 function hub:maxZeilen()
-	return m_max(2, m_floor((main.screenH - 105 - (hub.CHAR_START + 70) - 40) / hub.ZEILEN_HOEHE))
+	-- Zeilen enden oberhalb des poe.ninja-Knopfs (ab screenH - 181),
+	-- mit Platz fuer die Zeile "... n mehr"
+	local platz = (main.screenH - 181 - 12) - (100 + hub.CHAR_START + 70) - hub.ZEILEN_HOEHE
+	return m_max(2, m_min(24, m_floor(platz / hub.ZEILEN_HOEHE)))
 end
 
 function hub:LadeCharaktere()
