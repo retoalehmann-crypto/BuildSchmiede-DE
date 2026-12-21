@@ -58,15 +58,9 @@ else
 	echo "Warnung: kein Screenshot"
 fi
 
-# Fensterposition bestimmen (Wine-Fenster ist rahmenlos)
+# Die Klicks nutzen Root-Koordinaten aus dem Xvfb-Screenshot (1920x1080, 100 %):
+# Wine-Fenster mit ANGLE liegen bei (0,0), die Hauptfenster-Knoepfe ab y=26.
 X=0; Y=0
-if command -v xdotool > /dev/null; then
-	WID=$(xdotool search --onlyvisible --name "Path of Building" 2>/dev/null | tail -1)
-	if [ -n "$WID" ]; then
-		eval "$(xdotool getwindowgeometry --shell "$WID" 2>/dev/null)"
-		echo "Fenster: x=$X y=$Y ${WIDTH}x${HEIGHT}"
-	fi
-fi
 
 # Auf das Ende der Baumberechnung warten (max. 150 s)
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
