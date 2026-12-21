@@ -1,0 +1,28 @@
+name: BM Diagnose (temporaer)
+
+on:
+  pull_request:
+    branches: [bm-diag]
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Windows-Paket bauen
+        run: python3 buildschmiede/tools/windows_paket.py --ziel dist
+      - name: Wine installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick strace
+      - name: Diagnose
+        run: bash buildschmiede/tools/wine_baumdiag.sh dist/BuildSchmiede-DE
+      - name: Logs hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BM-Diagnose
+          path: /tmp/diag/
