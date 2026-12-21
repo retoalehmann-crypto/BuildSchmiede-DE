@@ -9,6 +9,8 @@
 local ipairs = ipairs
 local s_format = string.format
 local m_floor = math.floor
+local m_max = math.max
+local m_min = math.min
 
 local hub = { }
 
@@ -127,11 +129,163 @@ if suche then
 suche.x = bl.x
 suche.width = bl.width
 end
+
+	hub:ErzeugeCharaktere(modus)
+end
+
+-- BuildSchmiede DE 0.3 (Punkt 3): echte Charakterdaten aus dem GGG-Profil.
+-- Zeigt die Charaktere des Kontos nach Liga gruppiert; ein Klick auf einen
+-- Charakter oeffnet ihn als neuen Build mit Items, Fertigkeiten und Baum.
+local gggProfil = require("Modules.GggProfil")
+
+hub.gruppen = nil
+hub.status = ""
+hub.fehler = nil
+hub.autoGeladen = false
+hub._zeilen = { }
+hub.ZEILEN_HOEHE = 18
+hub.CHAR_START = 300 -- Abstand vom Kartenanfang bis zum Abschnitt
+
+function hub:maxZeilen()
+	return m_max(2, m_floor((main.screenH - 105 - (hub.CHAR_START + 70) - 40) / hub.ZEILEN_HOEHE))
+end
+
+function hub:LadeCharaktere()
+	local feld = hub.modus and hub.modus.controls.hubKonto
+	local konto = feld and feld.buf or ""
+	if konto:gsub("%s+", "") == "" then
+		hub.fehler = L("^xAF6025Please enter your account name.")
+		return
+	end
+	hub.status = L("Loading characters...")
+	hub.fehler = nil
+	gggProfil:Charaktere(konto, function(liste, fehler)
+		hub.status = ""
+		if fehler then
+			hub.fehler = fehler
+			hub.gruppen = nil
+			return
+		end
+		main.lastAccountName = konto:gsub("%s+", "")
+		hub.gruppen = gggProfil:Gruppiert(liste)
+	end)
+end
+
+-- Anzeigezeilen: Ligakoepfe und Charaktere
+function hub:charZeilen()
+	local zeilen = { }
+	for _, g in ipairs(hub.gruppen or { }) do
+		t_insert(zeilen, { liga = true, text = gggProfil:LigaBeschriftung(g) })
+		for _, c in ipairs(g.charaktere) do
+			t_insert(zeilen, { charakter = c, text = s_format("%s  ^8Stufe %d", c.name, c.level or 0) })
+		end
+	end
+	return zeilen
+end
+
+function hub:ErzeugeCharaktere(modus)
+	hub.modus = modus
+	if modus.controls.hubKonto then
+		return
+	end
+	local x0 = -450 + hub.LISTE_BREITE + hub.ABSTAND + 16
+	local breite = hub.BREITE - 32
+	local feld = new("EditControl"):EditControl({ "TOPLEFT", modus.anchor, "TOPLEFT" }, { x0, hub.CHAR_START + 30, breite - 96, 18 })
+	feld.y = function() return hub:passt() and (hub.CHAR_START + 30) or -1000 end
+	feld.IsShown = function() return hub:passt() end
+	feld.placeholder = L("Account name")
+	feld.tooltipText = L("Your Path of Exile account name, as on pathofexile.com. The profile must be public.")
+	feld.enterFunc = function()
+		hub:LadeCharaktere()
+	end
+	modus.controls.hubKonto = feld
+
+	local knopf = new("ButtonControl"):ButtonControl({ "TOPLEFT", feld, "TOPRIGHT" }, { 4, 0, 92, 18 }, L("Load"), function()
+		hub:LadeCharaktere()
+	end)
+	knopf.IsShown = function() return hub:passt() end
+	modus.controls.hubCharLaden = knopf
+
+	-- feste Anzahl klickbarer Zeilen (Beschriftung und Sichtbarkeit dynamisch)
+	hub.zeilenKnoepfe = { anzahl = 0 }
+	for i = 1, 24 do
+		local zeile = new("ButtonControl"):ButtonControl({ "TOPLEFT", modus.anchor, "TOPLEFT" }, { x0 + 8, 0, breite - 8, 16 }, "", function()
+			local eintrag = hub._zeilen[i]
+			if eintrag and eintrag.charakter then
+				gggProfil:StarteImport(eintrag.charakter)
+			end
+		end)
+		zeile.y = function()
+			return hub.CHAR_START + 70 + (i - 1) * hub.ZEILEN_HOEHE
+		end
+		zeile.label = function()
+			local eintrag = hub._zeilen[i]
+			return eintrag and eintrag.text or ""
+		end
+		zeile.IsShown = function()
+			if not hub.passt() or not hub.zeilenKnoepfe or i > hub.zeilenKnoepfe.anzahl or i > hub:maxZeilen() then
+				return false
+			end
+			local eintrag = hub._zeilen[i]
+			return eintrag ~= nil and eintrag.charakter ~= nil
+		end
+		zeile.tooltipText = L("Click: import this character into a new build.\nF8 in the build reloads the character.")
+		hub.zeilenKnoepfe[i] = zeile
+	end
+
+	if main.lastAccountName and not hub.autoGeladen then
+		hub.autoGeladen = true
+		feld:SetText(main.lastAccountName)
+		hub:LadeCharaktere()
+	end
+
+	-- poe.ninja: Build-Uebersicht im Browser oeffnen. Keine automatischen
+	-- Abfragen an poe.ninja; Build-Links (poe.ninja/poe1/pob/...) laesst sich
+	-- PoB ueber Import/Export bzw. Zielbuild direkt laden.
+	local ninja = new("ButtonControl"):ButtonControl({ "TOPLEFT", modus.anchor, "TOPLEFT" }, { x0, 0, breite, 22 }, L("poe.ninja build overview (browser)"), function()
+		OpenURL("https://poe.ninja/poe1/builds")
+	end)
+	ninja.y = function()
+		return main.screenH - 105 - 16 - 28 - 32
+	end
+	ninja.IsShown = function() return hub:passt() end
+	ninja.tooltipText = L("Opens poe.ninja in your browser. Links like poe.ninja/poe1/pob/... can be loaded directly via import.")
+	modus.controls.hubNinja = ninja
 end
 
 local function drawText(x, y, hoehe, farbe, text)
 	SetDrawColor(farbe[1], farbe[2], farbe[3])
 	DrawString(x, y, "LEFT", hoehe, "VAR", text)
+end
+
+-- Zeichnet den Charakterabschnitt (Trennlinie, Ueberschrift, Ligazeilen)
+function hub:zeichneCharaktere(x, y, w, h)
+	local lx = x + 16
+	local grau = { 0.6, 0.6, 0.6 }
+	local weiss = { 1, 1, 1 }
+	SetDrawColor(0.5, 0.5, 0.5)
+	DrawImage(nil, lx, y + hub.CHAR_START - 6, w - 32, 1)
+	drawText(lx, y + hub.CHAR_START, 18, weiss, L("My characters"))
+	local zeilen = hub:charZeilen()
+	hub._zeilen = zeilen
+	hub.zeilenKnoepfe.anzahl = m_min(#zeilen, hub:maxZeilen())
+	if hub.status ~= "" then
+		drawText(lx, y + hub.CHAR_START + 52, 14, grau, hub.status)
+	elseif hub.fehler then
+		drawText(lx, y + hub.CHAR_START + 52, 14, grau, kuerzeText(hub.fehler, w - 32, 14))
+	elseif not hub.gruppen then
+		drawText(lx, y + hub.CHAR_START + 52, 14, grau, L("Enter your account name and load your characters."))
+	end
+	for i = 1, hub.zeilenKnoepfe.anzahl do
+		local eintrag = zeilen[i]
+		if eintrag.liga then
+			drawText(lx + 8, y + hub.CHAR_START + 70 + (i - 1) * hub.ZEILEN_HOEHE - 1, 16, weiss, eintrag.text)
+		end
+	end
+	if #zeilen > hub.zeilenKnoepfe.anzahl then
+		drawText(lx, y + hub.CHAR_START + 70 + hub.zeilenKnoepfe.anzahl * hub.ZEILEN_HOEHE, 14, grau,
+			s_format(L("... %d more (enlarge window)"), #zeilen - hub.zeilenKnoepfe.anzahl))
+	end
 end
 
 -- Zeichnet die Karte (Draw des Rahmens-Controls)
@@ -156,10 +310,12 @@ function hub:zeichne(modus)
 	if not build then
 		drawText(x + w / 2 - 120, y + 60, 16, grau, L("Select a build on the left."))
 		drawText(x + w / 2 - 120, y + 80, 16, grau, L("Then its key values appear here."))
+		hub:zeichneCharaktere(x, y, w, h)
 		return
 	end
 	if build.folderName then
 		drawText(x + w / 2 - 100, y + 60, 16, grau, L("Folder: double-click to open it."))
+		hub:zeichneCharaktere(x, y, w, h)
 		return
 	end
 
@@ -203,6 +359,8 @@ function hub:zeichne(modus)
 		drawText(ex, ey, 16, grau, kuerzeText(eintrag[1], spalteBreite - 4, 16))
 		drawText(ex, ey + 18, 20, gold, zahl(eintrag[2]))
 	end
+
+	hub:zeichneCharaktere(x, y, w, h)
 end
 
 return hub

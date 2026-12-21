@@ -2430,3 +2430,27 @@ True;Wahr
 ^7Game terms:;^7Spielbegriffe:
 Game terms: German;Spielbegriffe: Deutsch
 Names of items, skills and currencies as shown in the game. Switch anytime with Ctrl+Alt+L.;Namen von Gegenständen, Fertigkeiten und Währungen wie im Spiel. Jederzeit mit Strg+Alt+L umschalten.
+... %d more (enlarge window);... %d weitere (Fenster vergrößern)
+Account name;Kontoname
+Click: import this character into a new build.\nF8 in the build reloads the character.;Klick: Charakter in einen neuen Build importieren.\nF8 im Build lädt den Charakter neu.
+Enter your account name and load your characters.;Kontonamen eingeben und Charaktere laden.
+Loading characters...;Charaktere werden geladen ...
+My characters;Meine Charaktere
+Opens poe.ninja in your browser. Links like poe.ninja/poe1/pob/... can be loaded directly via import.;Öffnet poe.ninja im Browser. Links wie poe.ninja/poe1/pob/... lassen sich direkt per Import laden.
+Reloading character %s...;Charakter %s wird neu geladen ...
+Your Path of Exile account name, as on pathofexile.com. The profile must be public.;Dein Path-of-Exile-Kontoname wie auf pathofexile.com. Das Profil muss öffentlich sein.
+^x50E050Character %s reloaded.;^x50E050Charakter %s neu geladen.
+^xAF6025Account or character not found.;^xAF6025Konto oder Charakter nicht gefunden.
+^xAF6025Error processing character list, try again later;^xAF6025Fehler beim Verarbeiten der Charakterliste, bitte später erneut versuchen
+^xAF6025Error retrieving %s, try again;^xAF6025Fehler beim Abrufen von %s, bitte erneut versuchen
+^xAF6025Error retrieving character data, try again;^xAF6025Fehler beim Abrufen der Charakterdaten, bitte erneut versuchen
+^xAF6025Failed to retrieve character data, try again.;^xAF6025Charakterdaten konnten nicht geladen werden, bitte erneut versuchen.
+^xAF6025No character imported yet. Please import one first (Import/Export Build).;^xAF6025Noch kein Charakter importiert. Bitte zuerst einen importieren (Import/Export Build).
+^xAF6025Please enter your account name.;^xAF6025Bitte den Kontonamen eingeben.
+^xAF6025Please open a build first.;^xAF6025Bitte zuerst einen Build öffnen.
+^xAF6025Profile is private or does not exist.;^xAF6025Profil ist privat oder existiert nicht.
+^xAF6025The account has no characters to import.;^xAF6025Das Konto hat keine Charaktere zum Importieren.
+^xAF6025Too many requests. Please wait a few minutes.;^xAF6025Zu viele Anfragen. Bitte einige Minuten warten.
+current league;aktuelle Liga
+poe.ninja build overview (browser);poe.ninja-Buildübersicht (Browser)
+Note: %s requests per minute;Hinweis: %s Anfragen pro Minute

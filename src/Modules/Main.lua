@@ -667,6 +667,16 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.gameTerms then
 					spielbegriffe:setzeModus(node.attrib.gameTerms)
 				end
+			elseif node.elem == "GggProfil" then
+				-- BuildSchmiede DE 0.3: zuletzt importierter Charakter (F8)
+				if node.attrib.account and node.attrib.character then
+					self.gggQuelle = {
+						account = node.attrib.account,
+						character = node.attrib.character,
+						league = node.attrib.league,
+						realm = node.attrib.realm or "pc",
+					}
+				end
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
 				end
@@ -878,6 +888,14 @@ function main:SaveSettings()
 		t_insert(sharedItemList, set)
 	end
 	t_insert(setXML, sharedItemList)
+	if self.gggQuelle and self.gggQuelle.account and self.gggQuelle.character then
+		t_insert(setXML, { elem = "GggProfil", attrib = {
+			account = self.gggQuelle.account,
+			character = self.gggQuelle.character,
+			league = self.gggQuelle.league,
+			realm = self.gggQuelle.realm,
+		} })
+	end
 	t_insert(setXML, { elem = "Misc", attrib = {
 		language = sprache.aktiv,
 		gameTerms = spielbegriffe.modus,
