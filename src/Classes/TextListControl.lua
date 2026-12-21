@@ -48,6 +48,14 @@ function TextListClass:Draw(viewPort)
 			if lineInfo[colIndex] then
 				local textX = lineInfo.x or colInfo.x
 				local align = lineInfo.align or colInfo.align
+				-- BuildSchmiede DE: laengere Uebersetzungen nicht links abschneiden
+				if align == "RIGHT_X" or align == "CENTER_X" then
+					local textW = DrawStringWidth(lineInfo.height, lineInfo.font or "VAR", StripEscapes(lineInfo[colIndex]))
+					local links = align == "RIGHT_X" and (textX - textW) or (textX - textW / 2)
+					if links < 2 then
+						textX, align = 2, "LEFT"
+					end
+				end
 				DrawString(textX, lineY, align, lineInfo.height, lineInfo.font or "VAR", lineInfo[colIndex])
 				if lineInfo.underline and lineInfo.underline[colIndex] then
 					local width = DrawStringWidth(lineInfo.height, "VAR", StripEscapes(lineInfo[colIndex]))

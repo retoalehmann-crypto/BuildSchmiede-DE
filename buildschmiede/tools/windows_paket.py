@@ -92,6 +92,12 @@ def baue(ziel, version):
         shutil.copy2(os.path.join(WURZEL, f), os.path.join(ordner, f))
         n += 1
     shutil.copy2(os.path.join(WURZEL, "buildschmiede/lizenzen/SimpleGraphic-LICENSE.txt"), ordner)
+    # BuildSchmiede DE: Schriftenlizenzen (Latin-1-Schriften) und Hinweis zur DLL
+    for name in ("Fontin-LIZENZ.txt", "Liberation-Sans-LIZENZ.txt", "Bitstream-Vera-LIZENZ.txt"):
+        shutil.copy2(os.path.join(WURZEL, "buildschmiede/lizenzen", name), os.path.join(ordner, "lizenzen-" + name))
+        n += 1
+    shutil.copy2(os.path.join(WURZEL, "buildschmiede/windows/SimpleGraphic-Latin1-README.txt"), os.path.join(ordner, "lizenzen-SimpleGraphic-Latin1-README.txt"))
+    n += 1
     shutil.copy2(os.path.join(WURZEL, "buildschmiede/windows/BuildSchmiede-DE.ico"), ordner)
     with open(os.path.join(ordner, "README-BuildSchmiede-DE.txt"), "w", encoding="utf-8") as f:
         with open(os.path.join(WURZEL, "buildschmiede/windows/README-BuildSchmiede-DE.txt"), encoding="utf-8-sig") as q:

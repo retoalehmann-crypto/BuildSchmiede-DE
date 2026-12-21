@@ -46,7 +46,7 @@ newBuild()
 local c = build.controls
 pruefe("Reiter Import/Export", c.modeImport.label, "Import/Export")
 pruefe("Reiter Notizen", c.modeNotes.label, "Notizen")
-pruefe("Reiter Fertigkeitenbaum", c.modeTree.label, "Fertigkeitenbaum")
+pruefe("Reiter Baum", c.modeTree.label, "Baum")
 pruefe("Reiter Berechnungen", c.modeCalcs.label, "Berechnungen")
 pruefe("Hauptfertigkeit-Label", c.mainSkillLabel.label, "^7Hauptfertigkeit:")
 pruefe("Knopf Zurueck", c.back.label, "<< Zurück")

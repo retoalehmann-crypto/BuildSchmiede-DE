@@ -130,7 +130,7 @@ function TreeTabClass:TreeTab(build)
 	self.controls.compareSelect.maxDroppedWidth = 1000
 	self.controls.compareSelect.enableDroppedWidth = true
 	self.controls.compareSelect.enableChangeBoxWidth = true
-	self.controls.reset = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, 145, 20 }, L("Reset Tree/Tattoos"), function()
+	self.controls.reset = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, m_max(145, DrawStringWidth(16, "VAR", StripEscapes(L("Reset Tree/Tattoos"))) + 16), 20 }, L("Reset Tree/Tattoos"), function()
 		local controls = { }
 		local buttonY = 65
 		controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 30, 0, 16 }, L("^7Warning: resetting your passive tree or removing all tattoos cannot be undone.\n"))

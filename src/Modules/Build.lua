@@ -136,20 +136,24 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	-- BuildSchmiede DE: Tab-Leiste der offenen Builds oben verschiebt die Kopfleiste
 	-- Controls: top bar, left side
 	self.anchorTopBarLeft = new("Control"):Control(nil, {4, 4 + self.charakterTabs.HOEHE, 0, 20})
-	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 76, 20}, L("<< Back"), function()
+	-- BuildSchmiede DE: Knopfbreite an die (laengere) deutsche Beschriftung anpassen
+	local function knopfBreite(text, mindest)
+		return m_max(mindest, DrawStringWidth(16, "VAR", StripEscapes(text)) + 16)
+	end
+	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, knopfBreite(L("<< Back"), 76), 20}, L("<< Back"), function()
 		if self.unsaved then
 			self:OpenSavePopup("LIST")
 		else
 			self:CloseBuild()
 		end
 	end)
-	self.controls.save = new("ButtonControl"):ButtonControl({"LEFT",self.controls.back,"RIGHT"}, {8, 0, 76, 20}, L("Save"), function()
+	self.controls.save = new("ButtonControl"):ButtonControl({"LEFT",self.controls.back,"RIGHT"}, {8, 0, knopfBreite(L("Save"), 76), 20}, L("Save"), function()
 		self:SaveDBFile()
 	end)
 	self.controls.save.enabled = function()
 		return not self.dbFileName or self.unsaved
 	end
-	self.controls.saveAs = new("ButtonControl"):ButtonControl({"LEFT",self.controls.save,"RIGHT"}, {8, 0, 104, 20}, L("Save As"), function()
+	self.controls.saveAs = new("ButtonControl"):ButtonControl({"LEFT",self.controls.save,"RIGHT"}, {8, 0, knopfBreite(L("Save As"), 104), 20}, L("Save As"), function()
 		self:OpenSaveAsPopup()
 	end)
 	self.controls.saveAs.enabled = function()
