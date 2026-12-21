@@ -102,7 +102,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.loadoutsList = {}
 	self.activeLoadout = nil
 	if buildXML then
-		if self:LoadDB(buildXML, "Unnamed build") then
+		if self:LoadDB(buildXML, L("Unnamed build")) then
 			self:CloseBuild()
 			return
 		end

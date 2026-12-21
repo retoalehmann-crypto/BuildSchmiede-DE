@@ -134,14 +134,14 @@ function TreeTabClass:TreeTab(build)
 		local controls = { }
 		local buttonY = 65
 		controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 30, 0, 16 }, L("^7Warning: resetting your passive tree or removing all tattoos cannot be undone.\n"))
-		controls.reset = new("ButtonControl"):ButtonControl(nil, { -210, buttonY, 140, 20 }, L("Reset Tree"), function()
+		controls.reset = new("ButtonControl"):ButtonControl(nil, { -210, buttonY, m_max(140, DrawStringWidth(16, "VAR", StripEscapes(L("Reset Tree"))) + 16), 20 }, L("Reset Tree"), function()
 			self.build.spec:ResetNodes()
 			self.build.spec:BuildAllDependsAndPaths()
 			self.build.spec:AddUndoState()
 			self.build.buildFlag = true
 			main:ClosePopup()
 		end)
-		controls.removeTattoo = new("ButtonControl"):ButtonControl(nil, { -65, buttonY, 170, 20 }, L("Remove All Tattoos"), function()
+		controls.removeTattoo = new("ButtonControl"):ButtonControl(nil, { -65, buttonY, m_max(170, DrawStringWidth(16, "VAR", StripEscapes(L("Remove All Tattoos"))) + 16), 20 }, L("Remove All Tattoos"), function()
 			for id, node in pairs(self.build.spec.hashOverrides) do --hashOverrides will contain only the nodes that have been tattoo-ed
 				if node.isTattoo then
 					self:RemoveTattooFromNode(self.build.spec.nodes[id])
