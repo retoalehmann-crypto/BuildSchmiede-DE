@@ -2427,3 +2427,6 @@ True;Wahr
 {0:output:PoisonLightningMin} to {0:output:PoisonLightningMax};{0:output:PoisonLightningMin} bis {0:output:PoisonLightningMax}
 {0:output:PoisonPhysicalMin} to {0:output:PoisonPhysicalMax};{0:output:PoisonPhysicalMin} bis {0:output:PoisonPhysicalMax}
 {0:output:TotalMin} to {0:output:TotalMax};{0:output:TotalMin} bis {0:output:TotalMax}
+^7Game terms:;^7Spielbegriffe:
+Game terms: German;Spielbegriffe: Deutsch
+Names of items, skills and currencies as shown in the game. Switch anytime with Ctrl+Alt+L.;Namen von Gegenständen, Fertigkeiten und Währungen wie im Spiel. Jederzeit mit Strg+Alt+L umschalten.
