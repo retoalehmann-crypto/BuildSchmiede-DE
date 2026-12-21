@@ -4,25 +4,70 @@ on:
   pull_request:
 
 jobs:
-  diag:
+  upstream:
     if: github.event.pull_request.head.ref == 'bm/diag'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Windows-Paket bauen
+      - name: Wine installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick unzip
+      - name: Original-PoB 2.69.0 herunterladen
+        run: |
+          mkdir -p /tmp/orig
+          curl -sSL -o /tmp/orig/PathOfBuildingCommunity-Portable.zip https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/download/v2.69.0/PathOfBuildingCommunity-Portable.zip
+      - name: Diagnose Original
+        run: bash buildschmiede/tools/wine_baumdiag.sh upstream buildschmiede/tools /tmp/orig/PathOfBuildingCommunity-Portable.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BM-Diag-Original
+          path: /tmp/diag_upstream/
+
+  lang:
+    if: github.event.pull_request.head.ref == 'bm/diag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Paket bauen
         run: python3 buildschmiede/tools/windows_paket.py --ziel dist
       - name: Wine installieren
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick strace
-      - name: Diagnose
-        run: bash buildschmiede/tools/wine_baumdiag.sh dist/BuildSchmiede-DE
-      - name: Logs hochladen
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick
+      - name: Diagnose Langzeit
+        run: bash buildschmiede/tools/wine_baumdiag.sh lang dist/BuildSchmiede-DE
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: BM-Diagnose
-          path: /tmp/diag/
+          name: BM-Diag-Lang
+          path: /tmp/diag_lang/
+
+  dummy:
+    if: github.event.pull_request.head.ref == 'bm/diag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Paket bauen
+        run: python3 buildschmiede/tools/windows_paket.py --ziel dist
+      - name: Wine installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick
+      - name: Diagnose Platzhalter-Grafiken
+        run: bash buildschmiede/tools/wine_baumdiag.sh dummy dist/BuildSchmiede-DE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BM-Diag-Dummy
+          path: /tmp/diag_dummy/
