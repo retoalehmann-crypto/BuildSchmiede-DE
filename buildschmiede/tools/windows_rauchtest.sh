@@ -46,7 +46,9 @@ gruen() {
 
 cd "$PAKET" || exit 2
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-timeout 2400 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+# DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
+DEBUG_POPUP="${DEBUG_POPUP:-}"
+timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -87,6 +89,33 @@ BX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 300 * s }')
 BXX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 890 * s }')
 BY=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 742 * s }')
 BALKEN="$BX"x30+"$BXX"+"$BY"
+
+if [ "$DEBUG_POPUP" = "reset" ]; then
+	# Testhaken-Modus: Fenster erscheint ueber dem Startfenster, Baum-Tab
+	# wird nicht geoeffnet (dort bleibt der Baum unter Wine haengen)
+	echo "Testhaken-Modus: warte auf Zuruecksetzen-Fenster"
+	for i in $(seq 1 20); do
+		sleep 10
+		shot 6_reset_popup
+		HELL2=$(convert "$AUSGABE/6_reset_popup.png" -colorspace Gray -format "%[fx:mean*100]" info: 2>/dev/null | cut -d. -f1)
+		echo "Fenster-Check $i: Helligkeit ${HELL2:-0} %"
+		# Abdunkelung durch das Popup: mittlere Helligkeit deutlich unter 30 %
+		[ "${HELL2:-100}" -lt 30 ] && break
+	done
+	taste Escape; sleep 2
+	shot 7_nach_escape
+	klick "$(KX 127)" "$(KY 88)"; sleep 4         # Tab "Fertigkeiten"
+	shot 2_fertigkeiten
+	klick "$(KX 225)" "$(KY 88)"; sleep 4         # Tab "Items"
+	shot 3_items
+	klick "$(KX 280)" "$(KY 115)"; sleep 4        # Tab "Konfiguration"
+	shot 4_konfiguration
+	cp "$AUSGABE/6_reset_popup.png" "$AUSGABE/rauchtest.png" 2>/dev/null
+	xwininfo -root -tree > "$AUSGABE/fenster.txt" 2>&1
+	kill "$XVFB" 2>/dev/null
+	pkill -f "Path of Building.exe"
+	exit $((1 - LAEUFT))
+fi
 
 # Warten, bis der Ladebalken verschwunden ist (max. 20 Minuten)
 LADUNG=0

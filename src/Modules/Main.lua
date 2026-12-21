@@ -459,6 +459,15 @@ function main:OnFrame()
 	-- BuildSchmiede DE: Update-Suche und Download-Fortschritt
 	updater:Tick()
 
+	-- BuildSchmiede DE: Testhaken fuer den automatischen Rauchtest unter Wine
+	-- (oeffnet das Zuruecksetzen-Fenster direkt, da der Baum dort nicht laedt;
+	--  nur aktiv, wenn die Umgebungsvariable BUILDSCHMIEDE_DEBUG_POPUP=reset)
+	if not self.debugPopupGezeigt and self.treeTab and self.build and self.build.spec
+		and os.getenv("BUILDSCHMIEDE_DEBUG_POPUP") == "reset" and not self.popups[1] then
+		self.debugPopupGezeigt = true
+		self.treeTab:OpenResetTreePopup()
+	end
+
 	self.viewPort = { x = 0, y = 0, width = self.screenW, height = self.screenH }
 
 	if self.popups[1] then
