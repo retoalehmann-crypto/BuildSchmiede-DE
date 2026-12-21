@@ -233,9 +233,9 @@ function gggProfil:Gruppiert(charaktere)
 end
 
 function gggProfil:LigaBeschriftung(gruppe)
-	local art = gruppe.art == "aktuell" and L("current league") or (gruppe.art == "standard" and L("Standard") or nil)
-	if art then
-		return gruppe.liga .. "  ^8(" .. art .. ")"
+	-- nur die aktuelle Liga kennzeichnen; Standard heisst ohnehin "Standard"
+	if gruppe.art == "aktuell" then
+		return gruppe.liga .. "  ^8(" .. L("current league") .. ")"
 	end
 	return gruppe.liga
 end
