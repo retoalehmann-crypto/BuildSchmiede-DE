@@ -132,6 +132,39 @@ local m2 = sichtbar(m)
 pruefe("Startfenster: Fussleiste im Build-Fenster versteckt", m2.options, nil)
 pruefe("Startfenster: Version im Build-Fenster versteckt", m2.versionLabel, nil)
 
+-- Teil 4: Fenster "Baum/Tattoos zuruecksetzen" (experte Ansicht)
+local tt = bm.treeTab
+pruefe("Baum: Zuruecksetzen-Knopf vorhanden", tt ~= nil and tt.controls.reset ~= nil, true)
+if tt then
+	tt:OpenResetTreePopup()
+	frame()
+	local pc = { }
+	-- Positionen relativ zum Popup messen (PopupDialog verschiebt sie absolut)
+	local popup = m.popups[1]
+	local popX, popY = popup:GetPos()
+	local popW, popH = popup:GetSize()
+	for _, name in ipairs({ "cancel", "reset", "removeTattoo", "warningLabel" }) do
+		local c = popup.controls[name]
+		if c then
+			local x, y = c:GetPos()
+			local w, h = c:GetSize()
+			pc[name] = { x - popX, y - popY, w, h }
+		end
+	end
+	local c0 = popup.controls.reset
+	local a1 = popup.controls.cancel.anchor
+	pruefe("Reset-Fenster: drei Knoepfe", pc.cancel ~= nil and pc.reset ~= nil and pc.removeTattoo ~= nil, true)
+	if pc.cancel and pc.reset and pc.removeTattoo then
+		pruefe("Reset-Fenster: Abbrechen vor Baum", pc.cancel[1] + pc.cancel[3] <= pc.reset[1], true)
+		pruefe("Reset-Fenster: Baum vor Tattoos", pc.reset[1] + pc.reset[3] <= pc.removeTattoo[1], true)
+		pruefe("Reset-Fenster: Knoepfe bleiben im Fenster",
+			pc.removeTattoo[1] + pc.removeTattoo[3] <= popW, true)
+		pruefe("Reset-Fenster: gleiche Hoehe", pc.cancel[2], pc.reset[2])
+	end
+	main:ClosePopup()
+	frame()
+end
+
 if fehler == 0 then
 	print(string.format("Alle %d Tests bestanden.", anzahl))
 	os.exit(0)

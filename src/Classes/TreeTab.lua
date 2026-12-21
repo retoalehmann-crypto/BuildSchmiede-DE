@@ -131,31 +131,53 @@ function TreeTabClass:TreeTab(build)
 	self.controls.compareSelect.enableDroppedWidth = true
 	self.controls.compareSelect.enableChangeBoxWidth = true
 	self.controls.reset = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, m_max(145, DrawStringWidth(16, "VAR", StripEscapes(L("Reset Tree/Tattoos"))) + 16), 20 }, L("Reset Tree/Tattoos"), function()
-		local controls = { }
-		local buttonY = 65
-		controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 30, 0, 16 }, L("^7Warning: resetting your passive tree or removing all tattoos cannot be undone.\n"))
-		controls.reset = new("ButtonControl"):ButtonControl(nil, { -210, buttonY, m_max(140, DrawStringWidth(16, "VAR", StripEscapes(L("Reset Tree"))) + 16), 20 }, L("Reset Tree"), function()
-			self.build.spec:ResetNodes()
-			self.build.spec:BuildAllDependsAndPaths()
-			self.build.spec:AddUndoState()
-			self.build.buildFlag = true
-			main:ClosePopup()
-		end)
-		controls.removeTattoo = new("ButtonControl"):ButtonControl(nil, { -65, buttonY, m_max(170, DrawStringWidth(16, "VAR", StripEscapes(L("Remove All Tattoos"))) + 16), 20 }, L("Remove All Tattoos"), function()
-			for id, node in pairs(self.build.spec.hashOverrides) do --hashOverrides will contain only the nodes that have been tattoo-ed
-				if node.isTattoo then
-					self:RemoveTattooFromNode(self.build.spec.nodes[id])
-				end
-			end
-			self.modFlag = true
-			self.build.buildFlag = true
-			main:ClosePopup()
-		end)
-		controls.cancel = new("ButtonControl"):ButtonControl(nil, { 130, buttonY, 100, 20 }, L("Cancel"), function()
-			main:ClosePopup()
-		end)
-		main:OpenPopup(570, 100, L("Reset Tree/Tattoos"), controls, nil, "edit", "cancel")
+		self:OpenResetTreePopup()
 	end)
+
+
+
+-- BuildSchmiede DE: Zuruecksetzen-Fenster (Knopfbreiten nach Text, Knoepfe
+-- lueckenlos nebeneinander von links: Abbrechen, Baum zuruecksetzen, Tattoos)
+function TreeTabClass:OpenResetTreePopup()
+	local breite = function(text)
+		return DrawStringWidth(16, "VAR", StripEscapes(L(text))) + 16
+	end
+	local warnung = L("^7Warning: resetting your passive tree or removing all tattoos cannot be undone.\n")
+	local breiteAbbrechen = 100
+	local breiteReset = m_max(140, breite("Reset Tree"))
+	local breiteTattoos = m_max(170, breite("Remove All Tattoos"))
+	local gesamt = breiteAbbrechen + 8 + breiteReset + 8 + breiteTattoos
+	local popupBreite = m_max(570, m_max(DrawStringWidth(16, "VAR", StripEscapes(warnung)) + 20, gesamt + 20))
+	local controls = { }
+	-- Knoepfe explizit verankern (lueckenlos von links), sonst legt
+	-- PopupDialog sie nach seinem eigenen Schema ueberlappend ab
+	controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 0, 0, 16 }, warnung)
+	controls.warningLabel:SetAnchor("TOPLEFT", nil, "TOPLEFT", 10, 30)
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 0, 0, breiteAbbrechen, 20 }, L("Cancel"), function()
+		main:ClosePopup()
+	end)
+	controls.cancel:SetAnchor("TOPLEFT", controls.warningLabel, "TOPLEFT", 0, 35)
+	controls.reset = new("ButtonControl"):ButtonControl(nil, { 0, 0, breiteReset, 20 }, L("Reset Tree"), function()
+		self.build.spec:ResetNodes()
+		self.build.spec:BuildAllDependsAndPaths()
+		self.build.spec:AddUndoState()
+		self.build.buildFlag = true
+		main:ClosePopup()
+	end)
+	controls.reset:SetAnchor("TOPLEFT", controls.cancel, "TOPRIGHT", 8, 0)
+	controls.removeTattoo = new("ButtonControl"):ButtonControl(nil, { 0, 0, breiteTattoos, 20 }, L("Remove All Tattoos"), function()
+		for id, node in pairs(self.build.spec.hashOverrides) do --hashOverrides will contain only the nodes that have been tattoo-ed
+			if node.isTattoo then
+				self:RemoveTattooFromNode(self.build.spec.nodes[id])
+			end
+		end
+		self.modFlag = true
+		self.build.buildFlag = true
+		main:ClosePopup()
+	end)
+	controls.removeTattoo:SetAnchor("TOPLEFT", controls.reset, "TOPRIGHT", 8, 0)
+	main:OpenPopup(popupBreite, 100, L("Reset Tree/Tattoos"), controls, nil, "edit", "cancel")
+end
 
 	-- Tree Version Dropdown
 	self.treeVersions = { }
