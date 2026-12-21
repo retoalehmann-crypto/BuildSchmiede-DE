@@ -87,7 +87,7 @@ function main:Init()
 				self:SetMode("BUILD", false, data)
 			else
 				local xmlText = Inflate(common.base64.decode(data:gsub("-","+"):gsub("_","/")))
-				self:SetMode("BUILD", false, "Imported Build", xmlText, false, importLink)
+				self:SetMode("BUILD", false, L("Imported Build"), xmlText, false, importLink)
 				self.newModeChangeToTree = true
 			end
 		end)
@@ -96,7 +96,7 @@ function main:Init()
 	end
 
 	if not ignoreBuild then
-		self:SetMode("BUILD", false, "Unnamed build")
+		self:SetMode("BUILD", false, L("Unnamed build"))
 	end
 	if launch.devMode or (GetScriptPath() == GetRuntimePath() and not launch.installedMode) then
 		-- If running in dev mode or standalone mode, put user data in the script path
@@ -458,6 +458,15 @@ function main:OnFrame()
 
 	-- BuildSchmiede DE: Update-Suche und Download-Fortschritt
 	updater:Tick()
+
+	-- BuildSchmiede DE: Testhaken fuer den automatischen Rauchtest unter Wine
+	-- (oeffnet das Zuruecksetzen-Fenster direkt, da der Baum dort nicht laedt;
+	--  nur aktiv, wenn die Umgebungsvariable BUILDSCHMIEDE_DEBUG_POPUP=reset)
+	if not self.debugPopupGezeigt and self.treeTab and self.build and self.build.spec
+		and os.getenv("BUILDSCHMIEDE_DEBUG_POPUP") == "reset" and not self.popups[1] then
+		self.debugPopupGezeigt = true
+		self.treeTab:OpenResetTreePopup()
+	end
 
 	self.viewPort = { x = 0, y = 0, width = self.screenW, height = self.screenH }
 

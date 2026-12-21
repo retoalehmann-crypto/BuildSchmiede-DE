@@ -12,6 +12,7 @@ Cancel;Abbrechen
 Delete;Löschen
 Continue;Fortfahren
 Unnamed build;Unbenannter Build
+Imported Build;Importierter Build
 
 # Seitenleiste (Reiter)
 Import/Export Build;Import/Export
@@ -488,7 +489,7 @@ This list can be updated manually or by selecting the node you want to update vi
 This slider controls the weight of the following stat:;Dieser Schieberegler legt das Gewicht des folgenden Werts fest:
 Total Minimum Weight:;Minimales Gesamtgewicht:
 Version:;Version:
-Warning: resetting your passive tree or removing all tattoos cannot be undone.\n;Achtung: Fertigkeitenbaum zurücksetzen oder alle Tattoos entfernen lässt sich nicht rückgängig machen.\n
+Warning: resetting your passive tree or removing all tattoos cannot be undone.\n;Achtung: Zurücksetzen lässt sich nicht rückgängig machen.\n
 You can click to select a row so that search begins from there.;Klicke auf eine Zeile, damit die Suche dort beginnt.
 Secondary Node Weight:;Sekundäres Knotengewicht:
 By default, this tool only searches for 4 or 10 (depending on conqueror) seeds at once to preserve sorting.\nThis option searches up to 180 or 60 seeds at once if you don't care about the sorting.;Standardmäßig sucht dieses Werkzeug wegen der Sortierung nur nach 4 oder 10 Samen gleichzeitig (je nach Eroberer).\nMit dieser Option sucht es nach bis zu 180 oder 60 Samen, wenn dir die Sortierung egal ist.

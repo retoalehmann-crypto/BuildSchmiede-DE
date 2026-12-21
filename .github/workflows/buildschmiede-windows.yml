@@ -27,7 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # volle Historie: pruefe_breiten.py vergleicht mit den Original-Schriften (Commit f257b0821)
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: LuaJIT und Lua-Module installieren
         run: |
@@ -49,6 +52,8 @@ jobs:
           python3 buildschmiede/tools/pruefe_glossar.py
           pip3 install -q pillow
           python3 buildschmiede/tools/pruefe_fonts.py
+          python3 buildschmiede/tools/pruefe_breiten.py
+          python3 buildschmiede/tools/schrift_vorschau.py --groessen 10,16,24,32 --ausgabe /tmp/schrift_vorschau.png
 
       - name: Sprachtests
         working-directory: src
@@ -63,6 +68,14 @@ jobs:
           luajit ../buildschmiede/tools/test_updater.lua < /dev/null
           luajit ../buildschmiede/tools/test_import.lua < /dev/null
           luajit ../buildschmiede/tools/test_layout.lua < /dev/null
+
+      - name: Schriftvorschau hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Schriftvorschau
+          path: /tmp/schrift_vorschau.png
+          retention-days: 30
 
   windows-paket:
     name: Windows-Zip und Installer bauen
@@ -115,8 +128,13 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update -q
-          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick xdotool
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick xdotool bc tesseract-ocr tesseract-ocr-deu
           bash buildschmiede/tools/windows_rauchtest.sh dist/BuildSchmiede-DE 120
+      - name: Reset-Fenster per Testhaken aufnehmen (Wine + Xvfb)
+        if: always()
+        run: |
+          DEBUG_POPUP=reset AUSGABE=/tmp/rauchtest_popup \
+            bash buildschmiede/tools/windows_rauchtest.sh dist/BuildSchmiede-DE 120
 
       - name: Rauchtest-Screenshot hochladen
         if: always()
@@ -124,6 +142,12 @@ jobs:
         with:
           name: BuildSchmiede-Rauchtest
           path: /tmp/rauchtest/
+      - name: Reset-Fenster-Screenshot hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BuildSchmiede-Reset-Fenster
+          path: /tmp/rauchtest_popup/
           retention-days: 30
 
       - name: Artefakt hochladen

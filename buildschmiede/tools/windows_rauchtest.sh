@@ -2,8 +2,11 @@
 # BuildSchmiede DE: Windows-Rauchtest unter Wine (x86-64-Runner).
 #
 # Startet das gebaute Windows-Paket unter Xvfb/Wine, prueft, dass der Prozess
-# laeuft, wartet auf das Ende der Baumberechnung, klickt die Haupt-Tabs durch
-# und legt Screenshots in $AUSGABE (Standard /tmp/rauchtest) ab.
+# laeuft, wartet auf das Ende des Ladebalkens ("Processing tree...", unter
+# Wine deutlich langsamer als unter Windows), klickt die Haupt-Tabs durch,
+# sucht mit tesseract (falls vorhanden) den Knopf "Tattoos" in der Baum-Leiste,
+# oeffnet das Zuruecksetzen-Fenster und legt PNG-Screenshots in $AUSGABE ab
+# (Standard /tmp/rauchtest, nur Fensterbereich bis 1440x840).
 #
 # Nutzung: buildschmiede/tools/windows_rauchtest.sh <Paketordner> [Start-Wartezeit in s]
 set -u
@@ -23,20 +26,29 @@ sleep 2
 
 shot() {
 	xwd -root -silent -out "$AUSGABE/$1.xwd" 2>/dev/null && \
-		convert "$AUSGABE/$1.xwd" "$AUSGABE/$1.png" 2>/dev/null
+		convert "$AUSGABE/$1.xwd" -crop 1440x840+0+0 +repage "$AUSGABE/$1.png" 2>/dev/null
+	rm -f "$AUSGABE/$1.xwd"
 }
 klick() {
 	if command -v xdotool > /dev/null; then
 		xdotool mousemove "$1" "$2" click 1
-		sleep 3
 	else
 		echo "Warnung: xdotool fehlt, kein Klick"
 	fi
 }
+taste() {
+	command -v xdotool > /dev/null && xdotool key "$1"
+}
+# Gruenanteil (g - r) im Ladebalken-Bereich: > 0,05 = Baum laedt noch
+gruen() {
+	convert "$AUSGABE/$1.png" -crop "$BALKEN" +repage -format "%[fx:mean.g-mean.r]" info: 2>/dev/null
+}
 
 cd "$PAKET" || exit 2
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-timeout 900 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+# DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
+DEBUG_POPUP="${DEBUG_POPUP:-}"
+timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -58,22 +70,110 @@ else
 	echo "Warnung: kein Screenshot"
 fi
 
-# Die Klicks nutzen Root-Koordinaten aus dem Xvfb-Screenshot (1920x1080, 100 %):
-# Wine-Fenster mit ANGLE liegen bei (0,0), die Hauptfenster-Knoepfe ab y=26.
-X=0; Y=0
+# Groesstes App-Fenster suchen -> Skalierung (PoB-Skalierung folgt der Fensterbreite)
+SCALE="1.000"
+if command -v xdotool > /dev/null; then
+	BW=0
+	for w in $(xdotool search --onlyvisible --class "path of building" 2>/dev/null); do
+		eval "$(xdotool getwindowgeometry --shell "$w" 2>/dev/null)"
+		if [ "${WIDTH:-0}" -gt "$BW" ]; then BW=$WIDTH; BH=$HEIGHT; fi
+	done
+	if [ "$BW" -gt 0 ]; then
+		SCALE=$(awk -v w="$BW" 'BEGIN { printf "%.3f", w / 1280 }')
+		echo "Fenster ${BW}x${BH}, Skalierung $SCALE"
+	fi
+fi
+KX() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
+KY() { awk -v v="$1" -v s="$SCALE" 'BEGIN { printf "%d", v * s }'; }
+BX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 300 * s }')
+BXX=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 890 * s }')
+BY=$(awk -v s="$SCALE" 'BEGIN { printf "%d", 742 * s }')
+BALKEN="$BX"x30+"$BXX"+"$BY"
 
-# Auf das Ende der Baumberechnung warten (max. 150 s)
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+if [ "$DEBUG_POPUP" = "reset" ]; then
+	# Testhaken-Modus: Fenster erscheint ueber dem Startfenster, Baum-Tab
+	# wird nicht geoeffnet (dort bleibt der Baum unter Wine haengen)
+	echo "Testhaken-Modus: warte auf Zuruecksetzen-Fenster"
+	for i in $(seq 1 20); do
+		sleep 10
+		shot 6_reset_popup
+		HELL2=$(convert "$AUSGABE/6_reset_popup.png" -colorspace Gray -format "%[fx:mean*100]" info: 2>/dev/null | cut -d. -f1)
+		echo "Fenster-Check $i: Helligkeit ${HELL2:-0} %"
+		# Abdunkelung durch das Popup: mittlere Helligkeit deutlich unter 30 %
+		[ "${HELL2:-100}" -lt 30 ] && break
+	done
+	taste Escape; sleep 2
+	shot 7_nach_escape
+	klick "$(KX 127)" "$(KY 88)"; sleep 4         # Tab "Fertigkeiten"
+	shot 2_fertigkeiten
+	klick "$(KX 225)" "$(KY 88)"; sleep 4         # Tab "Items"
+	shot 3_items
+	klick "$(KX 280)" "$(KY 115)"; sleep 4        # Tab "Konfiguration"
+	shot 4_konfiguration
+	cp "$AUSGABE/6_reset_popup.png" "$AUSGABE/rauchtest.png" 2>/dev/null
+	xwininfo -root -tree > "$AUSGABE/fenster.txt" 2>&1
+	kill "$XVFB" 2>/dev/null
+	pkill -f "Path of Building.exe"
+	exit $((1 - LAEUFT))
+fi
+
+# Warten, bis der Ladebalken verschwunden ist (max. 20 Minuten)
+LADUNG=0
+for i in $(seq 1 40); do
 	pgrep -f "Path of Building.exe" > /dev/null || break
-	sleep 10
+	shot ladung
+	GR=$(gruen ladung)
+	echo "Ladebalken-Check $i: g-r=${GR}"
+	LADUNG=$i
+	if [ -n "$GR" ] && awk -v g="$GR" 'BEGIN { exit !(g < 0.05) }'; then
+		echo "Baum geladen (Check $i)"
+		break
+	fi
+	sleep 30
 done
-shot 1_baum
+rm -f "$AUSGABE/ladung.png"
+sleep 3
 
-# Tabs durchklicken (Positionen laut Hauptfenster-Layout bei 100 % Skalierung)
-klick $((X + 127)) $((Y + 40)); shot 2_fertigkeiten
-klick $((X + 188)) $((Y + 40)); shot 3_items
-klick $((X + 163)) $((Y + 65)); shot 4_konfiguration
-klick $((X + 50))  $((Y + 40)); shot 5_baum_zurueck
+klick "$(KX 60)" "$(KY 88)"; sleep 4          # Tab "Baum"
+shot 1_baum
+klick "$(KX 127)" "$(KY 88)"; sleep 4         # Tab "Fertigkeiten"
+shot 2_fertigkeiten
+klick "$(KX 225)" "$(KY 88)"; sleep 4         # Tab "Items"
+shot 3_items
+klick "$(KX 280)" "$(KY 115)"; sleep 4        # Tab "Konfiguration"
+shot 4_konfiguration
+klick "$(KX 60)" "$(KY 88)"; sleep 4          # zurueck zu "Baum"
+shot 5_baum_zurueck
+
+# Knopf "Baum/Tattoos zuruecksetzen" in der Baum-Leiste per OCR finden
+TREFFER=""
+if command -v tesseract > /dev/null; then
+	for Q in 5_baum_zurueck 1_baum; do
+		convert "$AUSGABE/$Q.png" -resize 200% -colorspace Gray -normalize -threshold 55% \
+			"$AUSGABE/ocr_$Q.png" 2>/dev/null
+		for MODUS in 11 6; do
+			for SPR in deu eng; do
+				tesseract "$AUSGABE/ocr_$Q.png" "$AUSGABE/ocr_${Q}_${MODUS}_$SPR" -l $SPR --psm $MODUS tsv \
+					> /dev/null 2>&1
+			done
+		done
+	done
+	for T in "$AUSGABE"/ocr_*_*.tsv; do
+		[ -z "$TREFFER" ] || break
+		TREFFER=$(awk -F'\t' 'tolower($12) ~ /tatto|tatlo|zuruecksetzen|zurucksetzen/ {print $7" "$8" "$9" "$10; exit}' "$T" 2>/dev/null)
+	done
+fi
+if [ -n "$TREFFER" ]; then
+	set -- $TREFFER
+	MX=$(( (2 * $1 + $3) / 4 )); MY=$(( (2 * $2 + $4) / 4 ))
+	echo "Reset-Knopf bei ($MX,$MY) gefunden"
+	klick "$MX" "$MY"; sleep 3
+	shot 6_reset_popup
+	taste Escape; sleep 2
+	shot 7_nach_escape
+else
+	echo "Warnung: Reset-Knopf nicht per OCR gefunden"
+fi
 
 cp "$AUSGABE/1_baum.png" "$AUSGABE/rauchtest.png" 2>/dev/null
 xwininfo -root -tree > "$AUSGABE/fenster.txt" 2>&1
