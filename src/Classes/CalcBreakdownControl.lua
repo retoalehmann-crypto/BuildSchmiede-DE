@@ -206,14 +206,14 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 			type = "TABLE",
 			rowList = breakdown.reservations,
 			colList = { 
-				{ label = "Skill", key = "skillName" },
-				{ label = "Base", key = "base" },
-				{ label = "MCM", key = "mult" },
-				{ label = "More/less", key = "more" },
-				{ label = "Inc/red", key = "inc" },
-				{ label = "Efficiency", key = "efficiency" },
-				{ label = "Efficiency More/less", key = "efficiencyMore" },
-				{ label = "Reservation", key = "total" },
+				{ label = L("Skill"), key = "skillName" },
+				{ label = L("Base"), key = "base" },
+				{ label = L("MCM"), key = "mult" },
+				{ label = L("More/less"), key = "more" },
+				{ label = L("Inc/red"), key = "inc" },
+				{ label = L("Efficiency"), key = "efficiency" },
+				{ label = L("Efficiency More/less"), key = "efficiencyMore" },
+				{ label = L("Reservation"), key = "total" },
 			}
 		}
 		t_insert(self.sectionList, section)
@@ -224,14 +224,14 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 			type = "TABLE",
 			rowList = breakdown.damageTypes,
 			colList = { 
-				{ label = "From", key = "source", right = true },
-				{ label = "Base", key = "base" },
-				{ label = "Inc/red", key = "inc" },
-				{ label = "More/less", key = "more" },
-				{ label = "Converted Damage", key = "convSrc" },
-				{ label = "Total", key = "total" },
-				{ label = "Conversion", key = "convDst" },
-				{ label = "Gain", key = "gainDst" },
+				{ label = L("From"), key = "source", right = true },
+				{ label = L("Base"), key = "base" },
+				{ label = L("Inc/red"), key = "inc" },
+				{ label = L("More/less"), key = "more" },
+				{ label = L("Converted Damage"), key = "convSrc" },
+				{ label = L("Total"), key = "total" },
+				{ label = L("Conversion"), key = "convDst" },
+				{ label = L("Gain"), key = "gainDst" },
 			}
 		}
 		t_insert(self.sectionList, section)
@@ -244,9 +244,9 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 		if (sectionData.gearOnly) then
 			-- Only show basic table for gear and base ES/Armour/Evasion value
 			colList = {
-				{ label = "Value", key = "base", right = true },
-				{ label = "Source", key = "source" },
-				{ label = "Name", key = "sourceLabel" },
+				{ label = L("Value"), key = "base", right = true },
+				{ label = L("Source"), key = "source" },
+				{ label = L("Name"), key = "sourceLabel" },
 			}
 
 			rowList = {}
@@ -257,12 +257,12 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 			end
 		else
 			colList = {
-				{ label = "Base", key = "base", right = true },
-				{ label = "Inc/red", key = "inc" },
-				{ label = "More/less", key = "more" },
-				{ label = "Total", key = "total", right = true },
-				{ label = "Source", key = "source" },
-				{ label = "Name", key = "sourceLabel" },
+				{ label = L("Base"), key = "base", right = true },
+				{ label = L("Inc/red"), key = "inc" },
+				{ label = L("More/less"), key = "more" },
+				{ label = L("Total"), key = "total", right = true },
+				{ label = L("Source"), key = "source" },
+				{ label = L("Name"), key = "sourceLabel" },
 			}
 
 			rowList = breakdown.slots
@@ -328,12 +328,12 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 		label = sectionData.label,
 		rowList = rowList,
 		colList = { 
-			{ label = "Value", key = "displayValue" },
-			{ label = "Stat", key = "name" },
-			{ label = "Skill types", key = "flags" },
-			{ label = "Notes", key = "tags" },
-			{ label = "Source", key = "source" },
-			{ label = "Source Name", key = "sourceName" },
+			{ label = L("Value"), key = "displayValue" },
+			{ label = L("Stat"), key = "name" },
+			{ label = L("Skill types"), key = "flags" },
+			{ label = L("Notes"), key = "tags" },
+			{ label = L("Source"), key = "source" },
+			{ label = L("Source Name"), key = "sourceName" },
 		},
 	}
 	t_insert(self.sectionList, section)

@@ -158,9 +158,9 @@ function main:Init()
 
 	self.colList = { }
 
-	self.controls.shownLeagueLabel = new("LabelControl"):LabelControl(nil, {10, 10, 100, 16}, "^7Data from:")
+	self.controls.shownLeagueLabel = new("LabelControl"):LabelControl(nil, {10, 10, 100, 16}, L("^7Data from:"))
 	self.controls.leagueLabel = new("LabelControl"):LabelControl({"LEFT", self.controls.shownLeagueLabel, "RIGHT"}, {10, 0, 100, 16}, function() return "^7" .. (self.leagueLabel or "Unknown") end)
-	self.controls.addSource = new("ButtonControl"):ButtonControl(nil, {10, 30, 100, 18}, "Edit Sources...", function()
+	self.controls.addSource = new("ButtonControl"):ButtonControl(nil, {10, 30, 100, 18}, L("Edit Sources..."), function()
 		self:OpenPathPopup()
 	end)
 
@@ -173,11 +173,11 @@ function main:Init()
 		self.controls.datSource:SelByValue(self.datSource.label, "label")
 	end
 
-	self.controls.scripts = new("ButtonControl"):ButtonControl(nil, {160, 30, 100, 18}, "Scripts >>", function()
+	self.controls.scripts = new("ButtonControl"):ButtonControl(nil, {160, 30, 100, 18}, L("Scripts >>"), function()
 		self:SetCurrentDat()
 	end)
 	
-	self.controls.scriptAll = new("ButtonControl"):ButtonControl(nil, {270, 10, 140, 18}, "Run All", function()
+	self.controls.scriptAll = new("ButtonControl"):ButtonControl(nil, {270, 10, 140, 18}, L("Run All"), function()
 		do -- run stat desc first
 			local errMsg = PLoadModule("Scripts/".."statdesc"..".lua")
 			if errMsg then
@@ -195,7 +195,7 @@ function main:Init()
 		end
 	}
 
-	self.controls.clearOutput = new("ButtonControl"):ButtonControl(nil, {1230, 10, 100, 18}, "Clear", function()
+	self.controls.clearOutput = new("ButtonControl"):ButtonControl(nil, {1230, 10, 100, 18}, L("Clear"), function()
 		wipeTable(self.scriptOutput)
 	end) {
 		shown = function()
@@ -205,10 +205,10 @@ function main:Init()
 			return #self.scriptOutput > 0
 		end
 	}
-	self.controls.clearAutoClearOutput = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.clearOutput, "BOTTOMLEFT" }, { 120, 10, 20, 20 }, "Auto Clear Output:", function(state)
+	self.controls.clearAutoClearOutput = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.clearOutput, "BOTTOMLEFT" }, { 120, 10, 20, 20 }, L("Auto Clear Output:"), function(state)
 		self.clearAutoClearOutput = state
 	end, nil, false)
-	self.controls.helpText = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.clearOutput,"BOTTOMLEFT"}, {0, 42, 100, 16}, "Press Ctrl+F5 to re-export\ndata from the game")
+	self.controls.helpText = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.clearOutput,"BOTTOMLEFT"}, {0, 42, 100, 16}, L("Press Ctrl+F5 to re-export\ndata from the game"))
 
 	self.controls.scriptList = new("ScriptListControl"):ScriptListControl(nil, {270, 35, 140, 400}) {
 		shown = function()
@@ -221,7 +221,7 @@ function main:Init()
 		end
 	}
 
-	self.controls.copyScriptOutput = new("ButtonControl"):ButtonControl({"TOPRIGHT", self.controls.scriptOutput, "BOTTOMRIGHT"},{0, 4, 80, 20},"Copy",function()
+	self.controls.copyScriptOutput = new("ButtonControl"):ButtonControl({"TOPRIGHT", self.controls.scriptOutput, "BOTTOMRIGHT"},{0, 4, 80, 20},L("Copy"),function()
 		local lines = {}
 		local textList = self.controls.scriptOutput.list or {}  -- grab the actual list
 		for _, entry in ipairs(textList) do
@@ -268,7 +268,7 @@ function main:Init()
 		end,
 		tooltipFunc = function(tooltip)
 			tooltip:Clear()
-			tooltip:AddLine(16, "^7Field name in the dat file")
+			tooltip:AddLine(16, L("^7Field name in the dat file"))
 		end
 	}
 
@@ -278,7 +278,7 @@ function main:Init()
 		self:UpdateCol()
 	end, "^7Field type in the dat file")
 
-	self.controls.colIsList = new("CheckBoxControl"):CheckBoxControl({"TOPLEFT",self.controls.colType,"BOTTOMLEFT"}, {30, 4, 18}, "List:", function(state)
+	self.controls.colIsList = new("CheckBoxControl"):CheckBoxControl({"TOPLEFT",self.controls.colType,"BOTTOMLEFT"}, {30, 4, 18}, L("List:"), function(state)
 		self.curSpecCol.list = state
 		self.curDatFile:OnSpecChanged()
 		self.controls.rowList:BuildColumns()
@@ -290,7 +290,7 @@ function main:Init()
 	end) {
 		tooltipFunc = function(tooltip)
 			tooltip:Clear()
-			tooltip:AddLine(16, "^7Reference to another dat file")
+			tooltip:AddLine(16, L("^7Reference to another dat file"))
 		end
 	}
 
@@ -301,7 +301,7 @@ function main:Init()
 		numberInc = 10, 
 		tooltipFunc = function(tooltip)
 			tooltip:Clear()
-			tooltip:AddLine(16, "^7Column width in the grid")
+			tooltip:AddLine(16, L("^7Column width in the grid"))
 		end
 	}
 
@@ -312,7 +312,7 @@ function main:Init()
 		numberInc = 1,
 		tooltipFunc = function(tooltip)
 			tooltip:Clear()
-			tooltip:AddLine(16, "^7Base value for enum types")
+			tooltip:AddLine(16, L("^7Base value for enum types"))
 		end
 	}
 
@@ -337,7 +337,7 @@ function main:Init()
 	}
 	self.controls.filter.tooltipText = "Takes a Lua expression that returns true or false for a row.\nE.g. `Id:match(\"test\")` or for a key column, `Col and Col.Id:match(\"test\")`"
 	self.controls.filterError = new("LabelControl"):LabelControl({"LEFT",self.controls.filter,"RIGHT"}, {4, 2, 0, 14}, "")
-	self.controls.showRaw = new("LabelControl"):LabelControl({"LEFT",self.controls.filter,"RIGHT"}, {600, 2, 0, 14}, "^7Hold ALT to show raw data.")
+	self.controls.showRaw = new("LabelControl"):LabelControl({"LEFT",self.controls.filter,"RIGHT"}, {600, 2, 0, 14}, L("^7Hold ALT to show raw data."))
 
 	self.controls.rowList = new("RowListControl"):RowListControl(nil, {270, 0, 0, 0}) {
 		y = function()
@@ -354,7 +354,7 @@ function main:Init()
 		end
 	}
 
-	self.controls.addCol = new("ButtonControl"):ButtonControl({"LEFT",self.controls.specEditToggle,"RIGHT"}, {10, 0, 80, 18}, "Add", function()
+	self.controls.addCol = new("ButtonControl"):ButtonControl({"LEFT",self.controls.specEditToggle,"RIGHT"}, {10, 0, 80, 18}, L("Add"), function()
 		self:AddSpecCol()
 	end) {
 		shown = function()
@@ -395,9 +395,9 @@ function main:LoadDatSource(value)
 end
 
 function main:OpenPathPopup()
-	main:OpenPopup(370, 290, "Manage GGPK versions", {
+	main:OpenPopup(370, 290, L("Manage GGPK versions"), {
 		new("GGPKSourceListControl"):GGPKSourceListControl(nil, {0, 50, 350, 200}, self),
-		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, "Done", function()
+		new("ButtonControl"):ButtonControl(nil, {0, 260, 90, 20}, L("Done"), function()
 			main:ClosePopup()
 		end),
 	})
@@ -701,7 +701,7 @@ function main:MoveFolder(name, srcPath, dstPath)
 	-- Create destination folder
 	local res, msg = MakeDir(dstPath..name)
 	if not res then
-		self:OpenMessagePopup("Error", "Couldn't move '"..name.."' to '"..dstPath.."' : "..msg)
+		self:OpenMessagePopup(L("Error"), "Couldn't move '"..name.."' to '"..dstPath.."' : "..msg)
 		return
 	end
 
@@ -722,7 +722,7 @@ function main:MoveFolder(name, srcPath, dstPath)
 		local dstName = dstPath..name.."/"..fileName
 		local res, msg = os.rename(srcName, dstName)
 		if not res then
-			self:OpenMessagePopup("Error", "Couldn't move '"..srcName.."' to '"..dstName.."': "..msg)
+			self:OpenMessagePopup(L("Error"), "Couldn't move '"..srcName.."' to '"..dstName.."': "..msg)
 			return
 		end
 		if not handle:NextFile() then
@@ -733,7 +733,7 @@ function main:MoveFolder(name, srcPath, dstPath)
 	-- Remove source folder
 	local res, msg = RemoveDir(srcPath..name)
 	if not res then
-		self:OpenMessagePopup("Error", "Couldn't delete '"..dstPath..name.."' : "..msg)
+		self:OpenMessagePopup(L("Error"), "Couldn't delete '"..dstPath..name.."' : "..msg)
 		return
 	end
 end
@@ -742,7 +742,7 @@ function main:CopyFolder(srcName, dstName)
 	-- Create destination folder
 	local res, msg = MakeDir(dstName)
 	if not res then
-		self:OpenMessagePopup("Error", "Couldn't copy '"..srcName.."' to '"..dstName.."' : "..msg)
+		self:OpenMessagePopup(L("Error"), "Couldn't copy '"..srcName.."' to '"..dstName.."' : "..msg)
 		return
 	end
 
@@ -764,7 +764,7 @@ function main:CopyFolder(srcName, dstName)
 		local dstName = dstName.."/"..fileName
 		local res, msg = copyFile(srcName, dstName)
 		if not res then
-			self:OpenMessagePopup("Error", "Couldn't copy '"..srcName.."' to '"..dstName.."': "..msg)
+			self:OpenMessagePopup(L("Error"), "Couldn't copy '"..srcName.."' to '"..dstName.."': "..msg)
 			return
 		end
 		if not handle:NextFile() then
@@ -790,7 +790,7 @@ function main:OpenMessagePopup(title, msg)
 		t_insert(controls, new("LabelControl"):LabelControl(nil, {0, 20 + numMsgLines * 16, 0, 16}, line))
 		numMsgLines = numMsgLines + 1
 	end
-	controls.close = new("ButtonControl"):ButtonControl(nil, {0, 40 + numMsgLines * 16, 80, 20}, "Ok", function()
+	controls.close = new("ButtonControl"):ButtonControl(nil, {0, 40 + numMsgLines * 16, 80, 20}, L("Ok"), function()
 		main:ClosePopup()
 	end)
 	return self:OpenPopup(m_max(DrawStringWidth(16, "VAR", msg) + 30, 190), 70 + numMsgLines * 16, title, controls, "close")
@@ -808,7 +808,7 @@ function main:OpenConfirmPopup(title, msg, confirmLabel, onConfirm)
 		main:ClosePopup()
 		onConfirm()
 	end)
-	t_insert(controls, new("ButtonControl"):ButtonControl(nil, {5 + m_ceil(confirmWidth/2), 40 + numMsgLines * 16, confirmWidth, 20}, "Cancel", function()
+	t_insert(controls, new("ButtonControl"):ButtonControl(nil, {5 + m_ceil(confirmWidth/2), 40 + numMsgLines * 16, confirmWidth, 20}, L("Cancel"), function()
 		main:ClosePopup()
 	end))
 	return self:OpenPopup(m_max(DrawStringWidth(16, "VAR", msg) + 30, 190), 70 + numMsgLines * 16, title, controls, "confirm")
@@ -816,15 +816,15 @@ end
 
 function main:OpenNewFolderPopup(path, onClose)
 	local controls = { }
-	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, "^7Enter folder name:")
+	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, L("^7Enter folder name:"))
 	controls.edit = new("EditControl"):EditControl(nil, {0, 40, 350, 20}, nil, nil, "\\/:%*%?\"<>|%c", 100, function(buf)
 		controls.create.enabled = buf:match("%S")
 	end)
-	controls.create = new("ButtonControl"):ButtonControl(nil, {-45, 70, 80, 20}, "Create", function()
+	controls.create = new("ButtonControl"):ButtonControl(nil, {-45, 70, 80, 20}, L("Create"), function()
 		local newFolderName = controls.edit.buf
 		local res, msg = MakeDir(path..newFolderName)
 		if not res then
-			main:OpenMessagePopup("Error", "Couldn't create '"..newFolderName.."': "..msg)
+			main:OpenMessagePopup(L("Error"), "Couldn't create '"..newFolderName.."': "..msg)
 			return
 		end
 		if onClose then
@@ -833,13 +833,13 @@ function main:OpenNewFolderPopup(path, onClose)
 		main:ClosePopup()
 	end)
 	controls.create.enabled = false
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, {45, 70, 80, 20}, L("Cancel"), function()
 		if onClose then
 			onClose()
 		end
 		main:ClosePopup()
 	end)
-	main:OpenPopup(370, 100, "New Folder", controls, "create", "edit", "cancel")	
+	main:OpenPopup(370, 100, L("New Folder"), controls, "create", "edit", "cancel")	
 end
 
 do

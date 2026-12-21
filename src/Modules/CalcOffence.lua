@@ -278,12 +278,12 @@ local function setMoltenStrikeTertiaryRadiusBreakdown(breakdown, deadzoneRadius,
 		t_insert(breakdownRadius, s_format("^8Previous Proj. Speed breakpoint: %d%% increased or %d%% more", findBreakpoint(-1, 3), findBreakpoint(-1, 4)))
 	end
 	-- This is the input variable table.
-	breakdownRadius.label = "Inputs"
+	breakdownRadius.label = L("Inputs")
 	breakdownRadius.rowList = { }
 	breakdownRadius.colList = {
-		{ label = "Variable", key = "name" },
-		{ label = "Value", key = "value"},
-		{ label = "Description", key = "description" }
+		{ label = L("Variable"), key = "name" },
+		{ label = L("Value"), key = "value"},
+		{ label = L("Description"), key = "description" }
 	}
 	t_insert(breakdownRadius.rowList, { name = "r", value = s_format("%d", deadzoneRadius), description = "fixed deadzone radius" })
 	t_insert(breakdownRadius.rowList, { name = "R", value = s_format("%d", baseRadius), description = "base outer radius" })
@@ -972,7 +972,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown then
 			breakdown.SealGainTime = { }
 			breakdown.multiChain(breakdown.SealGainTime, {
-				label = "Gain frequency:",
+				label = L("Gain frequency:"),
 				base = { "%.2fs ^8(base gain frequency)", skillModList:Sum("BASE", skillCfg, "SealGainFrequency") },
 				{ "%.2f ^8(increased/reduced gain frequency)", 1 + skillModList:Sum("INC", skillCfg, "SealGainFrequency") / 100 },
 				{ "%.2f ^8(action speed modifier)",  output.ActionSpeedMod },
@@ -1279,7 +1279,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown then
 			breakdown.TrapThrowingSpeed = { }
 			breakdown.multiChain(breakdown.TrapThrowingSpeed, {
-				label = "Throwing rate:",
+				label = L("Throwing rate:"),
 				base = { "%.2f ^8(base throwing rate)", baseSpeed },
 				{ "%.2f ^8(increased/reduced throwing speed)", 1 + skillModList:Sum("INC", skillCfg, "TrapThrowingSpeed") / 100 },
 				{ "%.2f ^8(more/less throwing speed)", skillModList:More(skillCfg, "TrapThrowingSpeed") },
@@ -1290,7 +1290,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown and timeMod > 0 then
 			breakdown.TrapThrowingTime = { }
 			breakdown.multiChain(breakdown.TrapThrowingTime, {
-				label = "Throwing time:",
+				label = L("Throwing time:"),
 				base = { "%.2f ^8(base throwing time)", 1 / (output.TrapThrowingSpeed * timeMod) },
 				{ "%.2f ^8(total modifier)", timeMod },
 				total = s_format("= %.2f ^8seconds per throw", output.TrapThrowingTime),
@@ -1380,7 +1380,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown then
 			breakdown.MineLayingTime = { }
 			breakdown.multiChain(breakdown.MineLayingTime, {
-				label = "Throwing rate:",
+				label = L("Throwing rate:"),
 				base = { "%.2f ^8(base throwing rate)", baseSpeed },
 				{ "%.2f ^8(increased/reduced throwing speed)", 1 + skillModList:Sum("INC", skillCfg, "MineLayingSpeed") / 100 },
 				{ "%.2f ^8(more/less throwing speed)", skillModList:More(skillCfg, "MineLayingSpeed") },
@@ -1392,7 +1392,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown and timeMod > 0 then
 			breakdown.MineThrowingTime = { }
 			breakdown.multiChain(breakdown.MineThrowingTime, {
-			label = "Throwing time:",
+			label = L("Throwing time:"),
 				base = { "%.2f ^8(base throwing time)", 1 / (output.MineLayingSpeed * timeMod) },
 				{ "%.2f ^8(total modifier)", timeMod },
 				total = s_format("= %.2f ^8seconds per throw", output.MineLayingTime),
@@ -1429,7 +1429,7 @@ function calcs.offence(env, actor, activeSkill)
 		if breakdown then
 			breakdown.TotemPlacementTime = { }
 			breakdown.multiChain(breakdown.TotemPlacementTime, {
-				label = "Placement speed:",
+				label = L("Placement speed:"),
 				base = { "%.2f ^8(base placement speed)", baseSpeed },
 				{ "%.2f ^8(increased/reduced placement speed)", 1 + skillModList:Sum("INC", skillCfg, "TotemPlacementSpeed") / 100 },
 				{ "%.2f ^8(more/less placement speed)", skillModList:More(skillCfg, "TotemPlacementSpeed") },
@@ -2038,7 +2038,7 @@ function calcs.offence(env, actor, activeSkill)
 				source.CritChance = critOverride
 			end
 			t_insert(passList, {
-				label = "Main Hand",
+				label = L("Main Hand"),
 				source = source,
 				cfg = activeSkill.weapon1Cfg,
 				output = output.MainHand,
@@ -2073,7 +2073,7 @@ function calcs.offence(env, actor, activeSkill)
 				source.AttackRate = 1000 / skillData.attackTime
 			end
 			t_insert(passList, {
-				label = "Off Hand",
+				label = L("Off Hand"),
 				source = source,
 				cfg = activeSkill.weapon2Cfg,
 				output = output.OffHand,
@@ -2082,7 +2082,7 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	else
 		t_insert(passList, {
-			label = "Skill",
+			label = L("Skill"),
 			source = skillData,
 			cfg = skillCfg,
 			output = output,
@@ -2234,7 +2234,7 @@ function calcs.offence(env, actor, activeSkill)
 			if output.Accuracy ~= accuracyVsEnemy then
 				t_insert(breakdown.Accuracy, s_format(""))
 				breakdown.multiChain(breakdown.Accuracy, {
-					label = "Effective Accuracy vs Enemy",
+					label = L("Effective Accuracy vs Enemy"),
 					base = { "%g ^8(base)", baseVsEnemy },
 					{ "%.2f ^8(increased/reduced)", 1 + incVsEnemy / 100 },
 					{ "%.2f ^8(more/less)", moreVsEnemy },
@@ -2371,7 +2371,7 @@ function calcs.offence(env, actor, activeSkill)
 					storedSustainedTraumaBreakdown = { }
 					if incAttackSpeedPerTrauma == 0 then
 						breakdown.multiChain(storedSustainedTraumaBreakdown, {
-							label = "Trauma",
+							label = L("Trauma"),
 							base = { "%.2f ^8(attack speed)", attackSpeedBeforeInc * (1 + inc/100) },
 							{ "%.2f ^8(trauma per attack)", traumaPerAttack },
 							{ "%.2f ^8(chance to hit)", (output.HitChance / 100) },
@@ -2383,7 +2383,7 @@ function calcs.offence(env, actor, activeSkill)
 						end
 					else
 						breakdown.multiChain(storedSustainedTraumaBreakdown, {
-							label = "Attack Speed before increased Attack Speed",
+							label = L("Attack Speed before increased Attack Speed"),
 							base = { "%.2f ^8(base)", 1 / baseTime },
 							{ "%.2f ^8(more/less)", more },
 							{ "%.2f ^8(action speed modifier)", globalOutput.ActionSpeedMod },
@@ -2391,7 +2391,7 @@ function calcs.offence(env, actor, activeSkill)
 						})
 						t_insert(storedSustainedTraumaBreakdown, "")
 						breakdown.multiChain(storedSustainedTraumaBreakdown, {
-							label = "Trauma per second before increased Attack Speed",
+							label = L("Trauma per second before increased Attack Speed"),
 							base = { "%.2f ^8(base)", attackSpeedBeforeInc },
 							{ "%.2f ^8(trauma per attack)", traumaPerAttack },
 							{ "%.2f ^8(chance to hit)", (output.HitChance / 100) },
@@ -5506,11 +5506,11 @@ function calcs.offence(env, actor, activeSkill)
 						if desired > 0 and not isValueInArray(val.effList, desired) and current == 0 then
 							t_insert(val.effList, desired)
 						end
-						breakdown[ailment.."DPS"].label = "Resulting ailment effect"..((current > 0 and val.ramping) and s_format(" ^8(with a ^7%s%% ^8%s on the enemy)^7", current, ailment) or "")
+						breakdown[ailment.."DPS"].label = L("Resulting ailment effect")..((current > 0 and val.ramping) and s_format(" ^8(with a ^7%s%% ^8%s on the enemy)^7", current, ailment) or "")
 						breakdown[ailment.."DPS"].footer = s_format("^8(ailment threshold is about equal to life, except on bosses that have specific ailment thresholds)\n(the above table shows that when the enemy has X ailment threshold, you ^8%s for Y)", ailment:lower())
 						breakdown[ailment.."DPS"].rowList = { }
 						breakdown[ailment.."DPS"].colList = {
-							{ label = "Ailment Threshold", key = "thresh" },
+							{ label = L("Ailment Threshold"), key = "thresh" },
 							{ label = ailment.." Effect", key = "effect" },
 						}
 						table.sort(val.effList)

@@ -2047,10 +2047,10 @@ function calcs.perform(env, skipEHP)
 		breakdown.LifeReserved = { reservations = { } }
 		breakdown.ManaReserved = { reservations = { } }
 		breakdown.LifeReservationEfficiency = { rowList = { }, colList = {
-				{ label = "Skill", key = "skillName" },
-				{ label = "Inc/red", key = "inc" },
-				{ label = "More/less", key = "more" },
-				{ label = "Efficiency", key = "total" },
+				{ label = L("Skill"), key = "skillName" },
+				{ label = L("Inc/red"), key = "inc" },
+				{ label = L("More/less"), key = "more" },
+				{ label = L("Efficiency"), key = "total" },
 			} }
 		breakdown.ManaReservationEfficiency = copyTable(breakdown.LifeReservationEfficiency)
 	end
@@ -2201,8 +2201,8 @@ function calcs.perform(env, skipEHP)
 					rowList = { },
 					colList = {
 						{ label = attr, key = "req" },
-						{ label = "Source", key = "source" },
-						{ label = "Source Name", key = "sourceName" },
+						{ label = L("Source"), key = "source" },
+						{ label = L("Source Name"), key = "sourceName" },
 					}
 				}
 			end

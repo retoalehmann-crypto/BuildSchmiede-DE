@@ -81,3 +81,7 @@ Zorath
 Pact of Ghorr:
 Deutsch
 English
+Maxroll
+pobb.in
+PoeNinja
+Poe Ninja

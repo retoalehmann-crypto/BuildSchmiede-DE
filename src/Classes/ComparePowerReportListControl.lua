@@ -16,11 +16,11 @@ function ComparePowerReportListClass:ComparePowerReportListControl(anchor, rect)
 	local width = rect[3]
 	self.impactColumn = { width = width * 0.22, label = "", sortable = true }
 	self.colList = {
-		{ width = width * 0.10, label = "Category", sortable = true },
-		{ width = width * 0.44, label = "Name" },
+		{ width = width * 0.10, label = L("Category"), sortable = true },
+		{ width = width * 0.44, label = L("Name") },
 		self.impactColumn,
-		{ width = width * 0.06, label = "Points", sortable = true },
-		{ width = width * 0.14, label = "Per Point", sortable = true },
+		{ width = width * 0.06, label = L("Points"), sortable = true },
+		{ width = width * 0.14, label = L("Per Point"), sortable = true },
 	}
 	self.colLabels = true
 	self.showRowSeparators = true

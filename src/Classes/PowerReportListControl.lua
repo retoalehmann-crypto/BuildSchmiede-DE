@@ -17,18 +17,18 @@ function PowerReportListClass:PowerReportListControl(anchor, rect, nodeSelectCal
 	local width = rect[3]
 	self.powerColumn = { width = width * 0.16, label = "", sortable = true }
 	self.colList = {
-		{ width = width * 0.15, label = "Type", sortable = true },
-		{ width = width * 0.45, label = "Node Name" },
+		{ width = width * 0.15, label = L("Type"), sortable = true },
+		{ width = width * 0.45, label = L("Node Name") },
 		self.powerColumn,
-		{ width = width * 0.05, label = "Points", sortable = true },
-		{ width = width * 0.16, label = "Per Point", sortable = true },
+		{ width = width * 0.05, label = L("Points"), sortable = true },
+		{ width = width * 0.16, label = L("Per Point"), sortable = true },
 	}
 	self.colLabels = true
 	self.nodeSelectCallback = nodeSelectCallback
 	self.showClusters = false
 	self.showMasteries = true
 	self.allocated = false
-	self.label = "Building Tree..."
+	self.label = L("Building Tree...")
 	
 	self.controls.filterSelect = new("DropDownControl"):DropDownControl({"BOTTOMRIGHT", self, "TOPRIGHT"}, {0, -2, 200, 20},
 		{ "Show Unallocated", "Show Unallocated & Clusters", "Show Allocated" },
@@ -38,7 +38,7 @@ function PowerReportListClass:PowerReportListControl(anchor, rect, nodeSelectCal
 			self:ReList()
 			self:ReSort(3) -- Sort by power
 		end)
-	self.controls.masteryCheck = new("CheckBoxControl"):CheckBoxControl({"RIGHT", self.controls.filterSelect, "LEFT"}, {-120, 0, 18}, "Show Masteries:", function(state)
+	self.controls.masteryCheck = new("CheckBoxControl"):CheckBoxControl({"RIGHT", self.controls.filterSelect, "LEFT"}, {-120, 0, 18}, L("Show Masteries:"), function(state)
 		self.showMasteries = state
 		self:ReList()
 		self:ReSort(3) -- Sort by power
