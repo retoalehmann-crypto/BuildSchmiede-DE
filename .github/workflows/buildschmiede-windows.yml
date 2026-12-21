@@ -115,8 +115,8 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update -q
-          sudo apt-get install -y -q wine64 xvfb x11-apps imagemagick
-          bash buildschmiede/tools/windows_rauchtest.sh dist/BuildSchmiede-DE 90
+          sudo apt-get install -y -q wine64 xvfb x11-apps x11-utils imagemagick xdotool
+          bash buildschmiede/tools/windows_rauchtest.sh dist/BuildSchmiede-DE 120
 
       - name: Rauchtest-Screenshot hochladen
         if: always()
