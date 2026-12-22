@@ -491,6 +491,9 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 				if (isOverlay and actor and self.calcsTab:CheckFlag(rowData)) or (not isOverlay and rowData.enabled) then
 					rows = rows + 1
 						if not isOverlay then
+							-- BuildSchmiede DE: Zeile auf die Boxbreite begrenzen,
+							-- damit laengere Labels/Werte nicht in Nachbarboxen laufen
+							SetViewport(drawX, lineY + 2, drawWidth, 18)
 							local textColor = rowData.color or "^7"
 							if rowData.label then
 								SetDrawColor(rowData.bgCol or "^0")
@@ -503,6 +506,9 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 								local labelSize = 16
 								if DrawStringWidth(16, "VAR", labelText) > 126 then
 									labelSize = 14
+									if type(KuerzeAufBreite) == "function" then
+										labelText = KuerzeAufBreite(labelText, 126, 14)
+									end
 								end
 								DrawString(drawX + 132, lineY + 2 + (16 - labelSize) / 2, "RIGHT_X", labelSize, "VAR", labelText)
 							end
@@ -542,11 +548,12 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 								local textSize = rowData.textSize or 14
 								SetViewport(cellX + 3, isOverlay and lineY + 2 or cellY, cellW - 4, 18)
 								DrawString(1, 9 - textSize / 2, "LEFT", textSize, "VAR", "^7"..formatCalcStr(colData.format, actor, colData))
-								SetViewport()
+								SetViewport(drawX, lineY + 2, drawWidth, 18)
 							end
 						end
 					end
-					lineY = lineY + 18
+						SetViewport()
+						lineY = lineY + 18
 				end
 			end
 			if rows > 0 then

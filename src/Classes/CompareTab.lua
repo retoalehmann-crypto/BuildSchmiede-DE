@@ -244,12 +244,13 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Import button (opens import popup)
-	self.controls.importBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.compareBuildSelect, "RIGHT"}, {8, 0, 100, 20}, L("Import..."), function()
+	-- BuildSchmiede DE: Breiten aus der Textlaenge (deutsche Texte sind laenger)
+	self.controls.importBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.compareBuildSelect, "RIGHT"}, {8, 0, m_max(100, DrawStringWidth(16, "VAR", L("Import...")) + 20), 20}, L("Import..."), function()
 		self:OpenImportPopup()
 	end)
 
 	-- Re-import current build button
-	self.controls.reimportBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.importBtn, "RIGHT"}, {4, 0, 140, 20}, L("Re-import Current"), function()
+	self.controls.reimportBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.importBtn, "RIGHT"}, {4, 0, m_max(140, DrawStringWidth(16, "VAR", L("Re-import Current")) + 20), 20}, L("Re-import Current"), function()
 		self:ReimportPrimary()
 	end)
 	self.controls.reimportBtn.tooltipFunc = function(tooltip)
@@ -278,7 +279,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Remove comparison build button
-	self.controls.removeBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.reimportBtn, "RIGHT"}, {4, 0, 70, 20}, L("Remove"), function()
+	self.controls.removeBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.reimportBtn, "RIGHT"}, {4, 0, m_max(70, DrawStringWidth(16, "VAR", L("Remove")) + 20), 20}, L("Remove"), function()
 		if self.activeCompareIndex > 0 and self.activeCompareIndex <= #self.compareEntries then
 			self:RemoveBuild(self.activeCompareIndex)
 		end
@@ -1665,6 +1666,15 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 
 	self.controls.compareBuildLabel.x = function()
 		return 0
+	end
+
+	-- BuildSchmiede DE: erste Zeile (Vergleichen mit / Importieren / Erneut
+	-- importieren / Entfernen) darf die Fensterbreite nicht ueberschreiten
+	do
+		local labelBreite = type(self.controls.compareBuildLabel.width) == "function" and self.controls.compareBuildLabel.width() or 0
+		local fest = labelBreite + 4 + 8 + self.controls.importBtn.width + 4
+			+ self.controls.reimportBtn.width + 4 + self.controls.removeBtn.width + 12
+		self.controls.compareBuildSelect.width = m_max(120, m_min(250, viewPort.width - fest))
 	end
 
 	local contentVP = {

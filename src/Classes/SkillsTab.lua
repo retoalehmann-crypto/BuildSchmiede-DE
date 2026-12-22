@@ -94,7 +94,8 @@ function SkillsTabClass:SkillsTab(build)
 	self.defaultGemQuality = main.defaultGemQuality
 
 	-- Set selector
-	self.controls.setSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", self, "TOPLEFT" }, { 76, 8, 210, 20 }, nil, function(index, value)
+	-- BuildSchmiede DE: x folgt der Labelbreite ("Fertigkeits-Set:" ist laenger als "Skill set:")
+	self.controls.setSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", self, "TOPLEFT" }, { DrawStringWidth(16, "VAR", L("^7Skill set:")) + 10, 8, 210, 20 }, nil, function(index, value)
 		self:SetActiveSkillSet(self.skillSetOrderList[index])
 		self:AddUndoState()
 	end)
@@ -103,7 +104,7 @@ function SkillsTabClass:SkillsTab(build)
 		return #self.skillSetOrderList > 1
 	end
 	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, L("^7Skill set:"))
-	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, L("Manage..."), function()
+	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, m_max(90, DrawStringWidth(16, "VAR", L("Manage...")) + 20), 20 }, L("Manage..."), function()
 		self:OpenSkillSetManagePopup()
 	end)
 

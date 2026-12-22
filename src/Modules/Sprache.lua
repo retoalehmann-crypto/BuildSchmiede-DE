@@ -190,4 +190,40 @@ end
 
 sprache:initialisieren()
 
+-- BuildSchmiede DE: kuerzt einen Text auf eine maximale Pixelbreite (mit "...").
+-- Deutsche Texte sind oft laenger als das englische Layout vorsieht; an Stellen
+-- ohne Platz-Management laufen sie sonst in Werte oder Nachbarboxen.
+-- Optional wird vorher eine kleinere Schrift probiert (kleinste zuerst versuchen:
+-- groesse, kleinsteGroesse). Messung ueber DrawStringWidth der geladenen Schrift.
+function KuerzeAufBreite(text, maxBreite, groesse, kleinsteGroesse)
+	if type(text) ~= "string" or not maxBreite or maxBreite <= 0 then
+		return text
+	end
+	groesse = groesse or 16
+	if type(DrawStringWidth) ~= "function" then
+		return text
+	end
+	local kleinste = kleinsteGroesse or groesse
+	for groesse2 = groesse, kleinste, -2 do
+		if DrawStringWidth(groesse2, "VAR", text) <= maxBreite then
+			return text
+		end
+	end
+	-- Kuerzen bei der kleinsten Schrift (Binaersuche)
+	local punkt = "..."
+	if DrawStringWidth(kleinste, "VAR", punkt) >= maxBreite then
+		return ""
+	end
+	local lo, hi = 0, #text
+	while lo < hi do
+		local mitte = math.floor((lo + hi + 1) / 2)
+		if DrawStringWidth(kleinste, "VAR", text:sub(1, mitte) .. punkt) <= maxBreite then
+			lo = mitte
+		else
+			hi = mitte - 1
+		end
+	end
+	return text:sub(1, lo) .. punkt
+end
+
 return sprache

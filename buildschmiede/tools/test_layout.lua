@@ -116,6 +116,32 @@ pruefe("Experte: Seitenleiste ohne neue Ueberlappung", ueberlappungen(ohneAlt, 3
 pruefe("Experte: Original-Kennwertliste sichtbar", s2.statBox ~= nil, true)
 pruefe("Experte: Kasten versteckt", s2.emStats, nil)
 
+-- Teil 2b (0.3.2): Baum-Leiste und Fertigkeiten-Set-Auswahl mit deutschen Texten
+do
+	local tt = bm.treeTab and bm.treeTab.controls
+	if tt and tt.findTimelessJewel and tt.treeHeatMap then
+		local jx, _ = tt.findTimelessJewel:GetPos()
+		local jw = tt.findTimelessJewel:GetSize()
+		local hx, _ = tt.treeHeatMap:GetPos()
+		pruefe("Baum-Leiste: Knotenstaerke rechts vom Juwel-Knopf", hx >= jx + jw - 1, true)
+		pruefe("Baum-Leiste: Juwel-Knopf breit genug", jw >= DrawStringWidth(16, "VAR", L("Find Timeless Jewel")) + 20, true)
+	end
+	local st = bm.skillsTab and bm.skillsTab.controls
+	if st and st.setSelect then
+		pruefe("Fertigkeiten: Set-Auswahl rechts vom Label",
+			st.setSelect.x >= DrawStringWidth(16, "VAR", L("^7Skill set:")) + 8, true)
+	end
+	-- Kuerzen auf Pixelbreite (Sprache.lua)
+	pruefe("Kuerzen: kurzer Text unveraendert", KuerzeAufBreite("ok", 100, 16, 14), "ok")
+	local lang = "Fertigkeitenbaum-Set:"
+	local kurz = KuerzeAufBreite(lang, 60, 16, 14)
+	pruefe("Kuerzen: endet mit Auslassung", kurz:sub(-3), "...")
+	pruefe("Kuerzen: passt in Breite", DrawStringWidth(14, "VAR", kurz) <= 60, true)
+	pruefe("Kuerzen: Anfang bleibt", kurz:sub(1, 4), "Fert")
+	pruefe("Kuerzen: zu wenig Platz", KuerzeAufBreite(lang, 5, 16, 14), "")
+	pruefe("Kuerzen: Nicht-String", KuerzeAufBreite(42, 60, 16, 14), 42)
+end
+
 -- Teil 3: Kopfleiste und Fussleiste
 em:Umschalten()
 frame()

@@ -334,6 +334,15 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 	end
 	SetViewport(x + 2, y + 2, width - height, lineHeight)
+	-- BuildSchmiede DE: abgeschnittene Texte mit "..." kennzeichnen statt hart
+	-- an der Pfeilspalte zu enden (deutsche Namen sind laenger)
+	if type(selLabel) == "string" and type(KuerzeAufBreite) == "function" then
+		local freieBreite = width - height - 6
+		if selDetail ~= nil then
+			freieBreite = freieBreite - DrawStringWidth(lineHeight, "VAR", selDetail) - 30
+		end
+		selLabel = KuerzeAufBreite(selLabel, freieBreite, lineHeight, lineHeight)
+	end
 	DrawString(0, 0, "LEFT", lineHeight, "VAR", selLabel or "")
 	if selStrikethrough then
 		drawStrikethrough(selLabel, 0, lineHeight)
