@@ -25,24 +25,35 @@ XVFB=$!
 sleep 2
 
 shot() {
-	xwd -root -silent -out "$AUSGABE/$1.xwd" 2>/dev/null && \
-		convert "$AUSGABE/$1.xwd" -crop 1440x840+0+0 +repage "$AUSGABE/$1.png" 2>/dev/null
+	timeout 15 xwd -root -silent -out "$AUSGABE/$1.xwd" 2>/dev/null && \
+		timeout 30 convert "$AUSGABE/$1.xwd" -crop 1440x840+0+0 +repage "$AUSGABE/$1.png" 2>/dev/null
 	rm -f "$AUSGABE/$1.xwd"
 }
 klick() {
 	if command -v xdotool > /dev/null; then
-		xdotool mousemove "$1" "$2" click 1
+		timeout 15 xdotool mousemove "$1" "$2" click 1
 	else
 		echo "Warnung: xdotool fehlt, kein Klick"
 	fi
 }
 taste() {
-	command -v xdotool > /dev/null && xdotool key "$1"
+	command -v xdotool > /dev/null && timeout 15 xdotool key "$1"
 }
 # Gruenanteil (g - r) im Ladebalken-Bereich: > 0,05 = Baum laedt noch
 gruen() {
-	convert "$AUSGABE/$1.png" -crop "$BALKEN" +repage -format "%[fx:mean.g-mean.r]" info: 2>/dev/null
+	timeout 30 convert "$AUSGABE/$1.png" -crop "$BALKEN" +repage -format "%[fx:mean.g-mean.r]" info: 2>/dev/null
 }
+
+# Aufraeumen: App, timeout-Wrapper und Wine-Server beenden, damit der CI-Job
+# nie an offenen Prozessen haengt (zusaetzlich zum EXIT-trap)
+aufraeumen() {
+	pkill -f "Path of Building.exe" 2>/dev/null
+	sleep 2
+	pkill -f "timeout 2400" 2>/dev/null
+	timeout 30 wineserver -k 2>/dev/null
+	kill "$XVFB" 2>/dev/null
+}
+trap aufraeumen EXIT
 
 cd "$PAKET" || exit 2
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
@@ -112,8 +123,6 @@ if [ "$DEBUG_POPUP" = "reset" ]; then
 	shot 4_konfiguration
 	cp "$AUSGABE/6_reset_popup.png" "$AUSGABE/rauchtest.png" 2>/dev/null
 	xwininfo -root -tree > "$AUSGABE/fenster.txt" 2>&1
-	kill "$XVFB" 2>/dev/null
-	pkill -f "Path of Building.exe"
 	exit $((1 - LAEUFT))
 fi
 
@@ -153,7 +162,7 @@ if command -v tesseract > /dev/null; then
 			"$AUSGABE/ocr_$Q.png" 2>/dev/null
 		for MODUS in 11 6; do
 			for SPR in deu eng; do
-				tesseract "$AUSGABE/ocr_$Q.png" "$AUSGABE/ocr_${Q}_${MODUS}_$SPR" -l $SPR --psm $MODUS tsv \
+				timeout 60 tesseract "$AUSGABE/ocr_$Q.png" "$AUSGABE/ocr_${Q}_${MODUS}_$SPR" -l $SPR --psm $MODUS tsv \
 					> /dev/null 2>&1
 			done
 		done
@@ -177,7 +186,4 @@ fi
 
 cp "$AUSGABE/1_baum.png" "$AUSGABE/rauchtest.png" 2>/dev/null
 xwininfo -root -tree > "$AUSGABE/fenster.txt" 2>&1
-
-kill "$XVFB" 2>/dev/null
-pkill -f "Path of Building.exe"
 exit $((1 - LAEUFT))
