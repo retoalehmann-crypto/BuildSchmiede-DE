@@ -220,8 +220,8 @@ end
 	self.defaultTattoo = { }
 
 	-- Show Node Power Checkbox
-	-- BuildSchmiede DE: Breite folgt der Textlaenge, Abstand dahinter ebenfalls
-	self.knotenStaerkeBreite = m_max(130, DrawStringWidth(16, "VAR", L("Show Node Power:")) + 8)
+	-- BuildSchmiede DE: Breite = Kaestchen (20) + Textlaenge, sonst ueberdeckt der Text den Knopf davor
+	self.knotenStaerkeBreite = m_max(130, 20 + DrawStringWidth(16, "VAR", L("Show Node Power:")) + 6)
 	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.findTimelessJewel, "RIGHT" }, { self.knotenStaerkeBreite, 0, 20 }, L("Show Node Power:"), function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
@@ -430,7 +430,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	
 	local widthSecondLineControls = self.controls.treeSearch.width + 8
 									+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
-									+ self.controls.treeHeatMap.width + 130
+									+ self.controls.treeHeatMap.width + self.knotenStaerkeBreite
 									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
 									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
 									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
@@ -448,11 +448,13 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 
 	-- Check second line
 	if viewPort.width >= widthSecondLineControls + rightMargin then
-		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.findTimelessJewel, "RIGHT", 130, 0)
+		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.findTimelessJewel, "RIGHT", self.knotenStaerkeBreite, 0)
 	else
 		linesHeight = linesHeight * 2
-		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, self.controls.treeHeatMap.height + 6)
+		-- BuildSchmiede DE: Versatz = Breite des Juwel-Knopfs (deutsch laenger als 124)
+		local juwelVersatz = self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
+		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", juwelVersatz, 4)
+		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -juwelVersatz, self.controls.treeHeatMap.height + 6)
 	end
 
 	-- determine positions for convert line of controls

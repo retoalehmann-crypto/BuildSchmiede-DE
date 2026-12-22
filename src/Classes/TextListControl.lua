@@ -42,21 +42,56 @@ function TextListClass:Draw(viewPort)
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	self:DrawControls(viewPort)
 	SetViewport(x + 2, y + 2, width - 20, height - 4)
+	-- BuildSchmiede DE: Spaltenbreiten (naechste Spalte bzw. Listenrand)
+	local spaltenX = {}
+	for _, colInfo in pairs(self.columns) do
+		table.insert(spaltenX, colInfo.x)
+	end
+	table.sort(spaltenX)
+	local function naechsteSpalte(ab)
+		for _, sx in ipairs(spaltenX) do
+			if sx > ab + 1 then
+				return sx
+			end
+		end
+		return nil
+	end
 	for colIndex, colInfo in pairs(self.columns) do
 		local lineY = -scrollBar.offset
 		for _, lineInfo in ipairs(self.list) do
 			if lineInfo[colIndex] then
 				local textX = lineInfo.x or colInfo.x
 				local align = lineInfo.align or colInfo.align
-				-- BuildSchmiede DE: laengere Uebersetzungen nicht links abschneiden
-				if align == "RIGHT_X" or align == "CENTER_X" then
-					local textW = DrawStringWidth(lineInfo.height, lineInfo.font or "VAR", StripEscapes(lineInfo[colIndex]))
-					local links = align == "RIGHT_X" and (textX - textW) or (textX - textW / 2)
-					if links < 2 then
-						textX, align = 2, "LEFT"
+				local text = lineInfo[colIndex]
+				local groesse = lineInfo.height
+				local font = lineInfo.font or "VAR"
+				-- BuildSchmiede DE: deutsche Texte sind laenger. Laengere Labels in
+				-- kleinerer Schrift, notfalls mit "..." kuerzen, damit sie weder den
+				-- Wert daneben noch den Listenrand ueberdecken.
+				if type(text) == "string" and type(KuerzeAufBreite) == "function" then
+					local maxBreite
+					if align == "LEFT" then
+						local naechste = naechsteSpalte(textX)
+						maxBreite = (naechste and (naechste - textX - 4) or (width - 22 - textX))
+					elseif align == "RIGHT_X" or align == "CENTER_X" then
+						maxBreite = align == "RIGHT_X" and (textX - 2) or (2 * textX - 4)
+					end
+					if maxBreite and maxBreite > 0 and DrawStringWidth(groesse, font, text) > maxBreite then
+						local klein = KuerzeAufBreite(text, maxBreite, groesse, math.max(10, groesse - 2))
+						if klein ~= text and DrawStringWidth(groesse - 2, font, klein) <= maxBreite then
+							groesse = groesse - 2
+						end
+						text = klein
+						if align == "RIGHT_X" or align == "CENTER_X" then
+							local textW = DrawStringWidth(groesse, font, text)
+							local links = align == "RIGHT_X" and (textX - textW) or (textX - textW / 2)
+							if links < 2 then
+								textX, align = 2, "LEFT"
+							end
+						end
 					end
 				end
-				DrawString(textX, lineY, align, lineInfo.height, lineInfo.font or "VAR", lineInfo[colIndex])
+				DrawString(textX, lineY, align, groesse, font, text)
 				if lineInfo.underline and lineInfo.underline[colIndex] then
 					local width = DrawStringWidth(lineInfo.height, "VAR", StripEscapes(lineInfo[colIndex]))
 					-- note: not fully handled. this is currently only used for
