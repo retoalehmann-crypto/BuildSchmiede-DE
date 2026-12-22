@@ -98,6 +98,32 @@ bi.Dialog({
 })
 pruefe("Dialog: Groesse", popup.w .. "x" .. popup.h, "460x124")
 pruefe("Dialog: Titel", popup.titel, "Testimport")
+-- Regression 0.3.0: Zustandsfelder (statusText, seite) duerfen nicht als
+-- Control an das Popup gehen (Fehler "anchor nil" beim Oeffnen)
+local alleKontrollen, fremdes = true, nil
+for id, c in pairs(popup.controls) do
+	if type(c) ~= "table" or c.anchor == nil then
+		alleKontrollen, fremdes = false, id
+	end
+end
+pruefe("Dialog: nur Controls uebergeben" .. (fremdes and (" (fremd: " .. tostring(fremdes) .. ")") or ""), alleKontrollen, true)
+bi.Aktualisiere(bi.letztesDialog, "https://pobb.in/abcdef")
+local alleKontrollen2 = true
+for id, c in pairs(popup.controls) do
+	if type(c) ~= "table" or c.anchor == nil then
+		alleKontrollen2 = false
+	end
+end
+pruefe("Dialog: nur Controls nach Statusupdate", alleKontrollen2, true)
+bi.Aktualisiere(bi.letztesDialog, "")
+local popupOk = pcall(function()
+	return new("PopupDialog"):PopupDialog(460, 124, "Test", popup.controls, "ok", "eingabe")
+end)
+pruefe("Dialog: PopupDialog baut ohne Fehler", popupOk, true)
+local tolerantOk = pcall(function()
+	return new("PopupDialog"):PopupDialog(460, 124, "Test", { statusText = "x", ok = popup.controls.ok }, "ok")
+end)
+pruefe("Dialog: PopupDialog ueberspringt Zustand", tolerantOk, true)
 pruefe("Dialog: Knopf", popup.controls.ok.label, "Uebernehmen")
 pruefe("Dialog: leer ohne Meldung", popup.controls.status.label(), "")
 pruefe("Dialog: leer, Import aus", popup.controls.ok:IsEnabled(), false)

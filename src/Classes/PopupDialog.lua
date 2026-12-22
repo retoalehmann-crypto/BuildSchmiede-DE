@@ -23,7 +23,10 @@ function PopupDialogClass:PopupDialog(width, height, title, controls, enterContr
 	self.enterControl = enterControl
 	self.escapeControl = escapeControl
 	for id, control in pairs(self.controls) do
-		if not control.anchor.point then
+		-- BuildSchmiede DE: Eintraege ohne anchor sind kein Control (z. B. Zustand)
+		if type(control) ~= "table" or control.anchor == nil then
+			-- ueberspringen
+		elseif not control.anchor.point then
 			control:SetAnchor("TOP", self, "TOP")
 		elseif not control.anchor.other then
 			control.anchor.other = self

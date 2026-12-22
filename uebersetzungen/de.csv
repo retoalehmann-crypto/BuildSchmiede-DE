@@ -409,7 +409,7 @@ Veiled;Verhüllt
 Shared items:;Geteilte Gegenstände:
 [Retained] ;[Behalten] 
 # Fertigkeitenbaum (TreeTab, PassiveSpecListControl, PassiveTreeView)
-Compare:;Vergleichen:
+Compare:;Vergleich:
 Convert;Umwandeln
 Copy + Convert;Kopieren + Umwandeln
 Delete Tree;Baum löschen
@@ -1439,7 +1439,7 @@ Your build and the target build use different tree versions. Nodes that exist in
 ^7Click a node to search for it in the passive tree. Scroll with the mouse wheel.;^7Klicke auf einen Knoten, um ihn im Fertigkeitenbaum zu suchen. Mit dem Mausrad scrollen.
 ^7Enter a target build first.;^7Gib zuerst einen Ziel-Build ein.
 ^7Loading target build...;^7Ziel-Build wird geladen…
-^7Target build saved. Click "Compare" to load it.;^7Ziel-Build gespeichert. Klicke auf „Vergleichen“, um ihn zu laden.
+^7Target build saved. Click "Compare" to load it.;^7Ziel-Build gespeichert. Klicke auf „Vergleich“, um ihn zu laden.
 ^7Target build saved. Click ;^7Ziel-Build gespeichert. Klicke 
 ^7Unlinked from the target build.;^7Die Verknüpfung zum Ziel-Build wurde gelöst.
 ^x50E050Done: All gems of the target build are present.;^x50E050Fertig: Alle Gemmen des Ziel-Builds sind vorhanden.
@@ -1472,7 +1472,7 @@ Attack Dodge Chance;Chance, Angriffen auszuweichen
 Attack Rate;Angriffsrate
 Attack/Cast Rate;Angriffs-/Zauberrate
 Average Burst Damage;Durchschnittlicher Stoßschaden
-Average Damage;Durchschnittlicher Schaden
+Average Damage;Ø Schaden
 Average Dmg. inc. Ignite;Durchschnittlicher Schaden inkl. Entzündung
 Avg. Mines per Throw;Durchschn. Minen pro Wurf
 Avg. Traps per Throw;Durchschn. Fallen pro Wurf
@@ -1544,7 +1544,7 @@ Melee Evade Chance;Nahkampf-Ausweichchance
 Mine Throwing Time;Minenwurfzeit
 Mirage Burning Ground DPS;Trugbild-DPS: brennender Boden
 Mirage Caustic Ground DPS;Trugbild-DPS: ätzender Boden
-Movement Speed Modifier;Bewegungstempo-Modifikator
+Movement Speed Modifier;Bewegungstempo-Mod.
 Net ES Recovery;Netto-Energieschild-Wiederherstellung
 Net Life Recovery;Netto-Leben-Wiederherstellung
 Net Mana Recovery;Netto-Mana-Wiederherstellung
@@ -1552,7 +1552,7 @@ OH Accuracy;Treffergenauigkeit Nebenwaffe
 Omniscience;Allwissenheit
 Omniscience Required;Benötigte Allwissenheit
 Phys Max Hit;Max. physischer Treffer
-Phys. Damage Reduction;Physische Schadensminderung
+Phys. Damage Reduction;Phys. Schadensminderung
 Projectile Evade Chance;Chance, Projektilen auszuweichen
 PvP Average Damage;PvP-Durchschnittsschaden
 PvP Average Hit;PvP-Durchschnittstreffer
@@ -2454,3 +2454,5 @@ Your Path of Exile account name, as on pathofexile.com. The profile must be publ
 current league;aktuelle Liga
 poe.ninja build overview (browser);poe.ninja-Buildübersicht (Browser)
 Note: %s requests per minute;Hinweis: %s Anfragen pro Minute
+
+Uses Lua pattern matching for complex searches.\nPrefix your search with "oil:" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc);Nutzt Lua-Muster für komplexe Suchen.\nStelle "oil:" voran, um nach Salbungsrezepten zu suchen.\nFür mehrere Begriffe: (increased.fire.damage|increased.area.of.effect|usw.)

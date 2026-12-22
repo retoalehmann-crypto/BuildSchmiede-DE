@@ -490,16 +490,22 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 			for _, rowData in ipairs(subSec.data) do
 				if (isOverlay and actor and self.calcsTab:CheckFlag(rowData)) or (not isOverlay and rowData.enabled) then
 					rows = rows + 1
-					if not isOverlay then
-						local textColor = rowData.color or "^7"
-						if rowData.label then
-							SetDrawColor(rowData.bgCol or "^0")
-							DrawImage(nil, drawX + 2, lineY + 2, 130, 18)
-							if self.calcsTab:SearchMatch(rowData.label) then
-								textColor = colorCodes.HIGHLIGHT
+						if not isOverlay then
+							local textColor = rowData.color or "^7"
+							if rowData.label then
+								SetDrawColor(rowData.bgCol or "^0")
+								DrawImage(nil, drawX + 2, lineY + 2, 130, 18)
+								if self.calcsTab:SearchMatch(rowData.label) then
+									textColor = colorCodes.HIGHLIGHT
+								end
+								-- BuildSchmiede DE: laengere Labels in kleinerer Schrift, damit sie nicht in den Wert laufen
+								local labelText = textColor..rowData.label.."^7:"
+								local labelSize = 16
+								if DrawStringWidth(16, "VAR", labelText) > 126 then
+									labelSize = 14
+								end
+								DrawString(drawX + 132, lineY + 2 + (16 - labelSize) / 2, "RIGHT_X", labelSize, "VAR", labelText)
 							end
-							DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..rowData.label.."^7:")
-						end
 					elseif rowData.label then
 						DrawString(drawX + 132, lineY + 2, "RIGHT_X", 16, "VAR", "^7"..rowData.label.."^7:")
 					end

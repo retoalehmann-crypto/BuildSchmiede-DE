@@ -201,16 +201,18 @@ end
 	self.controls.versionSelect.selIndex = #self.treeVersions
 
 	-- Tree Search Textbox
-	self.controls.treeSearch = new("EditControl"):EditControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", "Search", "%c", 100, function(buf)
+	self.controls.treeSearch = new("EditControl"):EditControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", L("Search"), "%c", 100, function(buf)
 		self.viewer.searchStr = buf
 		self.searchFlag = buf ~= self.viewer.searchStrSaved
 	end, nil, nil, true)
-	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
+	self.controls.treeSearch.tooltipText = L("Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)")
 
 	-- table holding all realm/league pairs. (allLeagues[realm] = [league.id,...])
 	self.tradeLeaguesList = {}
 	-- Find Timeless Jewel Button
-	self.controls.findTimelessJewel = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 175, 20 }, L("Find Timeless Jewel"), function()
+	-- BuildSchmiede DE: Knopfbreite folgt der Textlaenge (deutsche Texte sind laenger)
+	self.juwelKnopfBreite = m_max(175, DrawStringWidth(16, "VAR", L("Find Timeless Jewel")) + 20)
+	self.controls.findTimelessJewel = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, self.juwelKnopfBreite, 20 }, L("Find Timeless Jewel"), function()
 		self:FindTimelessJewel()
 	end)
 
@@ -218,7 +220,9 @@ end
 	self.defaultTattoo = { }
 
 	-- Show Node Power Checkbox
-	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.findTimelessJewel, "RIGHT" }, { 130, 0, 20 }, L("Show Node Power:"), function(state)
+	-- BuildSchmiede DE: Breite folgt der Textlaenge, Abstand dahinter ebenfalls
+	self.knotenStaerkeBreite = m_max(130, DrawStringWidth(16, "VAR", L("Show Node Power:")) + 8)
+	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.findTimelessJewel, "RIGHT" }, { self.knotenStaerkeBreite, 0, 20 }, L("Show Node Power:"), function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
 
@@ -231,9 +235,10 @@ end
 	end)
 
 	-- Control for setting max node depth to limit calculation time of the heat map
-	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
+	local tiefeAlle, tiefeEigene = L("All"), L("Custom")
+	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { tiefeAlle, 5, 10, 15, tiefeEigene }, function(index, value)
 		-- Show custom value control and resize/move elements
-		self.isCustomMaxDepth = value == "Custom"
+		self.isCustomMaxDepth = value == tiefeEigene
 		if self.isCustomMaxDepth then
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
