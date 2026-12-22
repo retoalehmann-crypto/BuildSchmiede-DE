@@ -664,7 +664,8 @@ function SkillsTabClass:Draw(viewPort, inputEvents)
 	local newSetList = { }
 	for index, skillSetId in ipairs(self.skillSetOrderList) do
 		local skillSet = self.skillSets[skillSetId]
-		t_insert(newSetList, skillSet.title or "Default")
+		-- BuildSchmiede DE: PoB-Standardname "Default" uebersetzt, eigene Namen bleiben
+		t_insert(newSetList, (skillSet.title and skillSet.title ~= "Default") and skillSet.title or L("Default"))
 		if skillSetId == self.activeSkillSetId then
 			self.controls.setSelect.selIndex = index
 		end

@@ -558,7 +558,13 @@ function main:OnFrame()
 				-- BuildSchmiede DE: Spielbegriffe sofort umschalten (Strg+Alt+L)
 				spielbegriffe:wechseln()
 				self:SaveSettings()
-				launch:ShowErrMsg("^7"..L(spielbegriffe:knopfText()))
+				-- Hinweis oben rechts (Toast), kein Fehlerdialog
+				local hinweis = "^7"..L(spielbegriffe:knopfText())
+				if self.spielbegriffeToast and ToastNotification:Exists(self.spielbegriffeToast) then
+					ToastNotification:Update(self.spielbegriffeToast, hinweis)
+				else
+					self.spielbegriffeToast = ToastNotification:Add(hinweis)
+				end
 				break
 			end
 		end

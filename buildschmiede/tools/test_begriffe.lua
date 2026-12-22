@@ -86,6 +86,9 @@ pruefe("DrawStringWidth misst ersetzten Text", DrawStringWidth(16, "VAR", "Chaos
 local mainQuelle = io.open("Modules/Main.lua"):read("*a")
 pruefe("Modul in Main geladen", mainQuelle:find('spielbegriffe = LoadModule("Modules/Spielbegriffe")', 1, true) ~= nil, true)
 pruefe("Hotkey Strg+Alt+L", mainQuelle:find('IsKeyDown("CTRL") and IsKeyDown("ALT")', 1, true) ~= nil, true)
+-- 0.3.1: Hinweis als Toast, kein Fehlerdialog (Nutzerbericht)
+pruefe("Hotkey: Toast statt Fehlerdialog", mainQuelle:find("ToastNotification:Add(hinweis)", 1, true) ~= nil
+	and mainQuelle:find('launch:ShowErrMsg("^7"..L(spielbegriffe', 1, true) == nil, true)
 pruefe("Optionsfeld", mainQuelle:find('controls.spielbegriffe = new("DropDownControl")', 1, true) ~= nil, true)
 pruefe("Settings.xml laden", mainQuelle:find("node.attrib.gameTerms", 1, true) ~= nil, true)
 pruefe("Settings.xml speichern", mainQuelle:find("gameTerms = spielbegriffe.modus", 1, true) ~= nil, true)

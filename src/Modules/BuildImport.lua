@@ -120,7 +120,15 @@ end
 	end
 	bi.Aktualisiere(k, "")
 	bi.letztesDialog = k
-	main:OpenPopup(460, 124, opts.titel or L("Import build"), k, "ok", "eingabe")
+	-- nur die Bedienelemente uebergeben; k enthaelt zusaetzlich Zustand
+	-- (statusText, seite), der kein Control ist
+	main:OpenPopup(460, 124, opts.titel or L("Import build"), {
+		label = k.label,
+		eingabe = k.eingabe,
+		status = k.status,
+		ok = k.ok,
+		cancel = k.cancel,
+	}, "ok", "eingabe")
 	return k
 	end
 

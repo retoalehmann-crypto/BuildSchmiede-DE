@@ -165,6 +165,30 @@ if tt then
 	frame()
 end
 
+-- Speichern-Dialog (0.3.1): Knoepfe nach Textbreite, kein Ueberlappen
+do
+	local bm = main.modes.BUILD
+	main:OpenMessagePopup("x", "y")
+	main:ClosePopup()
+	local altOpen = main.OpenPopup
+	local gespeichert
+	main.OpenPopup = function(self, w, h, titel, controls)
+		gespeichert = { w = w, h = h, titel = titel, controls = controls }
+		return gespeichert
+	end
+	bm:OpenSavePopup("LIST")
+	main.OpenPopup = altOpen
+	local s, n, c = gespeichert.controls.save, gespeichert.controls.noSave, gespeichert.controls.close
+	pruefe("Speichern-Dialog: drei Knoepfe", s ~= nil and n ~= nil and c ~= nil, true)
+	if s and n and c then
+		pruefe("Speichern-Dialog: Abstand Speichern/Nicht speichern", s.x + s.width <= n.x, true)
+		pruefe("Speichern-Dialog: Abstand Nicht speichern/Abbrechen", n.x + n.width <= c.x, true)
+		pruefe("Speichern-Dialog: Knoepfe im Fenster", c.x + c.width <= gespeichert.w / 2, true)
+		pruefe("Speichern-Dialog: Knopfbreite fuer Nicht speichern", n.width >= 80, true)
+	end
+	main:ClosePopup()
+end
+
 if fehler == 0 then
 	print(string.format("Alle %d Tests bestanden.", anzahl))
 	os.exit(0)

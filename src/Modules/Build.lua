@@ -1663,12 +1663,23 @@ function buildMode:OpenSavePopup(mode, onNoSave, label)
 		label = "^7" .. L("This build has unsaved changes.") .. "\n^7" .. modeDesc[mode]
 	end
 	controls.label = new("LabelControl"):LabelControl(nil, {0, 20, 0, 16}, label)
-	controls.save = new("ButtonControl"):ButtonControl(nil, {-90, 70, 80, 20}, L("Save"), function()
+	-- BuildSchmiede DE: Knopfbreiten nach Text, damit "Nicht speichern" nicht ueberlappt
+	local saveBreite = m_max(80, DrawStringWidth(16, "VAR", L("Save")) + 20)
+	local noSaveBreite = m_max(80, DrawStringWidth(16, "VAR", L("Don't Save")) + 20)
+	local cancelBreite = m_max(80, DrawStringWidth(16, "VAR", L("Cancel")) + 20)
+	local gesamt = saveBreite + noSaveBreite + cancelBreite + 16
+	local labelBreite = 0
+	for zeile in label:gmatch("[^\n]+") do
+		labelBreite = m_max(labelBreite, DrawStringWidth(16, "VAR", zeile))
+	end
+	local knopfX = -gesamt / 2
+	controls.save = new("ButtonControl"):ButtonControl(nil, {knopfX, 70, saveBreite, 20}, L("Save"), function()
 		main:ClosePopup()
 		self.actionOnSave = mode
 		self:SaveDBFile()
 	end)
-	controls.noSave = new("ButtonControl"):ButtonControl(nil, {0, 70, 80, 20}, L("Don't Save"), function()
+	knopfX = knopfX + saveBreite + 8
+	controls.noSave = new("ButtonControl"):ButtonControl(nil, {knopfX, 70, noSaveBreite, 20}, L("Don't Save"), function()
 		main:ClosePopup()
 		if type(mode) == "function" then
 			if onNoSave then
@@ -1682,10 +1693,11 @@ function buildMode:OpenSavePopup(mode, onNoSave, label)
 			launch:ApplyUpdate(launch.updateAvailable)
 		end
 	end)
-	controls.close = new("ButtonControl"):ButtonControl(nil, {90, 70, 80, 20}, L("Cancel"), function()
+	knopfX = knopfX + noSaveBreite + 8
+	controls.close = new("ButtonControl"):ButtonControl(nil, {knopfX, 70, cancelBreite, 20}, L("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(300, 100, L("Save Changes"), controls)
+	main:OpenPopup(m_max(300, gesamt + 24, labelBreite + 40), 100, L("Save Changes"), controls)
 end
 
 function buildMode:OpenSaveAsPopup()
