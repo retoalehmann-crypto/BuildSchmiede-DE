@@ -89,7 +89,8 @@ pruefe("1. Gruppe Art", gruppen[1].art, "aktuell")
 pruefe("2. Gruppe Standard", gruppen[2].liga, "Standard")
 pruefe("3. Gruppe SSF", gruppen[3].liga, "SSF Sanctum")
 pruefe("Sortierung nach Stufe", gruppen[1].charaktere[1].name, "ThunderPontifex")
-pruefe("Beschriftung", ggg:LigaBeschriftung(gruppen[2]), "Standard  ^8(Standard)")
+pruefe("Beschriftung aktuell", ggg:LigaBeschriftung(gruppen[1]), "Sanctum  ^8(aktuelle Liga)")
+pruefe("Beschriftung Standard", ggg:LigaBeschriftung(gruppen[2]), "Standard")
 
 -- Rate-Limit: erneuter Abruf im Mindestabstand kommt aus dem Zwischenspeicher
 n = #anfragen
