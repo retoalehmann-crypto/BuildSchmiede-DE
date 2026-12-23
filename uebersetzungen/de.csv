@@ -1637,7 +1637,7 @@ Expert;Experte
 Simple;Einfach
 Switch to the expert view (all areas like the original PoB);Zur Expertenansicht wechseln (alle Bereiche wie im Original-PoB)
 Switch to the simple view (only the most important areas);Zur einfachen Ansicht wechseln (nur die wichtigsten Bereiche)
-Copy build code;Build-Code kopieren
+Copy build code;Code kopieren
 Could not create a build code.;Es konnte kein Build-Code erstellt werden.
 Creates a code for this build and copies it to the clipboard (for sharing, e.g. on Discord);Erstellt einen Code für diesen Build und kopiert ihn in die Zwischenablage (zum Teilen, z. B. auf Discord)
 Import build;Build importieren
@@ -2459,3 +2459,4 @@ Uses Lua pattern matching for complex searches.\nPrefix your search with "oil:" 
 
 Tools;Werkzeuge
 Unofficial - not affiliated with GGG;Inoffiziell – nicht mit GGG verbunden
+Add to build;Zum Build hinzufügen

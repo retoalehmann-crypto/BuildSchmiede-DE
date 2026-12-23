@@ -418,7 +418,7 @@ on trade site to work on other leagues and realms)]]
 		self.statSortSelectionList = { }
 		initStatSortSelectionList(self.statSortSelectionList)
 	end
-	self.controls.StatWeightMultipliersButton = new("ButtonControl"):ButtonControl({"TOPRIGHT", self.controls.fetchCountEdit, "BOTTOMRIGHT"}, {0, row_vertical_padding, 150, row_height}, L("^7Adjust search weights"), function()
+	self.controls.StatWeightMultipliersButton = new("ButtonControl"):ButtonControl({"TOPRIGHT", self.controls.fetchCountEdit, "BOTTOMRIGHT"}, {0, row_vertical_padding, design.KnopfBreite(L("^7Adjust search weights"), 150), row_height}, L("^7Adjust search weights"), function()
 		self.itemsTab.modFlag = true
 		self:SetStatWeights()
 	end)
@@ -779,7 +779,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		end
 		main:ClosePopup()
 	end)
-	controls.reset = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 90, -10, 80, 20 }, L("Reset"), function()
+	controls.reset = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, {90, -10, design.KnopfBreite(L("Reset"), 80), 20}, L("Reset"), function()
 		local previousSelection = { }
 		if isSameAsDefaultList(self.statSortSelectionList) then
 			previousSelection = copyTable(previousSelectionList, true)
@@ -1128,7 +1128,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 	end
 	local nameColor = slotTbl.unique and colorCodes.UNIQUE or "^7"
 	controls["name" .. row_idx] = new("LabelControl"):LabelControl(top_pane_alignment_ref, { 0, row_idx * (row_height + row_vertical_padding), 135, row_height - 4 }, nameColor .. slotTbl.slotName)
-	controls["bestButton" .. row_idx] = new("ButtonControl"):ButtonControl({ "LEFT", controls["name" .. row_idx], "LEFT" }, { 135 + 8, 0, 80, row_height }, L("Find best"), function()
+	controls["bestButton" .. row_idx] = new("ButtonControl"):ButtonControl({ "LEFT", controls["name" .. row_idx], "LEFT" }, {135 + 8, 0, design.KnopfBreite(L("Find best"), 80), row_height}, L("Find best"), function()
 		---@param query table A table of filters
 		local function requestQueryHandler(context, query, errMsg)
 			if errMsg then
@@ -1242,7 +1242,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 			tooltip:AddLine(16, L("Control + click to open in web-browser"))
 		end
 	end
-	controls["priceButton"..row_idx] = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls["uri"..row_idx], "TOPRIGHT"}, {8, 0, 100, row_height}, L("Price Item"),
+	controls["priceButton"..row_idx] = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls["uri"..row_idx], "TOPRIGHT"}, {8, 0, design.KnopfBreite(L("Price Item"), 100), row_height}, L("Price Item"),
 		function()
 			controls["priceButton"..row_idx].label = L("Searching...")
 			local url = controls["uri" .. row_idx].buf
@@ -1346,7 +1346,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		end
 		tooltip:AddLine(16, string.format("^7Price: %s %s", result.amount, result.currency))
 	end
-	controls["importButton"..row_idx] = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls["resultDropdown"..row_idx], "TOPRIGHT"}, {8, 0, 100, row_height}, L("Import Item"), function()
+	controls["importButton"..row_idx] = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls["resultDropdown"..row_idx], "TOPRIGHT"}, {8, 0, design.KnopfBreite(L("Import Item"), 100), row_height}, L("Import Item"), function()
 		self.itemsTab:CreateDisplayItemFromRaw(self.resultTbl[row_idx][self.itemIndexTbl[row_idx]].item_string)
 		local item = self.itemsTab.displayItem
 		-- pass "true" to not auto equip it as we will have our own logic

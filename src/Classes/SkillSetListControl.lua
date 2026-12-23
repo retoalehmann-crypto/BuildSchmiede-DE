@@ -31,7 +31,7 @@ function SkillSetListClass:SkillSetListControl(anchor, rect, skillsTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 70, 18}, L("Rename"), function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, design.KnopfBreite(L("Rename"), 70), 18}, L("Rename"), function()
 		self:RenameSkillSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()

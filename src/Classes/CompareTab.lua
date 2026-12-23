@@ -211,7 +211,8 @@ function CompareTabClass:InitControls()
 		local anchor = i == 1
 			and {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}
 			or {"LEFT", self.controls[prevName], "RIGHT"}
-		self.controls["subTab" .. tabName] = new("ButtonControl"):ButtonControl(anchor, {i == 1 and 0 or 4, 0, 72, 20}, tabName, function()
+		-- BuildSchmiede DE: Untertab-Breite an deutsche Beschriftung anpassen
+		self.controls["subTab" .. tabName] = new("ButtonControl"):ButtonControl(anchor, {i == 1 and 0 or 4, 0, design.KnopfBreite(tabName, 72), 20}, tabName, function()
 			-- Clear tree overlay compareSpec when leaving TREE mode
 			if self.compareViewMode == "TREE" and self.treeOverlayMode
 					and self.primaryBuild.treeTab and self.primaryBuild.treeTab.viewer then
@@ -896,7 +897,7 @@ function CompareTabClass:InitControls()
 	self.controls.rightVersionSelect.shown = treeFooterShown
 
 	-- Copy compared tree to primary build
-	self.controls.copySpecBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.rightVersionSelect, "RIGHT"}, {4, 0, 76, 20}, L("Copy tree"), function()
+	self.controls.copySpecBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.rightVersionSelect, "RIGHT"}, {4, 0, design.KnopfBreite(L("Copy tree"), 76), 20}, L("Copy tree"), function()
 		self:CopyCompareSpecToPrimary(false)
 	end)
 	self.controls.copySpecBtn.shown = treeFooterShown
@@ -905,7 +906,7 @@ function CompareTabClass:InitControls()
 		return entry and entry.treeTab and entry.treeTab.specList[entry.treeTab.activeSpec] ~= nil
 	end
 
-	self.controls.copySpecUseBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.copySpecBtn, "RIGHT"}, {2, 0, 100, 20}, L("Copy and use"), function()
+	self.controls.copySpecUseBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.copySpecBtn, "RIGHT"}, {2, 0, design.KnopfBreite(L("Copy and use"), 100), 20}, L("Copy and use"), function()
 		self:CopyCompareSpecToPrimary(true)
 	end)
 	self.controls.copySpecUseBtn.shown = treeFooterShown
@@ -921,7 +922,7 @@ function CompareTabClass:InitControls()
 	self.controls.rightTreeSearch.shown = treeSideBySideShown
 
 	-- Config view: "Copy Config from Compare Build" button
-	self.controls.copyConfigBtn = new("ButtonControl"):ButtonControl(nil, {0, 0, 240, 20},
+	self.controls.copyConfigBtn = new("ButtonControl"):ButtonControl(nil, {0, 0, design.KnopfBreite(L("Copy Config from Compare Build"), 240), 20},
 		L("Copy Config from Compare Build"),
 		function() self:CopyCompareConfig() end)
 	self.controls.copyConfigBtn.shown = function()
@@ -1485,7 +1486,7 @@ function CompareTabClass:OpenImportPopup()
 	controls.state.label = function()
 		return stateText or ""
 	end
-	controls.go = new("ButtonControl"):ButtonControl(nil, {-118, 130, 80, 20}, L("Import"), function()
+	controls.go = new("ButtonControl"):ButtonControl(nil, {-118, 130, design.KnopfBreite(L("Import"), 80), 20}, L("Import"), function()
 		local buf = controls.input.buf
 		if not buf or buf == "" then
 			return
@@ -1522,7 +1523,7 @@ function CompareTabClass:OpenImportPopup()
 			stateText = colorCodes.NEGATIVE .. "Invalid build code"
 		end
 	end)
-	controls.importFolder = new("ButtonControl"):ButtonControl(nil, {0, 130, 140, 20}, L("Import from Folder"), function()
+	controls.importFolder = new("ButtonControl"):ButtonControl(nil, {0, 130, design.KnopfBreite(L("Import from Folder"), 140), 20}, L("Import from Folder"), function()
 		main:ClosePopup()
 		self:OpenImportFolderPopup()
 	end)

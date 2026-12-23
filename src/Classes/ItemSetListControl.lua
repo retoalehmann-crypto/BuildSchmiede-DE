@@ -12,7 +12,7 @@ function ItemSetListClass:ItemSetListControl(anchor, rect, itemsTab)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, itemsTab.itemSetOrderList)
 	self.itemsTab = itemsTab
 	self.itemSetService = new("ItemSetService"):ItemSetService(itemsTab)
-	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, L("Copy"), function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, design.KnopfBreite(L("Copy"), 60), 18}, L("Copy"), function()
 		self:CopyItemSet(self.selValue)
 	end)
 	self.controls.copy.enabled = function()
@@ -24,7 +24,7 @@ function ItemSetListClass:ItemSetListControl(anchor, rect, itemsTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, L("Rename"), function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, design.KnopfBreite(L("Rename"), 60), 18}, L("Rename"), function()
 		self:RenameItemSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()

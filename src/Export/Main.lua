@@ -160,7 +160,7 @@ function main:Init()
 
 	self.controls.shownLeagueLabel = new("LabelControl"):LabelControl(nil, {10, 10, 100, 16}, L("^7Data from:"))
 	self.controls.leagueLabel = new("LabelControl"):LabelControl({"LEFT", self.controls.shownLeagueLabel, "RIGHT"}, {10, 0, 100, 16}, function() return "^7" .. (self.leagueLabel or "Unknown") end)
-	self.controls.addSource = new("ButtonControl"):ButtonControl(nil, {10, 30, 100, 18}, L("Edit Sources..."), function()
+	self.controls.addSource = new("ButtonControl"):ButtonControl(nil, {10, 30, design.KnopfBreite(L("Edit Sources..."), 100), 18}, L("Edit Sources..."), function()
 		self:OpenPathPopup()
 	end)
 

@@ -110,7 +110,7 @@ function CalcsTabClass:CalcsTab(build)
 			end)
 		} },
 		{ label = L("Spectre Library"), flag = "spectre", { controlName = "mainSkillMinionLibrary",
-			control = new("ButtonControl"):ButtonControl(nil, {0, 0, 100, 16}, L("Manage Spectres..."), function()
+			control = new("ButtonControl"):ButtonControl(nil, {0, 0, design.KnopfBreite(L("Manage Spectres..."), 100), 16}, L("Manage Spectres..."), function()
 				self.build:OpenSpectreLibrary()
 			end)
 		} },

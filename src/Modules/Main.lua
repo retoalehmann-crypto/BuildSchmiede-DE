@@ -981,7 +981,7 @@ function main:OpenPathPopup(invalidPath, errMsg, ignoreBuild)
 		end
 	end)
 	controls.save.enabled = false
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 0, 0, 0, 0 }, L("Cancel"), function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, {0, 0, design.KnopfBreite(L("Cancel"), 0), 0}, L("Cancel"), function()
 		-- Do nothing, require user to enter a location
 	end)
 	self:OpenPopup(600, 150, L("Change Settings Path"), controls, "save", nil, "cancel")
@@ -1526,7 +1526,7 @@ function main:OpenUpdatePopup()
 	end
 	local controls = { }
 	controls.changeLog = new("TextListControl"):TextListControl(nil, {0, 20, 780, 542}, nil, changeList)
-	controls.update = new("ButtonControl"):ButtonControl(nil, {-45, 570, 80, 20}, L("Update"), function()
+	controls.update = new("ButtonControl"):ButtonControl(nil, {-45, 570, design.KnopfBreite(L("Update"), 80), 20}, L("Update"), function()
 		self:ClosePopup()
 		local ret = self:CallMode("CanExit", "UPDATE")
 		if ret == nil or ret == true then
@@ -1629,7 +1629,7 @@ function main:OpenAboutPopup(helpSectionIndex)
 		helpSectionIndex = newIndex
 	end
 	local controls = { }
-	controls.close = new("ButtonControl"):ButtonControl({"TOPRIGHT",nil,"TOPRIGHT"}, {-10, 10, 50, 20}, L("Close"), function()
+	controls.close = new("ButtonControl"):ButtonControl({"TOPRIGHT",nil,"TOPRIGHT"}, {-10, 10, design.KnopfBreite(L("Close"), 50), 20}, L("Close"), function()
 		self:ClosePopup()
 	end)
 	local versionText = "^7Path of Building Community Fork v"..launch.versionNumber
@@ -1641,14 +1641,14 @@ function main:OpenAboutPopup(helpSectionIndex)
 	if launch.buildschmiede then
 		controls.buildschmiede = new("LabelControl"):LabelControl(nil, {0, 49, 0, 18}, L("^7Unofficial German fork - not affiliated with Grinding Gear Games"))
 	end
-	controls.github = new("ButtonControl"):ButtonControl(nil, {0, 62, 438, 18}, L("^7GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding"), function(control)
+	controls.github = new("ButtonControl"):ButtonControl(nil, {0, 62, design.KnopfBreite(L("^7GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding"), 438), 18}, L("^7GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding"), function(control)
 		OpenURL("https://github.com/PathOfBuildingCommunity/PathOfBuilding")
 	end)
-	controls.verLabel = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {10, 85, 100, 18}, L("^7Version history:"), function()
+	controls.verLabel = new("ButtonControl"):ButtonControl({"TOPLEFT", nil, "TOPLEFT"}, {10, 85, design.KnopfBreite(L("^7Version history:"), 100), 18}, L("^7Version history:"), function()
 		controls.changelog.list = changeList
 		controls.changelog.sectionHeights = changeVersionHeights
 	end)
-	controls.helpLabel = new("ButtonControl"):ButtonControl({"TOPRIGHT", nil, "TOPRIGHT"}, {-10, 85, 40, 18}, L("^7Help:"), function()
+	controls.helpLabel = new("ButtonControl"):ButtonControl({"TOPRIGHT", nil, "TOPRIGHT"}, {-10, 85, design.KnopfBreite(L("^7Help:"), 40), 18}, L("^7Help:"), function()
 		controls.changelog.list = helpList
 		controls.changelog.sectionHeights = helpSectionHeights
 	end)
@@ -1950,7 +1950,7 @@ function main:OpenCloudErrorPopup(fileName)
 		t_insert(controls, new("LabelControl"):LabelControl(nil, {0, 20 + numMsgLines * 16, 0, 16}, line))
 		numMsgLines = numMsgLines + 1
 	end
-	controls.help = new("ButtonControl"):ButtonControl(nil, {-55, 40 + numMsgLines * 16, 80, 20}, L("Help (web)"), function()
+	controls.help = new("ButtonControl"):ButtonControl(nil, {-55, 40 + numMsgLines * 16, design.KnopfBreite(L("Help (web)"), 80), 20}, L("Help (web)"), function()
 		OpenURL(url)
 	end)
 	controls.help.tooltipText = url

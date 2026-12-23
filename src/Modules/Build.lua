@@ -138,6 +138,9 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.anchorTopBarLeft = new("Control"):Control(nil, {4, 4 + self.charakterTabs.HOEHE, 0, 20})
 	-- BuildSchmiede DE: Knopfbreite an die (laengere) deutsche Beschriftung anpassen
 	local function knopfBreite(text, mindest)
+		if design and design.KnopfBreite then
+			return design.KnopfBreite(text, mindest)
+		end
 		return m_max(mindest, DrawStringWidth(16, "VAR", StripEscapes(text)) + 16)
 	end
 	self.controls.back = new("ButtonControl"):ButtonControl({"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, knopfBreite(L("<< Back"), 76), 20}, L("<< Back"), function()
@@ -378,7 +381,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.importTab:TryFetchCharacterList()
 	end)
 	self.controls.modeImport.locked = function() return self.viewMode == "IMPORT" end
-	self.controls.modeNotes = new("ButtonControl"):ButtonControl({"LEFT",self.controls.modeImport,"RIGHT"}, {4, 0, 58, 20}, L("Notes"), function()
+	self.controls.modeNotes = new("ButtonControl"):ButtonControl({"LEFT",self.controls.modeImport,"RIGHT"}, {4, 0, design.KnopfBreite(L("Notes"), 58), 20}, L("Notes"), function()
 		self.viewMode = "NOTES"
 	end)
 	self.controls.modeNotes.locked = function() return self.viewMode == "NOTES" end
@@ -390,7 +393,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.viewMode = "TREE"
 	end)
 	self.controls.modeTree.locked = function() return self.viewMode == "TREE" end
-	self.controls.modeSkills = new("ButtonControl"):ButtonControl({"LEFT",self.controls.modeTree,"RIGHT"}, {4, 0, 92, 20}, L("Skills"), function()
+	self.controls.modeSkills = new("ButtonControl"):ButtonControl({"LEFT",self.controls.modeTree,"RIGHT"}, {4, 0, design.KnopfBreite(L("Skills"), 92), 20}, L("Skills"), function()
 		self.viewMode = "SKILLS"
 	end)
 	self.controls.modeSkills.locked = function() return self.viewMode == "SKILLS" end
@@ -494,7 +497,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 			tooltip:AddLine(14, colorCodes.TIP.."Tip: You can drag items from the Items tab onto this dropdown to equip them onto the minion.")
 		end
 	end
-	self.controls.mainSkillMinionLibrary = new("ButtonControl"):ButtonControl({"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, 120, 18}, L("Manage Spectres..."), function()
+	self.controls.mainSkillMinionLibrary = new("ButtonControl"):ButtonControl({"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, design.KnopfBreite(L("Manage Spectres..."), 120), 18}, L("Manage Spectres..."), function()
 		self:OpenSpectreLibrary()
 	end)
 	self.controls.mainSkillMinionSkill = new("DropDownControl"):DropDownControl({"TOPLEFT",self.controls.mainSkillMinion,"BOTTOMLEFT",true}, {0, 2, 200, 16}, nil, function(index, value)
@@ -1656,7 +1659,7 @@ You should create a backup copy of the build before proceeding.
 		self:Shutdown()
 		self:Init(self.dbFileName, self.buildName, nil, true)
 	end)
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, {60, 170, 70, 20}, L("Cancel"), function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, {60, 170, design.KnopfBreite(L("Cancel"), 70), 20}, L("Cancel"), function()
 		main:ClosePopup()
 		self:CloseBuild()
 	end)
@@ -1738,7 +1741,7 @@ function buildMode:OpenSaveAsPopup()
 		updateBuildName()
 	end)
 	controls.folderLabel = new("LabelControl"):LabelControl({"TOPLEFT",nil,"TOPLEFT"}, {10, 70, 0, 16}, L("^7Folder:"))
-	controls.newFolder = new("ButtonControl"):ButtonControl({"TOPLEFT",nil,"TOPLEFT"}, {100, 67, 94, 20}, L("New Folder..."), function()
+	controls.newFolder = new("ButtonControl"):ButtonControl({"TOPLEFT",nil,"TOPLEFT"}, {100, 67, design.KnopfBreite(L("New Folder..."), 94), 20}, L("New Folder..."), function()
 		main:OpenNewFolderPopup(main.buildPath..controls.folder.subPath, function(newFolderName)
 			if newFolderName then
 				controls.folder:OpenFolder(newFolderName)

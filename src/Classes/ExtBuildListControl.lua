@@ -410,14 +410,14 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			local relativeHeight = currentHeight + 10 - self.controls.scrollBarV.offset
 			if relativeHeight > y and relativeHeight < self.height() + y - 10 then
 				if build.buildLink then
-					local importButton = new("ButtonControl"):ButtonControl(nil, { x, currentHeight - self.controls.scrollBarV.offset, 45, 20 }, L("Import"), function()
+					local importButton = new("ButtonControl"):ButtonControl(nil, {x, currentHeight - self.controls.scrollBarV.offset, design.KnopfBreite(L("Import"), 45), 20}, L("Import"), function()
 						self:importBuild(build)
 					end)
 					t_insert(self.controls, importButton)
 				end
 
 				if build.previewLink then
-					local previewButton = new("ButtonControl"):ButtonControl(nil, { x + 50, currentHeight - self.controls.scrollBarV.offset, 60, 20 }, L("Preview"), function()
+					local previewButton = new("ButtonControl"):ButtonControl(nil, {x + 50, currentHeight - self.controls.scrollBarV.offset, design.KnopfBreite(L("Preview"), 60), 20}, L("Preview"), function()
 							OpenURL(build.previewLink)
 					end)
 					t_insert(self.controls, previewButton)

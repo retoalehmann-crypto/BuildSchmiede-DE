@@ -13,7 +13,7 @@ local PassiveSpecListClass = newClass("PassiveSpecListControl", "ListControl")
 function PassiveSpecListClass:PassiveSpecListControl(anchor, rect, treeTab)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, treeTab.specList)
 	self.treeTab = treeTab
-	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, L("Copy"), function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, design.KnopfBreite(L("Copy"), 60), 18}, L("Copy"), function()
 		local newSpec = new("PassiveSpec"):PassiveSpec(treeTab.build, self.selValue.treeVersion)
 		newSpec.title = self.selValue.title
 		newSpec.jewels = copyTable(self.selValue.jewels)
@@ -30,7 +30,7 @@ function PassiveSpecListClass:PassiveSpecListControl(anchor, rect, treeTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, L("Rename"), function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, design.KnopfBreite(L("Rename"), 60), 18}, L("Rename"), function()
 		self:RenameSpec(self.selValue, "Rename Tree")
 	end)
 	self.controls.rename.enabled = function()

@@ -168,4 +168,23 @@ function design.KuerzeFarbcode(text, maxBreite, groesse, font)
 	return teil .. punkt
 end
 
+-- BuildSchmiede DE: Knopfbreite an die (laengere) deutsche Beschriftung anpassen.
+-- mindest = bisherige feste Breite; im Englischen bleibt sie damit unveraendert.
+-- text ist der englische Schluessel; er wird hier uebersetzt (L()).
+function design.KnopfBreite(text, mindest, groesse)
+	mindest = mindest or 60
+	if type(text) ~= "string" or type(DrawStringWidth) ~= "function" then
+		return mindest
+	end
+	if type(L) == "function" then
+		text = L(text)
+	end
+	local ohneFarbcodes = type(StripEscapes) == "function" and StripEscapes(text) or text
+	local b = DrawStringWidth(groesse or 16, "VAR", ohneFarbcodes) + 16
+	if b > mindest then
+		return b
+	end
+	return mindest
+end
+
 return design

@@ -526,7 +526,7 @@ function M.openPopup(item, slotName, primaryBuild)
 		return uri and uri ~= ""
 	end
 
-	controls.close = new("ButtonControl"):ButtonControl(nil, { popupWidth / 2 - 50, ctrlY, 60, 20 }, L("Close"), function()
+	controls.close = new("ButtonControl"):ButtonControl(nil, {popupWidth / 2 - 50, ctrlY, design.KnopfBreite(L("Close"), 60), 20}, L("Close"), function()
 		main:ClosePopup()
 	end)
 

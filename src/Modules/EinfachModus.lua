@@ -64,13 +64,14 @@ function em:Aktiviere(bm)
 
 	if not c.emCode then
 		local side = bm.anchorSideBar
-		c.emCode = new("ButtonControl"):ButtonControl({"TOPLEFT", side, "TOPLEFT"}, {0, 26, 140, 20}, L("Copy build code"), function()
+		c.emCode = new("ButtonControl"):ButtonControl({"TOPLEFT", side, "TOPLEFT"}, {0, 26, design.KnopfBreite(L("Copy build code"), 140), 20}, L("Copy build code"), function()
 			if not em:KopiereCode() then
 				main:OpenMessagePopup(L("Error"), L("Could not create a build code."))
 			end
 		end)
 		c.emCode.tooltipText = L("Creates a code for this build and copies it to the clipboard (for sharing, e.g. on Discord)")
-		c.emImport = new("ButtonControl"):ButtonControl({"LEFT", c.emCode, "RIGHT"}, {4, 0, 120, 20}, L("Import build"), function()
+		-- BuildSchmiede DE: kurze Beschriftung im einfachen Modus, damit Code + Import in die Leiste passen
+		c.emImport = new("ButtonControl"):ButtonControl({"LEFT", c.emCode, "RIGHT"}, {4, 0, design.KnopfBreite(L("Import"), 120), 20}, L("Import"), function()
 			em:ImportPopup()
 		end)
 		c.emImport.tooltipText = L("Paste a build code or a link to a build (e.g. pobb.in)")

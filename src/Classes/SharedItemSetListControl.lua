@@ -21,7 +21,7 @@ function SharedItemSetListClass:SharedItemSetListControl(anchor, rect, itemsTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, L("Rename"), function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, design.KnopfBreite(L("Rename"), 60), 18}, L("Rename"), function()
 		self:RenameSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()

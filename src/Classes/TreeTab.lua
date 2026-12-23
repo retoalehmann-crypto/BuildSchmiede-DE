@@ -703,7 +703,7 @@ function TreeTabClass:OpenVersionConvertPopup(version, ignoreTreeSubType)
 		self:ConvertToVersion(version, true, false, ignoreTreeSubType)
 		main:ClosePopup()
 	end)
-	controls.convertCopy = new("ButtonControl"):ButtonControl(nil, {0, 105, 125, 20}, L("Copy + Convert"), function()
+	controls.convertCopy = new("ButtonControl"):ButtonControl(nil, {0, 105, design.KnopfBreite(L("Copy + Convert"), 125), 20}, L("Copy + Convert"), function()
 		self:ConvertToVersion(version, false, false, ignoreTreeSubType)
 		main:ClosePopup()
 	end)
@@ -800,7 +800,7 @@ function TreeTabClass:OpenImportPopup()
 		controls.import.enabled = buf:match("%S") and controls.name.buf:match("%S")
 	end)
 	controls.msg = new("LabelControl"):LabelControl(nil, {0, 65, 0, 16}, "")
-	controls.import = new("ButtonControl"):ButtonControl(nil, {-45, 85, 80, 20}, L("Import"), function()
+	controls.import = new("ButtonControl"):ButtonControl(nil, {-45, 85, design.KnopfBreite(L("Import"), 80), 20}, L("Import"), function()
 		local treeLink = controls.edit.buf
 		if #treeLink == 0 then
 			return
