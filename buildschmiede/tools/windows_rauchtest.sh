@@ -62,6 +62,7 @@ DEBUG_POPUP="${DEBUG_POPUP:-}"
 # fotografieren (EXPERTE=0 schaltet das ab). PoB liest Settings.xml aus dem
 # Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building\Path of Building
 EXPERTE="${EXPERTE:-1}"
+# BUILDSCHMIEDE_KEIN_UPDATE=1 unterdrueckt den Update-Hinweis beim Start (Blockiert die Klicks)
 SETTINGS_DIR="$WINEPREFIX/drive_c/users/$USER/Documents/Path of Building/Path of Building"
 schreibe_einfach() {
 	mkdir -p "$SETTINGS_DIR"
@@ -71,7 +72,7 @@ if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	schreibe_einfach false
 fi
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -168,7 +169,7 @@ if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	pkill -f "timeout 2400" 2>/dev/null
 	# zurueck zur einfachen Ansicht fuer die weiteren Screens
 	schreibe_einfach true
-	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
+	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
 	sleep 45
 	for i in $(seq 1 40); do
 		pgrep -f "Path of Building.exe" > /dev/null || break
