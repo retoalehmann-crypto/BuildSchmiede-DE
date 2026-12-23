@@ -194,15 +194,17 @@ function ListClass:Draw(viewPort, noTooltip)
 		DrawString(x + self.labelPositionOffset[1], y - 20 + self.labelPositionOffset[2], "LEFT", 16, self.font, label)
 	end
 	if self.otherDragSource and not self.CanDragToValue then
-		SetDrawColor(0.2, 0.6, 0.2)
+		if design then design.Setze("gruen") else SetDrawColor(0.2, 0.6, 0.2) end
 	elseif self.hasFocus then
-		SetDrawColor(1, 1, 1)
+		if design then design.Setze("gold") else SetDrawColor(1, 1, 1) end
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		if design then design.Setze("linie") else SetDrawColor(0.5, 0.5, 0.5) end
 	end
 	DrawImage(nil, x, y, width, height)
 	if self.otherDragSource and not self.CanDragToValue then
 		SetDrawColor(0, 0.05, 0)
+	elseif design then
+		design.Setze("tinte800")
 	else
 		SetDrawColor(0, 0, 0)
 	end
@@ -244,7 +246,16 @@ function ListClass:Draw(viewPort, noTooltip)
 				end
 			end
 			if self.showRowSeparators then
-				if self.hasFocus and value == self.selValue then
+				-- BuildSchmiede DE: Zeilen und Auswahl nach Designstudie 2.0
+				if design then
+					if self.hasFocus and value == self.selValue then
+						design.Setze("gold")
+					elseif value == ttValue then
+						design.Setze("goldDunkel")
+					else
+						design.Setze("linie")
+					end
+				elseif self.hasFocus and value == self.selValue then
 					SetDrawColor(1, 1, 1)
 				elseif value == ttValue then
 					SetDrawColor(0.8, 0.8, 0.8)
@@ -253,28 +264,28 @@ function ListClass:Draw(viewPort, noTooltip)
 				end
 				DrawImage(nil, colOffset, lineY, not self.scroll and colWidth - 4 or colWidth, rowHeight)
 				if (value == self.selValue or value == ttValue) then
-					SetDrawColor(0.33, 0.33, 0.33)
+					if design then design.Setze("tinte600") else SetDrawColor(0.33, 0.33, 0.33) end
 				elseif self.otherDragSource and self.CanDragToValue and self:CanDragToValue(index, value, self.otherDragSource) then
 					SetDrawColor(0, 0.2, 0)
 				elseif index % 2 == 0 then
-					SetDrawColor(0.05, 0.05, 0.05)
+					if design then design.Setze("tinte850") else SetDrawColor(0.05, 0.05, 0.05) end
 				else
-					SetDrawColor(0, 0, 0)
+					if design then design.Setze("tinte800") else SetDrawColor(0, 0, 0) end
 				end
 				DrawImage(nil, colOffset, lineY + 1, not self.scroll and colWidth - 4 or colWidth, rowHeight - 2)
 			elseif value == self.selValue or value == ttValue then
 				if self.hasFocus and value == self.selValue then
-					SetDrawColor(1, 1, 1)
+					if design then design.Setze("gold") else SetDrawColor(1, 1, 1) end
 				elseif value == ttValue then
-					SetDrawColor(0.8, 0.8, 0.8)
+					if design then design.Setze("goldDunkel") else SetDrawColor(0.8, 0.8, 0.8) end
 				else
-					SetDrawColor(0.5, 0.5, 0.5)
+					if design then design.Setze("linieHell") else SetDrawColor(0.5, 0.5, 0.5) end
 				end
 				DrawImage(nil, colOffset, lineY, not self.scroll and colWidth - 4 or colWidth, rowHeight)
 				if self.otherDragSource and self.CanDragToValue and self:CanDragToValue(index, value, self.otherDragSource) then
 					SetDrawColor(0, 0.2, 0)
 				else
-					SetDrawColor(0.15, 0.15, 0.15)
+					if design then design.Setze("tinte600") else SetDrawColor(0.15, 0.15, 0.15) end
 				end
 				DrawImage(nil, colOffset, lineY + 1, not self.scroll and colWidth - 4 or colWidth, rowHeight - 2)
 			end
@@ -290,19 +301,19 @@ function ListClass:Draw(viewPort, noTooltip)
 		if self.colLabels then
 			local mOver = relX >= colOffset and relX <= colOffset + colWidth and relY >= 0 and relY <= 18
 			if mOver and self:GetColumnProperty(column, "sortable") then
-				SetDrawColor(1, 1, 1)
+				if design then design.Setze("goldDunkel") else SetDrawColor(1, 1, 1) end
 				DrawImage(nil, colOffset, 1, colWidth, 18)
-				SetDrawColor(0.33, 0.33, 0.33)
+				if design then design.Setze("tinte600") else SetDrawColor(0.33, 0.33, 0.33) end
 				DrawImage(nil, colOffset + 1, 2, colWidth - 2, 16)
 			else
-				SetDrawColor(0.5, 0.5, 0.5)
+				if design then design.Setze("linie") else SetDrawColor(0.5, 0.5, 0.5) end
 				DrawImage(nil, colOffset, 1, colWidth, 18)
-				SetDrawColor(0.15, 0.15, 0.15)
+				if design then design.Setze("tinte700") else SetDrawColor(0.15, 0.15, 0.15) end
 				DrawImage(nil, colOffset + 1, 2, colWidth - 2, 16)
 			end
 			local label = self:GetColumnProperty(column, "label")
 			if label and #label > 0 then
-				SetDrawColor(1, 1, 1)
+				if design then design.Setze("textLeise") else SetDrawColor(1, 1, 1) end
 				DrawString(colOffset + colWidth/2, 4, "CENTER_X", 12, "VAR", label)
 			end
 		end
