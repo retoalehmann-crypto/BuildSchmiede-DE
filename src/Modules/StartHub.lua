@@ -299,10 +299,17 @@ function hub:zeichne(modus)
 	if h <= 0 then
 		return
 	end
-	SetDrawColor(0.08, 0.08, 0.08)
-	DrawImage(nil, x, y, w, h)
-	SetDrawColor(0.78, 0.64, 0.36)
-	DrawImage(nil, x, y, w, 3)
+	if design then
+		-- BuildSchmiede DE: Karte nach Designstudie 2.0 (Tinte 800, Linienrahmen, Gold-Kante oben)
+		design.Flaeche("tinte800", x, y, w, h)
+		design.Rahmen("linie", x, y, w, h)
+		design.Flaeche("goldDunkel", x + 1, y + 1, w - 2, 2)
+	else
+		SetDrawColor(0.08, 0.08, 0.08)
+		DrawImage(nil, x, y, w, h)
+		SetDrawColor(0.78, 0.64, 0.36)
+		DrawImage(nil, x, y, w, 3)
+	end
 
 	local build = modus.controls.buildList.selValue
 	local lx = x + 16

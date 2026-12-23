@@ -18,6 +18,8 @@ LoadModule("GameVersions")
 LoadModule("Modules/Common")
 -- BuildSchmiede DE: Uebersetzungsschicht, global wie ToastNotification
 sprache = LoadModule("Modules/Sprache")
+-- BuildSchmiede DE: Gestaltungsbausteine (Farben, Karten, Knopfzustaende)
+design = LoadModule("Modules/Design")
 -- BuildSchmiede DE: Spielbegriffe (Gegenstaende/Gems) deutsch oder englisch
 spielbegriffe = LoadModule("Modules/Spielbegriffe")
 -- BuildSchmiede DE: offene Builds als Tabs (Modul: CharakterTabs.lua, Singleton ueber require)

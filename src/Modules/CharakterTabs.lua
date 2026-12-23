@@ -527,33 +527,55 @@ return
 end
 local o = self.HOEHE
 local l = self:layout()
-local endeInhalt = self:xEndeInhalt()
-SetDrawColor(0.12, 0.12, 0.12)
-DrawImage(nil, 0, 0, main.screenW, o)
--- Flaeche rechts (Knoepfe) etwas heller abheben
-if l.scrollbar then
-SetDrawColor(0.17, 0.17, 0.17)
-DrawImage(nil, endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
-end
-SetViewport(0, 0, endeInhalt + 4, o)
+	local endeInhalt = self:xEndeInhalt()
+	if design then
+		-- BuildSchmiede DE: Tab-Leiste nach Designstudie 2.0
+		design.Flaeche("tinte900", 0, 0, main.screenW, o)
+		if l.scrollbar then
+			design.Flaeche("tinte800", endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
+		end
+	else
+	SetDrawColor(0.12, 0.12, 0.12)
+	DrawImage(nil, 0, 0, main.screenW, o)
+	-- Flaeche rechts (Knoepfe) etwas heller abheben
+	if l.scrollbar then
+	SetDrawColor(0.17, 0.17, 0.17)
+	DrawImage(nil, endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
+	end
+	end
+	SetViewport(0, 0, endeInhalt + 4, o)
 for i, eintrag in ipairs(self.liste) do
 local x = self:xVon(i)
 local w = l.breiten[i]
-if x + w > 0 and x < endeInhalt + 4 then
-if i == self.aktiv then
-SetDrawColor(0.33, 0.33, 0.33)
-DrawImage(nil, x - 1, 2, w + 2, o - 4)
-SetDrawColor(0.78, 0.64, 0.36)
-DrawImage(nil, x - 1, o - 6, w + 2, 3)
-else
-SetDrawColor(0.08, 0.08, 0.08)
-DrawImage(nil, x, 4, w, o - 8)
-end
-end
-end
-SetViewport()
-SetDrawColor(0.85, 0.85, 0.85)
-DrawImage(nil, 0, o - 2, main.screenW, 2)
+	if x + w > 0 and x < endeInhalt + 4 then
+	if i == self.aktiv then
+	if design then
+	-- aktiver Eintrag gold hinterlegt mit linker Goldkante (Designstudie)
+	design.Flaeche("tinte700", x - 1, 2, w + 2, o - 4)
+	design.Flaeche("gold", x - 1, 2, 3, o - 4)
+	else
+	SetDrawColor(0.33, 0.33, 0.33)
+	DrawImage(nil, x - 1, 2, w + 2, o - 4)
+	SetDrawColor(0.78, 0.64, 0.36)
+	DrawImage(nil, x - 1, o - 6, w + 2, 3)
+	end
+	else
+	if design then
+	design.Flaeche("tinte850", x, 4, w, o - 8)
+	else
+	SetDrawColor(0.08, 0.08, 0.08)
+	DrawImage(nil, x, 4, w, o - 8)
+	end
+	end
+	end
+	end
+	SetViewport()
+	if design then
+	design.Flaeche("linie", 0, o - 2, main.screenW, 2)
+	else
+	SetDrawColor(0.85, 0.85, 0.85)
+	DrawImage(nil, 0, o - 2, main.screenW, 2)
+	end
 end
 
 -- Offene Builds als Zeile in der Build-Liste (Startbildschirm)
