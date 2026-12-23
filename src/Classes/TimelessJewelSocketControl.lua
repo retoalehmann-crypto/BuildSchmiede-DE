@@ -39,7 +39,7 @@ function TimelessJewelSocketClass:Draw(viewPort, noTooltip)
 				viewerY = m_min(y - 150 - 5, viewPort.y + viewPort.height - 154)
 			end
 			local viewerX = x + 215
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(nil, viewerX, viewerY, 304, 304)
 			self.socketViewer.zoom = 5
 			local scale = self.build.spec.tree.size / 1500
@@ -48,7 +48,7 @@ function TimelessJewelSocketClass:Draw(viewPort, noTooltip)
 			SetViewport(viewerX + 2, viewerY + 2, 300, 300)
 			self.socketViewer:Draw(self.build, { x = 0, y = 0, width = 300, height = 300 }, { })
 			SetDrawLayer(nil, 30)
-			SetDrawColor(1, 1, 1, 0.2)
+			design.SetzeGrau(1, 0.2)
 			DrawImage(nil, 149, 0, 2, 300)
 			DrawImage(nil, 0, 149, 300, 2)
 			SetViewport()

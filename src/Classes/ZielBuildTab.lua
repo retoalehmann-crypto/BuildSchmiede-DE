@@ -50,10 +50,10 @@ function ZielZeileClass:Draw(viewPort, noTooltip)
 	if self.klick and self:IsMouseOver() then
 		local x, y = self:GetPos()
 		local w, h = self:GetSize()
-		SetDrawColor(0.3, 0.3, 0.3)
+		design.SetzeGrau(0.3)
 		DrawImage(nil, x - 6, y - 1, w + 12, h + 2)
 	end
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	LabelControl.Draw(self, viewPort, noTooltip)
 end
 function ZielZeileClass:OnKeyDown(key)

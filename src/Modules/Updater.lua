@@ -427,7 +427,7 @@ function up:InstallPopup()
 	local k = { }
 	k.text = new("LabelControl"):LabelControl(nil, {0, 18, 0, 52},
 		s_format(L("^7BuildSchmiede DE v%s has been downloaded.\nThe program now closes, installs the update\nand starts again automatically."), n.version))
-	k.ok = new("ButtonControl"):ButtonControl(nil, {-70, 90, 130, 20}, L("Install now"), function()
+	k.ok = new("ButtonControl"):ButtonControl(nil, {-70, 90, design.KnopfBreite(L("Install now"), 130), 20}, L("Install now"), function()
 		up:Installieren()
 	end)
 	k.spaeter = new("ButtonControl"):ButtonControl(nil, {70, 90, 80, 20}, L("Later"), function()

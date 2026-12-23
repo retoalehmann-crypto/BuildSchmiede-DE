@@ -17,14 +17,14 @@ function BuildSetListClass:BuildSetListControl(anchor, rect, buildMode)
 		function()
 			self:NewLoadout()
 		end)
-	self.controls.rename = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.new, "RIGHT" }, { 5, 0, 60, 18 }, L("Rename"),
+	self.controls.rename = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.new, "RIGHT" }, {5, 0, design.KnopfBreite(L("Rename"), 60), 18}, L("Rename"),
 		function()
 			self:RenameLoadout(self.selValue.title)
 		end)
 	self.controls.rename.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.copy = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.rename, "RIGHT" }, { 5, 0, 60, 18 }, L("Copy"),
+	self.controls.copy = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.rename, "RIGHT" }, {5, 0, design.KnopfBreite(L("Copy"), 60), 18}, L("Copy"),
 		function()
 			self:CopyLoadout(self.selValue.title)
 		end)
@@ -38,7 +38,7 @@ function BuildSetListClass:BuildSetListControl(anchor, rect, buildMode)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.custom = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.delete, "RIGHT" }, { 5, 0, 120, 18 },
+	self.controls.custom = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.delete, "RIGHT" }, {5, 0, design.KnopfBreite(L("New/Copy Custom"), 120), 18},
 		L("New/Copy Custom"),
 		function()
 			if self.selValue == nil then

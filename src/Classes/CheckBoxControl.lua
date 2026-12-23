@@ -44,57 +44,57 @@ function CheckBoxClass:Draw(viewPort, noTooltip)
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	elseif self.borderFunc then
 		local r, g, b = self.borderFunc()
 		SetDrawColor(r, g, b)
 	elseif self.checkImage and self.state then
-		SetDrawColor(0.75, 0.75, 0.75)
+		design.SetzeGrau(0.75)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	DrawImage(nil, x, y, size, size)
 	if not enabled then
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	elseif self.clicked and mOver then
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	elseif mOver then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	else
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	end
 	DrawImage(nil, x + 1, y + 1, size - 2, size - 2)
 	if self.checkImage then
 		if self.state then
 			if not enabled then
-				SetDrawColor(0.33, 0.33, 0.33)
+				design.SetzeGrau(0.33)
 			elseif mOver then
 				SetDrawColor(2, 2, 2)
 			else
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 			end
 		else
-			SetDrawColor(0.5, 0.5, 0.5)
+			design.SetzeGrau(0.5)
 		end
 		DrawImage(self.checkImage.handle, x + 1, y + 1, size - 2, size - 2, self.checkImage[1])
 	else
 		if self.state then
 			if not enabled then
-				SetDrawColor(0.33, 0.33, 0.33)
+				design.SetzeGrau(0.33)
 			elseif mOver then
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 			else
-				SetDrawColor(0.75, 0.75, 0.75)
+				design.SetzeGrau(0.75)
 			end
 			main:DrawCheckMark(x + size/2, y + size/2, size * 0.8)
 		end
 	end
 	if enabled then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	else
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	end
 	local label = self:GetProperty("label")
 	if label and self.labelRight then

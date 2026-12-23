@@ -53,9 +53,9 @@ function PopupDialogClass:Draw(viewPort)
 		design.Flaeche("goldDunkel", x, y, width, height)
 		design.Flaeche("tinte800", x + 2, y + 2, width - 4, height - 4)
 	else
-	SetDrawColor(0.8, 0.8, 0.8)
+	design.SetzeGrau(0.8)
 	DrawImage(nil, x, y, width, height)
-	SetDrawColor(0.1, 0.1, 0.1)
+	design.SetzeGrau(0.1)
 	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
 	end
 	-- Draw dialog title box
@@ -67,11 +67,11 @@ function PopupDialogClass:Draw(viewPort)
 		design.Flaeche("tinte700", titleX + 2, y - 8, titleWidth + 4, 20)
 		design.Setze("goldHell")
 	else
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawImage(nil, titleX, y - 10, titleWidth + 8, 24)
-	SetDrawColor(0, 0, 0)
+	design.SetzeGrau(0)
 	DrawImage(nil, titleX + 2, y - 8, titleWidth + 4, 20)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	end
 	DrawString(titleX + 4, y - 7, "LEFT", 16, "VAR", title)
 	if self.scrollBarFunc then

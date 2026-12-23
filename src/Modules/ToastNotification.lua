@@ -214,13 +214,13 @@ function ToastNotification:Render()
 			local toastY = screenH - yOffset - toast.currentHeight
 
 			-- Toast background
-			SetDrawColor(0.85, 0.85, 0.85)
+			design.SetzeGrau(0.85)
 			DrawImage(nil, 0, toastY, 312, toast.currentHeight)
-			SetDrawColor(0.1, 0.1, 0.1)
+			design.SetzeGrau(0.1)
 			DrawImage(nil, 0, toastY + 4, 308, toast.currentHeight - 4)
 
 			-- Toast text
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawString(4, toastY + 8, "LEFT", 20, "VAR", toast.message:gsub("\n.*", ""))
 			DrawString(4, toastY + 28, "LEFT", 16, "VAR", toast.message:gsub("^[^\n]*\n?", ""))
 

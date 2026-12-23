@@ -18,7 +18,7 @@ _G.DrawStringWidth = function(h, f, t)
 	if type(t) ~= "string" then
 		return 0
 	end
-	return #t * (h or 16) * 0.55
+	return #t * (h or 16) * 0.45
 end
 
 local fehler = 0
@@ -115,6 +115,12 @@ ohneAlt.modeNotes = nil
 if os.getenv("DBG_POS") then for k,v in pairs(s2) do if k:find("ctTab") or k:find("nav") or k:find("statBox") then print("DBG", k, v[1], v[2], v[3], v[4]) end end end
 	pruefe("Experte: Seitenleiste ohne neue Ueberlappung", ueberlappungen(ohneAlt, 308), "")
 pruefe("Experte: Original-Kennwertliste sichtbar", s2.statBox ~= nil, true)
+-- BuildSchmiede DE (0.3.5): Navigationsleiste im Experten-Modus
+-- (Spalte 1: Baum/Fertigkeiten, Items/Berechnungen, Konfiguration/Notizen; Spalte 2 ab x=152)
+if s2.modeNotes and s2.modeConfig then
+pruefe("Experte: Konfiguration beruehrt Notizen nicht", s2.modeConfig[1] + s2.modeConfig[3] <= s2.modeNotes[1], true)
+pruefe("Experte: Notizen endet vor dem Panelrand", s2.modeNotes[1] + s2.modeNotes[3] <= 308, true)
+end
 pruefe("Experte: Kasten versteckt", s2.emStats, nil)
 
 -- Teil 2b (0.3.2): Baum-Leiste und Fertigkeiten-Set-Auswahl mit deutschen Texten

@@ -11,7 +11,7 @@ function ConfigSetListClass:ConfigSetListControl(anchor, rect, configTab)
 	self:ListControl(anchor, rect, 16, "VERTICAL", true, configTab.configSetOrderList)
 	self.configTab = configTab
 	self.configSetService = new("ConfigSetService"):ConfigSetService(configTab)
-	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, 60, 18}, L("Copy"), function()
+	self.controls.copy = new("ButtonControl"):ButtonControl({"BOTTOMLEFT",self,"TOP"}, {2, -4, design.KnopfBreite(L("Copy"), 60), 18}, L("Copy"), function()
 		self:CopyConfigSet(self.selValue)
 	end)
 	self.controls.copy.enabled = function()
@@ -23,7 +23,7 @@ function ConfigSetListClass:ConfigSetListControl(anchor, rect, configTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, L("Rename"), function()
+	self.controls.rename = new("ButtonControl"):ButtonControl({"BOTTOMRIGHT",self,"TOP"}, {-2, -4, design.KnopfBreite(L("Rename"), 60), 18}, L("Rename"), function()
 		self:RenameConfigSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()

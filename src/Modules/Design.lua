@@ -140,4 +140,89 @@ function design.Status(name)
 	return design.RGB(name) ~= nil and name or "text"
 end
 
+-- Kuerzt Text auf eine Breite mit "...", ohne einen Farbcode (^xRRGGBB, ^7 ...) zu zerschneiden.
+function design.KuerzeFarbcode(text, maxBreite, groesse, font)
+	if type(text) ~= "string" or not maxBreite or maxBreite <= 0 or type(DrawStringWidth) ~= "function" then
+		return text
+	end
+	groesse = groesse or 14
+	font = font or "VAR"
+	local punkt = "..."
+	if DrawStringWidth(groesse, font, text) <= maxBreite then
+		return text
+	end
+	local lo, hi = 0, #text
+	while lo < hi do
+		local mitte = math.floor((lo + hi + 1) / 2)
+		if DrawStringWidth(groesse, font, text:sub(1, mitte) .. punkt) <= maxBreite then
+			lo = mitte
+		else
+			hi = mitte - 1
+		end
+	end
+	-- nicht mitten in einem Farbcode enden (z. B. "^xAF" oder "^")
+	local teil = text:sub(1, lo)
+	while teil:sub(-1) == "^" or teil:match("%^x?%x?%x?$") ~= nil do
+		teil = teil:sub(1, -2)
+	end
+	return teil .. punkt
+end
+
+-- BuildSchmiede DE: Knopfbreite an die (laengere) deutsche Beschriftung anpassen.
+-- mindest = bisherige feste Breite; im Englischen bleibt sie damit unveraendert.
+-- text ist der englische Schluessel; er wird hier uebersetzt (L()).
+function design.KnopfBreite(text, mindest, groesse)
+	mindest = mindest or 60
+	if type(text) ~= "string" or type(DrawStringWidth) ~= "function" then
+		return mindest
+	end
+	if type(L) == "function" then
+		text = L(text)
+	end
+	local ohneFarbcodes = type(StripEscapes) == "function" and StripEscapes(text) or text
+	local b = DrawStringWidth(groesse or 16, "VAR", ohneFarbcodes) + 16
+	if b > mindest then
+		return b
+	end
+	return mindest
+end
+
+-- BuildSchmiede DE: Die Original-Oberflaeche zeichnet Flaechen und Rahmen mit
+-- grauen Toenen (SetDrawColor(g, g, g)). Diese Abbildung uebertraegt sie auf die
+-- warme Tinte-/Linien-Skala der Designstudie 2.0. Nicht gelistete Werte bleiben.
+local grauTabelle = {
+	[0] = "tinte900",
+	[0.05] = "tinte850",
+	[0.08] = "tinte850",
+	[0.1] = "tinte800",
+	[0.12] = "tinte800",
+	[0.15] = "tinte700",
+	[0.17] = "tinte700",
+	[0.18] = "tinte700",
+	[0.2] = "tinte700",
+	[0.25] = "tinte600",
+	[0.3] = "tinte600",
+	[0.33] = "textSchwach",
+	[0.4] = "linie",
+	[0.5] = "linieHell",
+	[0.6] = "linieHell",
+	[0.66] = "linie",
+	[0.7] = "linieHell",
+	[0.75] = "linieHell",
+	[0.8] = "linieHell",
+	[0.85] = "linieHell",
+	[0.9] = "linieHell",
+	[1] = "text",
+}
+
+function design.SetzeGrau(wert, alpha)
+	wert = tonumber(wert) or 0
+	local name = grauTabelle[wert]
+	if name then
+		design.Setze(name, alpha)
+	else
+		SetDrawColor(wert, wert, wert, alpha)
+	end
+end
+
 return design

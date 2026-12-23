@@ -42,7 +42,7 @@ function SkillListClass:SkillListControl(anchor, rect, skillsTab)
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and self.selValue.source == nil
 	end
-	self.controls.deleteAll = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.delete,"LEFT"}, {-4, 0, 86, 18}, L("Delete All"), function()
+	self.controls.deleteAll = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.delete,"LEFT"}, {-4, 0, design.KnopfBreite(L("Delete All"), 86), 18}, L("Delete All"), function()
 		main:OpenConfirmPopup(L("Delete All"), L("Are you sure you want to delete all socket groups in this build?"), L("Delete"), function()
 			wipeTable(self.list)
 			skillsTab:RebuildImbuedSupportBySlot()

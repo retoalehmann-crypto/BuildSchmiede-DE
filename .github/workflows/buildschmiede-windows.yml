@@ -53,6 +53,7 @@ jobs:
           pip3 install -q pillow
           python3 buildschmiede/tools/pruefe_fonts.py
           python3 buildschmiede/tools/pruefe_breiten.py
+          python3 buildschmiede/tools/pruefe_knopfbreiten.py --ci
           python3 buildschmiede/tools/schrift_vorschau.py --groessen 10,16,24,32 --ausgabe /tmp/schrift_vorschau.png
 
       - name: Sprachtests

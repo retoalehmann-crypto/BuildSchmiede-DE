@@ -477,11 +477,11 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	end
 
 	-- background shading currently must be drawn before text lines.  API change will allow something like the commented lines below
-	SetDrawColor(0, 0, 0, .85)
+	design.SetzeGrau(0, .85)
 	--SetDrawLayer(nil, GetDrawLayer() - 5)
 	DrawImage(nil, ttX, ttY + BORDER_WIDTH, totalDrawWidth - BORDER_WIDTH, maxColumnHeight - 2 * BORDER_WIDTH)
 	--SetDrawLayer(nil, GetDrawLayer())
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 
 	-- Item header (drawn within borders)
 	if self.tooltipHeader and main.showFlavourText and self.lines[1] and self.lines[1].text then
@@ -526,7 +526,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		-- Draw left cap first, then influence icon on top
 		DrawImage(getCachedImage(config.left), headerX, headerY, headerSideWidth, headerHeight)
 		if self.influenceHeader1 and config.allowInfluenceIcon then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(getCachedImage(headerInfluence[self.influenceHeader1]), headerX + 2, headerY + (headerHeight - (headerHeight/2))/2, headerHeight/2, headerHeight/2)
 		end
 
@@ -556,7 +556,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		-- Draw right cap
 		DrawImage(getCachedImage(config.right), headerX + headerTotalWidth - headerSideWidth, headerY, headerSideWidth, headerHeight)
 		if self.influenceHeader2 and config.allowInfluenceIcon then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(getCachedImage(headerInfluence[self.influenceHeader2]), headerX + headerTotalWidth - (headerHeight/2) - 2, headerY + (headerHeight - (headerHeight/2))/2, headerHeight/2, headerHeight/2)
 		end
 	end
@@ -574,7 +574,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 					firstSeparatorSkipped = true
 					skip = true
 				else
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 				end
 			elseif type(self.color) == "string" then
 				SetDrawColor(self.color)
@@ -587,7 +587,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 					for _, v in ipairs(line[1]) do
 						t_insert(args, v)
 					end
-					SetDrawColor(1,1,1)
+					design.SetzeGrau(1)
 					DrawImage(unpack(args))
 				else
 					DrawImage(unpack(line))
@@ -616,7 +616,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 				local y = line[2] - 5
 				local width = ttW - 8
 				local height = line[4] + 10
-				SetDrawColor(1,1,1,1)
+				design.SetzeGrau(1, 1)
 				DrawImage(bg, x + 4, y, width, height)
 
 				-- Restore color BEFORE DrawString
@@ -635,7 +635,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 				local textW = DrawStringWidth(size, font, text)
 				local strikeX = align == "CENTER_X" and (textX - textW / 2) or textX
 				local strikeY = textY + size / 2
-				SetDrawColor(0.75, 0.75, 0.75, 0.35)
+				design.SetzeGrau(0.75, 0.35)
 				DrawImage(nil, strikeX, strikeY, textW, 1.0)
 			end
 		end
@@ -657,7 +657,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	-- draw horizontal borders
 	DrawImage(nil, ttX, ttY, totalDrawWidth, BORDER_WIDTH) -- top
 	DrawImage(nil, ttX, ttY + maxColumnHeight - BORDER_WIDTH, totalDrawWidth, BORDER_WIDTH) -- bottom
-	SetDrawColor(1, 1, 1) -- Reset draw color to white as it messes with Spectre Library
+	design.SetzeGrau(1) -- Reset draw color to white as it messes with Spectre Library
 
 	-- draw child tooltips for item skills. these are placed directly to the right of the main
 	-- tooltip, growing downwards, unless they would go outside the viewport, in which case they

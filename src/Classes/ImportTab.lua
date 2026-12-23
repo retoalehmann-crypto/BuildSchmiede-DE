@@ -82,7 +82,7 @@ local function addOAuthControls(self)
 		end)
 
 	self.controls.logoutApiButton = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.charImportStatusLabel, "TOPRIGHT" },
-		{ labelSpacing, 0, 170, 16 }, L("^7Logout from Path of Exile API"), function()
+		{labelSpacing, 0, design.KnopfBreite(L("^7Logout from Path of Exile API"), 170), 16}, L("^7Logout from Path of Exile API"), function()
 			main.api:ResetDetails()
 			main:SaveSettings()
 		end)
@@ -162,7 +162,7 @@ local function addOAuthControls(self)
 	end
 
 	self.controls.authenticateButton = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.characterImportAnchor, "TOPLEFT" },
-		{ 0, 0, 200, 16 }, L("^7Authorize with Path of Exile"), function()
+		{0, 0, design.KnopfBreite(L("^7Authorize with Path of Exile"), 200), 16}, L("^7Authorize with Path of Exile"), function()
 			main.api:FetchAuthToken(function(errCode)
 				if errCode then
 					self.oauthErrCode = errCode
@@ -247,7 +247,7 @@ local function addOAuthControls(self)
 	self.controls.charImportHeader = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.charSelect, "BOTTOMLEFT" },
 		{ 0, rowSpacing, 200, 16 }, L("^7Import:"))
 	self.controls.charImportTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.charImportHeader, "RIGHT" },
-		{ labelSpacing, 0, 170, 20 }, L("Passive Tree and Jewels"), function()
+		{labelSpacing, 0, design.KnopfBreite(L("Passive Tree and Jewels"), 170), 20}, L("Passive Tree and Jewels"), function()
 			local realm = self.controls.accountRealm:GetSelValue()
 			local league = self.controls.charSelectLeague:GetSelValue()
 			local selectedName = self.controls.charSelect:GetSelValue().label
@@ -284,7 +284,7 @@ local function addOAuthControls(self)
 	self.controls.charImportTreeClearJewels = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportTree, "RIGHT" },
 		{ 90, 0, 18 }, L("Delete jewels:"), nil, L("Delete all equipped jewels when importing."), true)
 	self.controls.charImportItems = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.charImportTree, "BOTTOMLEFT" },
-		{ 0, rowSpacing, 110, 20 }, L("Items and Skills"), function()
+		{0, rowSpacing, design.KnopfBreite(L("Items and Skills"), 110), 20}, L("Items and Skills"), function()
 			local realm = self.controls.accountRealm:GetSelValue()
 			local league = self.controls.charSelectLeague:GetSelValue()
 			local selectedName = self.controls.charSelect:GetSelValue().label
@@ -427,7 +427,7 @@ local function addAccountNameControls(self)
 	self.controls.siteCharImportHeader = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.siteCharSelect, "BOTTOMLEFT" },
 		{ 0, 16, 200, 16 }, L("^7Import:"))
 	self.controls.siteCharImportTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.siteCharImportHeader, "RIGHT" },
-		{ 8, 0, 170, 20 }, L("Passive Tree and Jewels"), function()
+		{8, 0, design.KnopfBreite(L("Passive Tree and Jewels"), 170), 20}, L("Passive Tree and Jewels"), function()
 			local realm = self.controls.siteAccountRealm:GetSelValue()
 			if self.build.spec:CountAllocNodes() > 0 then
 				main:OpenConfirmPopup(L("Character Import"), L("Importing the passive tree will overwrite your current tree."),
@@ -445,7 +445,7 @@ local function addAccountNameControls(self)
 	self.controls.siteCharImportTreeClearJewels = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.siteCharImportTree, "RIGHT" },
 		{ 90, 0, 18 }, L("Delete jewels:"), nil, L("Delete all equipped jewels when importing."), true)
 	self.controls.siteCharImportItems = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.siteCharImportTree, "LEFT" },
-		{ 0, 36, 110, 20 }, L("Items and Skills"), function()
+		{0, 36, design.KnopfBreite(L("Items and Skills"), 110), 20}, L("Items and Skills"), function()
 			local realm = self.controls.siteAccountRealm:GetSelValue()
 			self:DownloadItems(realm)
 			self:SetPredefinedBuildName()
@@ -464,7 +464,7 @@ local function addAccountNameControls(self)
 		L("^7Tip: After you finish importing a character, make sure you update the bandit choice,\nas it can only be imported by logging in above."))
 
 	self.controls.siteCharClose = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.siteCharImportHeader, "BOTTOMLEFT" },
-		{ 0, 90, 60, 20 }, L("Close"), function()
+		{0, 90, design.KnopfBreite(L("Close"), 60), 20}, L("Close"), function()
 		self.charImportMode = "GETACCOUNTNAME"
 		self.charImportStatus = "Idle"
 	end)
@@ -512,7 +512,7 @@ function ImportTabClass:ImportTab(build)
 	self.controls.generateCodeOut.enabled = function()
 		return #self.controls.generateCodeOut.buf > 0
 	end
-	self.controls.generateCodeCopy = new("ButtonControl"):ButtonControl({"LEFT",self.controls.generateCodeOut,"RIGHT"}, {8, 0, 60, 20}, L("Copy"), function()
+	self.controls.generateCodeCopy = new("ButtonControl"):ButtonControl({"LEFT",self.controls.generateCodeOut,"RIGHT"}, {8, 0, design.KnopfBreite(L("Copy"), 60), 20}, L("Copy"), function()
 		Copy(self.controls.generateCodeOut.buf)
 		self.controls.generateCodeOut:SetText("")
 	end)

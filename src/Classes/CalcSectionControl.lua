@@ -192,7 +192,7 @@ function CalcSectionClass:Draw(viewPort, noTooltip)
 	SetDrawLayer(nil, -10)
 	SetDrawColor(self.colour)
 	DrawImage(nil, x, y, width, height)
-	SetDrawColor(0.10, 0.10, 0.10)
+	design.SetzeGrau(0.10)
 	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
 
 	self:DrawContent(x, y, width, actor, viewPort, false, noTooltip)
@@ -394,7 +394,7 @@ function CalcSectionClass:DrawOverlay(viewPort, inputEvents)
 	SetDrawLayer(10)
 
 	-- Draw background
-	SetDrawColor(0.08, 0.08, 0.08, 0.95)
+	design.SetzeGrau(0.08, 0.95)
 	DrawImage(nil, x, y, overlayWidth, totalHeight)
 
 	-- Draw border
@@ -405,9 +405,9 @@ function CalcSectionClass:DrawOverlay(viewPort, inputEvents)
 	DrawImage(nil, x + overlayWidth - 1, y, 1, totalHeight)
 
 	-- Draw header
-	SetDrawColor(0.18, 0.18, 0.18)
+	design.SetzeGrau(0.18)
 	DrawImage(nil, x + 1, y + 1, overlayWidth - 2, 22)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	local cbx = x + overlayWidth - 16
 	local cby = y + 3
 	DrawImageQuad(nil, cbx + 3, cby + 5, cbx + 5, cby + 3, cbx + 13, cby + 11, cbx + 11, cby + 13)

@@ -56,7 +56,7 @@ function listMode:Init(selBuildName, subPath)
 	self.controls.new = new("ButtonControl"):ButtonControl({"TOP",self.anchor,"TOP"}, {-259, 0, 70, 20}, L("New"), function()
 		main:SetMode("BUILD", false, L("Unnamed build"))
 	end)
-	self.controls.importBtn = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.new,"LEFT"}, {-8, 0, 120, 20}, L("Import Build"), function()
+	self.controls.importBtn = new("ButtonControl"):ButtonControl({"RIGHT",self.controls.new,"LEFT"}, {-8, 0, design.KnopfBreite(L("Import Build"), 120), 20}, L("Import Build"), function()
 		buildImport.Dialog({
 			titel = L("Import build"),
 			okText = L("Import"),

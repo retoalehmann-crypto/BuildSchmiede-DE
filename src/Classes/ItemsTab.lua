@@ -144,7 +144,7 @@ function ItemsTabClass:ItemsTab(build)
 		end
 	end
 	self.controls.setLabel = new("LabelControl"):LabelControl({"RIGHT",self.controls.setSelect,"LEFT"}, {-2, 0, 0, 16}, L("^7Item set:"))
-	self.controls.setManage = new("ButtonControl"):ButtonControl({"LEFT",self.controls.setSelect,"RIGHT"}, {4, 0, 90, 20}, L("Manage..."), function()
+	self.controls.setManage = new("ButtonControl"):ButtonControl({"LEFT",self.controls.setSelect,"RIGHT"}, {4, 0, design.KnopfBreite(L("Manage..."), 90), 20}, L("Manage..."), function()
 		self:OpenItemSetManagePopup()
 	end)
 
@@ -245,7 +245,7 @@ function ItemsTabClass:ItemsTab(build)
 		return #self.controls.specSelect.list > 1
 	end
 	prevSlot = self.controls.specSelect
-	self.controls.specButton = new("ButtonControl"):ButtonControl({"LEFT",prevSlot,"RIGHT"}, {4, 0, 90, 20}, L("Manage..."), function()
+	self.controls.specButton = new("ButtonControl"):ButtonControl({"LEFT",prevSlot,"RIGHT"}, {4, 0, design.KnopfBreite(L("Manage..."), 90), 20}, L("Manage..."), function()
 		self.build.treeTab:OpenSpecManagePopup()
 	end)
 	self.controls.specLabel = new("LabelControl"):LabelControl({"RIGHT",prevSlot,"LEFT"}, {-2, 0, 0, 16}, L("^7Passive tree:"))
@@ -339,13 +339,13 @@ function ItemsTabClass:ItemsTab(build)
 		return self.controls.selectDB.selIndex == 3
 	end
 	-- Create/import item
-	self.controls.craftDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",main.portraitMode and self.controls.setManage or self.controls.itemList,"TOPRIGHT"}, {20, main.portraitMode and 0 or -20, 150, 20}, L("Craft item..."), function()
+	self.controls.craftDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",main.portraitMode and self.controls.setManage or self.controls.itemList,"TOPRIGHT"}, {20, main.portraitMode and 0 or -20, design.KnopfBreite(L("Craft item..."), 150), 20}, L("Craft item..."), function()
 		self:CraftItem()
 	end)
 	self.controls.craftDisplayItem.shown = function()
 		return self.displayItem == nil
 	end
-	self.controls.newDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.craftDisplayItem,"TOPRIGHT"}, {8, 0, 140, 20}, L("Create custom..."), function()
+	self.controls.newDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.craftDisplayItem,"TOPRIGHT"}, {8, 0, design.KnopfBreite(L("Create custom..."), 140), 20}, L("Create custom..."), function()
 		self:EditDisplayItemText()
 	end)
 	self.controls.displayItemTip = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.craftDisplayItem,"BOTTOMLEFT"}, {0, 8, 100, 16},
@@ -367,24 +367,25 @@ holding Shift will put it in the second.]]))
 	self.displayItemTooltip = new("Tooltip"):Tooltip()
 	self.displayItemTooltip.maxWidth = 458
 	self.anchorDisplayItem = new("Control"):Control({"TOPLEFT",main.portraitMode and self.controls.setManage or self.controls.itemList,"TOPRIGHT"}, {20, main.portraitMode and 0 or -20, 0, 0})
-	self.anchorDisplayItem.shown = function()
+		self.anchorDisplayItem.shown = function()
 		return self.displayItem ~= nil
 	end
-	self.controls.addDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",self.anchorDisplayItem,"TOPLEFT"}, {0, 0, 100, 20}, "", function()
+	-- BuildSchmiede DE: Beschriftung uebersetzen und Breite an den Text anpassen
+	self.controls.addDisplayItem = new("ButtonControl"):ButtonControl({"TOPLEFT",self.anchorDisplayItem,"TOPLEFT"}, {0, 0, design.KnopfBreite(L("Add to build"), 100), 20}, "", function()
 		self:AddDisplayItem()
 	end)
 	self.controls.addDisplayItem.label = function()
-		return self.items[self.displayItem.id] and "Save" or "Add to build"
+		return L(self.items[self.displayItem.id] and "Save" or "Add to build")
 	end
-	self.controls.editDisplayItem = new("ButtonControl"):ButtonControl({"LEFT",self.controls.addDisplayItem,"RIGHT"}, {8, 0, 100, 20}, L("Edit..."), function()
+	self.controls.editDisplayItem = new("ButtonControl"):ButtonControl({"LEFT",self.controls.addDisplayItem,"RIGHT"}, {8, 0, design.KnopfBreite(L("Edit..."), 100), 20}, L("Edit..."), function()
 		self:EditDisplayItemText()
 	end)
-	self.controls.removeDisplayItem = new("ButtonControl"):ButtonControl({"LEFT",self.controls.editDisplayItem,"RIGHT"}, {8, 0, 60, 20}, L("Cancel"), function()
+	self.controls.removeDisplayItem = new("ButtonControl"):ButtonControl({"LEFT",self.controls.editDisplayItem,"RIGHT"}, {8, 0, design.KnopfBreite(L("Cancel"), 60), 20}, L("Cancel"), function()
 		self:SetDisplayItem()
 	end)
 
 	self.controls.displayItemBuySimilar = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.removeDisplayItem, "RIGHT", true },
-		{ 8, 0, 112, 20 }, L("Buy similar"), function()
+		{8, 0, design.KnopfBreite(L("Buy similar"), 112), 20}, L("Buy similar"), function()
 			local itemSlot = self:GetComparisonSlotNameForItem(self.displayItem)
 			buySimilar.openPopup(self.displayItem, itemSlot, self.build)
 		end)
@@ -555,7 +556,7 @@ holding Shift will put it in the second.]]))
 	self.controls.displayItemEnchant.shown = function()
 		return self.displayItem and self.displayItem.enchantments
 	end
-	self.controls.displayItemEnchant2 = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.displayItemEnchant, "TOPRIGHT", true }, { 8, 0, 170, 20 }, L("Change Enchantment 2..."), function()
+	self.controls.displayItemEnchant2 = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.displayItemEnchant, "TOPRIGHT", true }, {8, 0, design.KnopfBreite(L("Change Enchantment 2..."), 170), 20}, L("Change Enchantment 2..."), function()
 		self:EnchantDisplayItem(2)
 	end)
 	self.controls.displayItemEnchant2.shown = function()
@@ -600,7 +601,7 @@ holding Shift will put it in the second.]]))
 	self.controls.displayItemCorrupt.shown = function()
 		return self.displayItem and self.displayItem.corruptible
 	end
-	self.controls.displayItemAddImplicit = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemCorrupt,"TOPRIGHT",true}, {8, 0, 240, 20}, L("Add Implicit..."), function()
+	self.controls.displayItemAddImplicit = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemCorrupt,"TOPRIGHT",true}, {8, 0, design.KnopfBreite(L("Add Implicit..."), 240), 20}, L("Add Implicit..."), function()
 		addImplicit.AddImplicitToDisplayItem(self, self.displayItem)
 	end)
 	self.controls.displayItemAddImplicit.shown = function()
@@ -1028,7 +1029,7 @@ holding Shift will put it in the second.]]))
 	self.controls.displayItemSectionCustom.shown = function()
 		return self.displayItem ~= nil
 	end
-	self.controls.displayItemAddCustom = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemSectionCustom,"TOPLEFT"}, {0, 0, 180, 20}, L("Add modifier..."), function()
+	self.controls.displayItemAddCustom = new("ButtonControl"):ButtonControl({"TOPLEFT",self.controls.displayItemSectionCustom,"TOPLEFT"}, {0, 0, design.KnopfBreite(L("Add modifier..."), 180), 20}, L("Add modifier..."), function()
 		self:AddCustomModifierToDisplayItem()
 	end)
 	self.controls.displayItemAddCustom.shown = function()
@@ -1114,7 +1115,7 @@ holding Shift will put it in the second.]]))
 	box.RealDraw = box.Draw
 	function box:Draw(...)
 		local x, y = self:GetPos()
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawImage(foulbornIcon, x - 24, y - 1, 20, 20)
 		return box:RealDraw(...)
 	end
@@ -1197,7 +1198,7 @@ holding Shift will put it in the second.]]))
 		box.RealDraw = box.Draw
 		function box:Draw(...)
 			local x, y = self:GetPos()
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(foulbornIcon, x - 24, y, 20, 20)
 			return box:RealDraw(...)
 		end
@@ -1619,9 +1620,9 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 			if line.modLine and line.bounds then
 				local b = line.bounds
 				if cursorX >= b.x and cursorX <= b.x + b.width and cursorY >= b.y and cursorY <= b.y + b.height then
-					SetDrawColor(1, 1, 1, 0.15)
+					design.SetzeGrau(1, 0.15)
 					DrawImage(nil, b.x, b.y, b.width, b.height)
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 
 					for id, event in ipairs(inputEvents) do
 						if event.type == "KeyDown" and event.key:match("BUTTON") then
@@ -3558,7 +3559,7 @@ function ItemsTabClass:CorruptDisplayItem()
 		end
 		controls.implicitCannotBeChangedLabel.shown = implicitNum > 0 and not canChangeImplicits
 	end
-	controls.implicits = new("ButtonControl"):ButtonControl({ "TOPLEFT", nil, "TOPLEFT" }, { 5, 5, 165, 20 }, L("Implicits"),
+	controls.implicits = new("ButtonControl"):ButtonControl({ "TOPLEFT", nil, "TOPLEFT" }, {5, 5, design.KnopfBreite(L("Implicits"), 165), 20}, L("Implicits"),
 		function()
 			local implicitNum = currentModType ~= "ScourgeUpside" and itemMaxCorruptImplicits or 4
 			local canChangeImplicits = currentModType ~= "Corrupted" or not self.displayItem.implicitsCannotBeChanged

@@ -266,7 +266,7 @@ function hub:zeichneCharaktere(x, y, w, h)
 	local lx = x + 16
 	local grau = { 0.6, 0.6, 0.6 }
 	local weiss = { 1, 1, 1 }
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, lx, y + hub.CHAR_START - 6, w - 32, 1)
 	drawText(lx, y + hub.CHAR_START, 18, weiss, L("My characters"))
 	local zeilen = hub:charZeilen()
@@ -305,7 +305,7 @@ function hub:zeichne(modus)
 		design.Rahmen("linie", x, y, w, h)
 		design.Flaeche("goldDunkel", x + 1, y + 1, w - 2, 2)
 	else
-		SetDrawColor(0.08, 0.08, 0.08)
+		design.SetzeGrau(0.08)
 		DrawImage(nil, x, y, w, h)
 		SetDrawColor(0.78, 0.64, 0.36)
 		DrawImage(nil, x, y, w, 3)
@@ -335,7 +335,7 @@ function hub:zeichne(modus)
 	local klasse = (build.ascendClassName and build.ascendClassName ~= "None" and build.ascendClassName)
 		or build.className or "?"
 	local farbe = colorCodes[(build.className or ""):upper()] or "^7"
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(lx, y + 46, "LEFT", 16, "VAR",
 		farbe .. klasse .. "   ^7" .. s_format(L("Level %d"), build.level or 1))
 	-- Hauptfertigkeit
@@ -345,7 +345,7 @@ function hub:zeichne(modus)
 	end
 	drawText(lx, y + 70, 16, grau, s_format(L("Main skill: %s"), kuerzeText(fertigkeit or "-", w - 120, 16)))
 	-- Datei und Aenderungsdatum
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, lx, y + 98, w - 32, 1)
 	drawText(lx, y + 106, 16, grau, kuerzeText((build.subPath or "") .. (build.fileName or ""), w - 32, 16))
 	if build.modified and build.modified > 0 then

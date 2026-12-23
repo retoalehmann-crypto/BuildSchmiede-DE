@@ -44,41 +44,41 @@ function DraggerClass:Draw(viewPort, noTooltip)
 	local locked = self:GetProperty("locked")
 
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver or locked then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	DrawImage(nil, x, y, width, height)
 	if not enabled then
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	elseif self.clicked and mOver then
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	elseif mOver or locked then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	else
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	end
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	if self.image then
 		if enabled then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 		else
-			SetDrawColor(0.33, 0.33, 0.33)
+			design.SetzeGrau(0.33)
 		end
 		DrawImage(self.image, x + 2, y + 2, width - 4, height - 4)
 		if self.clicked and mOver then
-			SetDrawColor(1, 1, 1, 0.5)
+			design.SetzeGrau(1, 0.5)
 			DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 		end
 	end
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver or locked or self.dragging then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	local label = self:GetProperty("label")
 	if label == "+" then

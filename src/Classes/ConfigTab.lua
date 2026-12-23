@@ -50,7 +50,7 @@ function CustomModBlockClass:CustomModBlockControl(anchor, rect, configTab, bloc
 		configTab.build.buildFlag = true
 	end)
 
-	self.controls.addModBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.titleEdit, "RIGHT"}, {6, 0, 58, 18}, L("^7Add Mod"), function()
+	self.controls.addModBtn = new("ButtonControl"):ButtonControl({"LEFT", self.controls.titleEdit, "RIGHT"}, {6, 0, design.KnopfBreite(L("^7Add Mod"), 58), 18}, L("^7Add Mod"), function()
 		configModBrowser.OpenAddModPopup(self.configTab, blockData)
 	end)
 
@@ -174,7 +174,7 @@ function ConfigTabClass:ConfigTab(build)
 		return #self.configSetOrderList > 1
 	end
 	self.controls.setLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.setSelect, "LEFT" }, { -2, 0, 0, 16 }, L("^7Config set:"))
-	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, { 4, 0, 90, 20 }, L("Manage..."), function()
+	self.controls.setManage = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.setSelect, "RIGHT" }, {4, 0, design.KnopfBreite(L("Manage..."), 90), 20}, L("Manage..."), function()
 		self:OpenConfigSetManagePopup()
 	end)
 

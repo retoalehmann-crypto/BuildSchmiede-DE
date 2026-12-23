@@ -535,11 +535,11 @@ local l = self:layout()
 			design.Flaeche("tinte800", endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
 		end
 	else
-	SetDrawColor(0.12, 0.12, 0.12)
+	design.SetzeGrau(0.12)
 	DrawImage(nil, 0, 0, main.screenW, o)
 	-- Flaeche rechts (Knoepfe) etwas heller abheben
 	if l.scrollbar then
-	SetDrawColor(0.17, 0.17, 0.17)
+	design.SetzeGrau(0.17)
 	DrawImage(nil, endeInhalt + 6, 0, main.screenW - endeInhalt - 6, o - 2)
 	end
 	end
@@ -554,7 +554,7 @@ local w = l.breiten[i]
 	design.Flaeche("tinte700", x - 1, 2, w + 2, o - 4)
 	design.Flaeche("gold", x - 1, 2, 3, o - 4)
 	else
-	SetDrawColor(0.33, 0.33, 0.33)
+	design.SetzeGrau(0.33)
 	DrawImage(nil, x - 1, 2, w + 2, o - 4)
 	SetDrawColor(0.78, 0.64, 0.36)
 	DrawImage(nil, x - 1, o - 6, w + 2, 3)
@@ -563,7 +563,7 @@ local w = l.breiten[i]
 	if design then
 	design.Flaeche("tinte850", x, 4, w, o - 8)
 	else
-	SetDrawColor(0.08, 0.08, 0.08)
+	design.SetzeGrau(0.08)
 	DrawImage(nil, x, 4, w, o - 8)
 	end
 	end
@@ -573,7 +573,7 @@ local w = l.breiten[i]
 	if design then
 	design.Flaeche("linie", 0, o - 2, main.screenW, 2)
 	else
-	SetDrawColor(0.85, 0.85, 0.85)
+	design.SetzeGrau(0.85)
 	DrawImage(nil, 0, o - 2, main.screenW, 2)
 	end
 end

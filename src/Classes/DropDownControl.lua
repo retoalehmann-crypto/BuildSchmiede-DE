@@ -10,7 +10,7 @@ local m_floor = math.floor
 
 local function drawStrikethrough(label, y, lineHeight)
 	local strWidth = DrawStringWidth(lineHeight, "VAR", label or "")
-	SetDrawColor(0.6, 0.6, 0.6)
+	design.SetzeGrau(0.6)
 	DrawImage(nil, 0, y + lineHeight / 2, strWidth, 1)
 end
 
@@ -136,7 +136,7 @@ function DropDownClass:DrawSearchHighlights(label, searchInfo, x, y, width, heig
 
 			DrawImage(nil, startX, y, endX - startX, height)
 		end
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	end
 end
 
@@ -271,14 +271,14 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 	else
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver or self.dropped then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	elseif self.borderFunc then
 		local r, g, b = self.borderFunc()
 		SetDrawColor(r, g, b)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	end
 	DrawImage(nil, x, y, width, height)
@@ -296,19 +296,19 @@ function DropDownClass:Draw(viewPort, noTooltip)
 			design.Setze("tinte700")
 		end
 	elseif not enabled or self.dropped then
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	elseif mOver then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	else
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	end
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver or self.dropped then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	main:DrawArrow(x + width - height/2, y + height/2, height/2, height/2, "DOWN")
 	if self.dropped then
@@ -316,7 +316,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		if design then
 			design.Setze("tinte850")
 		else
-			SetDrawColor(0, 0, 0)
+			design.SetzeGrau(0)
 		end
 		DrawImage(nil, x + 1, dropY + 1, self.droppedWidth - 2, dropExtra - 2)
 		SetDrawLayer(nil, 0)
@@ -340,13 +340,13 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		if design then
 			design.Setze("goldHell")
 		else
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 		end
 	else
 		if design then
 			design.Setze("textSchwach")
 		else
-			SetDrawColor(0.66, 0.66, 0.66)
+			design.SetzeGrau(0.66)
 		end
 	end
 	-- draw selected label or search term
@@ -386,17 +386,17 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	if selDetail ~= nil then
 		local dx = DrawStringWidth(lineHeight, "VAR", selDetail)
 		if not enabled or self.dropped then
-			SetDrawColor(0, 0, 0)
+			design.SetzeGrau(0)
 		elseif mOver then
-			SetDrawColor(0.33, 0.33, 0.33)
+			design.SetzeGrau(0.33)
 		else
-			SetDrawColor(0, 0, 0)
+			design.SetzeGrau(0)
 		end
 		DrawImage(nil, width - dx - 4 - 22, 0, width - 4, lineHeight)
 		if enabled then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 		else
-			SetDrawColor(0.66, 0.66, 0.66)
+			design.SetzeGrau(0.66)
 		end
 		DrawString(width - dx - 22, 0, "LEFT", lineHeight, "VAR", selDetail)
 	end
@@ -437,14 +437,14 @@ function DropDownClass:Draw(viewPort, noTooltip)
 				local y = (dropIndex - 1) * lineHeight - scrollBar.offset
 				-- highlight background if hovered
 				if index == self.hoverSel then
-					SetDrawColor(0.33, 0.33, 0.33)
+					design.SetzeGrau(0.33)
 					DrawImage(nil, 0, y, width - 4, lineHeight)
 				end
 				-- highlight font color if hovered or selected
 				if index == self.hoverSel or index == self.selIndex then
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 				else
-					SetDrawColor(0.66, 0.66, 0.66)
+					design.SetzeGrau(0.66)
 				end
 				-- draw actual item label with search match highlight if available
 				local label = nil
@@ -459,32 +459,32 @@ function DropDownClass:Draw(viewPort, noTooltip)
 				if type(listVal) == "table" and listVal.strikethrough then
 					drawStrikethrough(label, y, lineHeight)
 					if index == self.hoverSel or index == self.selIndex then
-						SetDrawColor(1, 1, 1)
+						design.SetzeGrau(1)
 					else
-						SetDrawColor(0.66, 0.66, 0.66)
+						design.SetzeGrau(0.66)
 					end
 				end
 				if detail ~= nil then
 					local detail = listVal.detail
 					local dx = DrawStringWidth(lineHeight, "VAR", detail)
 					if index == self.hoverSel then
-						SetDrawColor(0.33, 0.33, 0.33)
+						design.SetzeGrau(0.33)
 					else
-						SetDrawColor(0, 0, 0)
+						design.SetzeGrau(0)
 					end
 					DrawImage(nil, listWidth - dx - 6, y, dx + 6, lineHeight)
 					-- highlight font color if hovered or selected
 					if index == self.hoverSel or index == self.selIndex then
-						SetDrawColor(1, 1, 1)
+						design.SetzeGrau(1)
 					else
-						SetDrawColor(0.66, 0.66, 0.66)
+						design.SetzeGrau(0.66)
 					end
 					DrawString(listWidth - dx - 2, y, "LEFT", lineHeight, "VAR", detail)
 				end
 				self:DrawSearchHighlights(label, searchInfo, 0, y, width - 4, lineHeight)
 			end
 		end
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		if self:IsSearchActive() and self:GetMatchCount() == 0 then
 			DrawString(0, 0 , "LEFT", lineHeight, "VAR", L("<No matches>"))
 		end
