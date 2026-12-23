@@ -56,6 +56,8 @@ aufraeumen() {
 trap aufraeumen EXIT
 
 cd "$PAKET" || exit 2
+# DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
+DEBUG_POPUP="${DEBUG_POPUP:-}"
 # BuildSchmiede DE 0.3.6: zusaetzlich die Experten-Ansicht mit Navigationsleiste
 # fotografieren (EXPERTE=0 schaltet das ab). PoB liest Settings.xml aus dem
 # Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building\Path of Building
@@ -69,8 +71,6 @@ if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	schreibe_einfach false
 fi
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-# DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
-DEBUG_POPUP="${DEBUG_POPUP:-}"
 timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
