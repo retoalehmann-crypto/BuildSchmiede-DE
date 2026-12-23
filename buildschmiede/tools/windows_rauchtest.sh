@@ -56,6 +56,18 @@ aufraeumen() {
 trap aufraeumen EXIT
 
 cd "$PAKET" || exit 2
+# BuildSchmiede DE 0.3.6: zusaetzlich die Experten-Ansicht mit Navigationsleiste
+# fotografieren (EXPERTE=0 schaltet das ab). PoB liest Settings.xml aus dem
+# Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building\Path of Building
+EXPERTE="${EXPERTE:-1}"
+SETTINGS_DIR="$WINEPREFIX/drive_c/users/$USER/Documents/Path of Building/Path of Building"
+schreibe_einfach() {
+	mkdir -p "$SETTINGS_DIR"
+	printf '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding>\n\t<EinfacheAnsicht an="%s"/>\n</PathOfBuilding>\n' "$1" > "$SETTINGS_DIR/Settings.xml"
+}
+if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
+	schreibe_einfach false
+fi
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
 # DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
 DEBUG_POPUP="${DEBUG_POPUP:-}"
@@ -142,6 +154,35 @@ for i in $(seq 1 40); do
 done
 rm -f "$AUSGABE/ladung.png"
 sleep 3
+
+# BuildSchmiede DE 0.3.6: Experten-Ansicht (einspaltige Navigationsleiste links)
+if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
+	echo "Experten-Ansicht: Navigationsleiste links"
+	klick "$(KX 100)" "$(KY 106)"; sleep 4      # Eintrag "Fertigkeitenbaum"
+	shot 8_experte_baum
+	klick "$(KX 100)" "$(KY 162)"; sleep 4      # Eintrag "Items"
+	shot 9_experte_items
+	klick "$(KX 100)" "$(KY 374)"; sleep 4      # Eintrag "Konfiguration"
+	shot 10_experte_konfiguration
+	pkill -f "Path of Building.exe" 2>/dev/null; sleep 3
+	pkill -f "timeout 2400" 2>/dev/null
+	# zurueck zur einfachen Ansicht fuer die weiteren Screens
+	schreibe_einfach true
+	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
+	sleep 45
+	for i in $(seq 1 40); do
+		pgrep -f "Path of Building.exe" > /dev/null || break
+		shot ladung
+		GR=$(gruen ladung)
+		echo "Ladebalken-Check (einfach) $i: g-r=${GR}"
+		if [ -n "$GR" ] && awk -v g="$GR" 'BEGIN { exit !(g < 0.05) }'; then
+			break
+		fi
+		sleep 30
+	done
+	rm -f "$AUSGABE/ladung.png"
+	sleep 3
+fi
 
 klick "$(KX 60)" "$(KY 88)"; sleep 4          # Tab "Baum"
 shot 1_baum
