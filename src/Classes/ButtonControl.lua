@@ -44,27 +44,50 @@ function ButtonClass:Draw(viewPort, noTooltip)
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
 	local locked = self:GetProperty("locked")
+	-- BuildSchmiede DE: Designstudie 2.0 - Knopfzustaende aus Modules/Design.lua
+	local zustand
 	if not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
-	elseif mOver or locked then
-		SetDrawColor(1, 1, 1)
-	else
-		SetDrawColor(0.5, 0.5, 0.5)
-	end
-	DrawImage(nil, x, y, width, height)
-	if not enabled then
-		SetDrawColor(0, 0, 0)
+		zustand = "gesperrt"
 	elseif self.clicked and mOver then
-		SetDrawColor(0.5, 0.5, 0.5)
+		zustand = "gedrueckt"
 	elseif mOver or locked then
-		SetDrawColor(0.33, 0.33, 0.33)
+		zustand = "hover"
 	else
-		SetDrawColor(0, 0, 0)
+		zustand = "normal"
 	end
-	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
+	local rahmenFarbe, fuellFarbe, textFarbe, dunklerText
+	if design then
+		rahmenFarbe, fuellFarbe, textFarbe, dunklerText = design.KnopfFarben(zustand, self:GetProperty("primaer"))
+	end
+	if rahmenFarbe then
+		design.Flaeche(rahmenFarbe, x, y, width, height)
+		design.Flaeche(fuellFarbe, x + 1, y + 1, width - 2, height - 2)
+	else
+		-- Rueckfallebene (altes Aussehen), falls das Design-Modul fehlt
+		if not enabled then
+			SetDrawColor(0.33, 0.33, 0.33)
+		elseif mOver or locked then
+			SetDrawColor(1, 1, 1)
+		else
+			SetDrawColor(0.5, 0.5, 0.5)
+		end
+		DrawImage(nil, x, y, width, height)
+		if not enabled then
+			SetDrawColor(0, 0, 0)
+		elseif self.clicked and mOver then
+			SetDrawColor(0.5, 0.5, 0.5)
+		elseif mOver or locked then
+			SetDrawColor(0.33, 0.33, 0.33)
+		else
+			SetDrawColor(0, 0, 0)
+		end
+		DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
+	end
 	if self.image then
 		if enabled then
 			SetDrawColor(1, 1, 1)
+		elseif textFarbe then
+			design.Setze(textFarbe)
 		else
 			SetDrawColor(0.33, 0.33, 0.33)
 		end
@@ -75,7 +98,15 @@ function ButtonClass:Draw(viewPort, noTooltip)
 		end
 	end
 	if enabled then
-		SetDrawColor(1, 1, 1)
+		if dunklerText then
+			design.Setze("tinte900")
+		elseif textFarbe then
+			design.Setze(textFarbe)
+		else
+			SetDrawColor(1, 1, 1)
+		end
+	elseif textFarbe then
+		design.Setze(textFarbe)
 	else
 		SetDrawColor(0.33, 0.33, 0.33)
 	end

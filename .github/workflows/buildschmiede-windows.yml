@@ -70,6 +70,7 @@ jobs:
           luajit ../buildschmiede/tools/test_layout.lua < /dev/null
           luajit ../buildschmiede/tools/test_begriffe.lua < /dev/null
           luajit ../buildschmiede/tools/test_gggprofil.lua < /dev/null
+          luajit ../buildschmiede/tools/test_design.lua < /dev/null
 
       - name: Schriftvorschau hochladen
         if: always()

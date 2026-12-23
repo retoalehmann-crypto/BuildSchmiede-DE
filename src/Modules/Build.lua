@@ -153,6 +153,8 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.controls.save.enabled = function()
 		return not self.dbFileName or self.unsaved
 	end
+	-- BuildSchmiede DE: genau ein Primaerknopf pro Ansicht (Designstudie 2.0)
+	self.controls.save.primaer = true
 	self.controls.saveAs = new("ButtonControl"):ButtonControl({"LEFT",self.controls.save,"RIGHT"}, {8, 0, knopfBreite(L("Save As"), 104), 20}, L("Save As"), function()
 		self:OpenSaveAsPopup()
 	end)
@@ -1556,18 +1558,29 @@ function buildMode:OnFrame(inputEvents)
 	-- BuildSchmiede DE: Tab-Leiste der offenen Builds
 	self.charakterTabs:zeichne()
 
-	-- Draw top bar background
-	SetDrawColor(0.2, 0.2, 0.2)
-	DrawImage(nil, 0, tabVersatz, main.screenW, 28)
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, 0, 28 + tabVersatz, main.screenW, 4)
-	DrawImage(nil, main.screenW/2 - 2, tabVersatz, 4, 28)
+	if design then
+		-- BuildSchmiede DE: Kopfleiste und Seitenleiste nach Designstudie 2.0
+		-- Kopfleiste Tinte 800 mit Gold-Linie, Seitenleiste Tinte 850 mit Linienrand
+		design.Flaeche("tinte800", 0, tabVersatz, main.screenW, 28)
+		design.Flaeche("linie", 0, 28 + tabVersatz, main.screenW, 2)
+		design.Flaeche("goldDunkel", 0, 30 + tabVersatz, main.screenW, 2)
+		design.Flaeche("linieHell", main.screenW / 2, tabVersatz + 4, 1, 20)
+		design.Flaeche("tinte850", 0, 32 + tabVersatz, sideBarWidth - 4, main.screenH - 32 - tabVersatz)
+		design.Flaeche("linie", sideBarWidth - 4, 32 + tabVersatz, 1, main.screenH - 32 - tabVersatz)
+	else
+		-- Draw top bar background
+		SetDrawColor(0.2, 0.2, 0.2)
+		DrawImage(nil, 0, tabVersatz, main.screenW, 28)
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, 0, 28 + tabVersatz, main.screenW, 4)
+		DrawImage(nil, main.screenW/2 - 2, tabVersatz, 4, 28)
 
-	-- Draw side bar background
-	SetDrawColor(0.1, 0.1, 0.1)
-	DrawImage(nil, 0, 32 + tabVersatz, sideBarWidth - 4, main.screenH - 32 - tabVersatz)
-	SetDrawColor(0.85, 0.85, 0.85)
-	DrawImage(nil, sideBarWidth - 4, 32 + tabVersatz, 4, main.screenH - 32 - tabVersatz)
+		-- Draw side bar background
+		SetDrawColor(0.1, 0.1, 0.1)
+		DrawImage(nil, 0, 32 + tabVersatz, sideBarWidth - 4, main.screenH - 32 - tabVersatz)
+		SetDrawColor(0.85, 0.85, 0.85)
+		DrawImage(nil, sideBarWidth - 4, 32 + tabVersatz, 4, main.screenH - 32 - tabVersatz)
+	end
 
 
 	local hovered = self.controls.statBox and self.controls.statBox.hoveredLine
