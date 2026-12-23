@@ -45,8 +45,11 @@ function ButtonClass:Draw(viewPort, noTooltip)
 	local mOver = self:IsMouseOver()
 	local locked = self:GetProperty("locked")
 	-- BuildSchmiede DE: Designstudie 2.0 - Knopfzustaende aus Modules/Design.lua
+	local aktiv = design and self:GetProperty("aktiv")
 	local zustand
-	if not enabled then
+	if aktiv and enabled and not mOver and not self.clicked then
+		zustand = "aktiv"
+	elseif not enabled then
 		zustand = "gesperrt"
 	elseif self.clicked and mOver then
 		zustand = "gedrueckt"
@@ -62,6 +65,10 @@ function ButtonClass:Draw(viewPort, noTooltip)
 	if rahmenFarbe then
 		design.Flaeche(rahmenFarbe, x, y, width, height)
 		design.Flaeche(fuellFarbe, x + 1, y + 1, width - 2, height - 2)
+		if aktiv then
+			-- linker Goldkante wie in der Navigationsleiste der Designstudie
+			design.Flaeche("gold", x, y + 1, 3, height - 2)
+		end
 	else
 		-- Rueckfallebene (altes Aussehen), falls das Design-Modul fehlt
 		if not enabled then

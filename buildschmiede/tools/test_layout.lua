@@ -112,7 +112,8 @@ for k, v in pairs(s2) do
 	ohneAlt[k] = v
 end
 ohneAlt.modeNotes = nil
-pruefe("Experte: Seitenleiste ohne neue Ueberlappung", ueberlappungen(ohneAlt, 308), "")
+if os.getenv("DBG_POS") then for k,v in pairs(s2) do if k:find("ctTab") or k:find("nav") or k:find("statBox") then print("DBG", k, v[1], v[2], v[3], v[4]) end end end
+	pruefe("Experte: Seitenleiste ohne neue Ueberlappung", ueberlappungen(ohneAlt, 308), "")
 pruefe("Experte: Original-Kennwertliste sichtbar", s2.statBox ~= nil, true)
 pruefe("Experte: Kasten versteckt", s2.emStats, nil)
 

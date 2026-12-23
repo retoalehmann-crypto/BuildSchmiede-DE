@@ -2456,3 +2456,6 @@ poe.ninja build overview (browser);poe.ninja-Buildübersicht (Browser)
 Note: %s requests per minute;Hinweis: %s Anfragen pro Minute
 
 Uses Lua pattern matching for complex searches.\nPrefix your search with "oil:" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc);Nutzt Lua-Muster für komplexe Suchen.\nStelle "oil:" voran, um nach Salbungsrezepten zu suchen.\nFür mehrere Begriffe: (increased.fire.damage|increased.area.of.effect|usw.)
+
+Tools;Werkzeuge
+Unofficial - not affiliated with GGG;Inoffiziell – nicht mit GGG verbunden

@@ -94,12 +94,19 @@ pruefe("Experte: Import-Knopf versteckt", c.emImport:IsShown(), false)
 do
 	local sideX, sideY = bm.anchorSideBar:GetPos()
 	local _, ty = c.modeTree:GetPos()
-	pruefe("Experte: Baum in zweiter Reihe (Original)", ty, sideY + 26)
+	-- BuildSchmiede DE 0.3.4: Navigationsleiste (Baum in Reihe "Build", y = 20) unter der Gruppenueberschrift
+	pruefe("Experte: Baum in Navigationsleiste", ty, sideY + 20)
 	local cx, cw = c.modeConfig:GetPos(), c.modeConfig:GetSize()
-	pruefe("Experte: Konfiguration rechts oben (Original)", cx + cw, sideX + 300)
+	pruefe("Experte: Konfiguration in linker Spalte", cx + cw, sideX + 148)
 	local _, my = c.mainSkillLabel:GetPos()
-	pruefe("Experte: Hauptfertigkeit bei 80 (Original)", my, sideY + 80)
+	pruefe("Experte: Hauptfertigkeit unter der Navigationsleiste", my, sideY + 192)
 	pruefe("Experte: Original-Kennwertliste sichtbar", c.statBox:IsShown(), true)
+-- BuildSchmiede DE 0.3.4: Navigationsleiste
+pruefe("Nav: Baum ist aktiver Eintrag", c.modeTree.aktiv and c.modeTree.aktiv(), true)
+pruefe("Nav: Items nicht aktiv", c.modeItems.aktiv and c.modeItems.aktiv(), false)
+pruefe("Nav: Knopfhoehe 24", select(2, c.modeTree:GetSize()), 24)
+pruefe("Nav: Gruppenueberschrift Build", c.navLabelBuild:IsShown(), true)
+pruefe("Nav: Disclaimer unten", select(2, c.navDisclaimer:GetPos()) > main.screenH - 40, true)
 	pruefe("Experte: Kasten versteckt", c.emStats:IsShown(), false)
 end
 
