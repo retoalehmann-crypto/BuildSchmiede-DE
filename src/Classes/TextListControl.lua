@@ -64,6 +64,53 @@ function TextListClass:Draw(viewPort)
 		end
 		return nil
 	end
+	-- BuildSchmiede DE: Wertzeilen nach Designstudie 2.0 (Property "wertzeilen" = true)
+	-- Label links, Wert rechtsbuendig in Zahlen-Schrift, Trennlinie darunter
+	if design and self:GetProperty("wertzeilen") then
+		local breite = width - 24
+		local lineY = -scrollBar.offset
+		for _, lineInfo in ipairs(self.list) do
+			local groesse = lineInfo.height or 14
+			local label, wert = lineInfo[1], lineInfo[2]
+			if label and groesse >= 14 then
+				local farbe = "text"
+				if lineInfo.align == "CENTER_X" then
+					-- Hinweiszeile (z. B. Fertigkeitsteil, Quelle)
+					design.Setze("textSchwach")
+					DrawString(breite / 2, lineY, "CENTER_X", 12, "VAR", design.KuerzeFarbcode(label, breite - 4, 12, "VAR"))
+				elseif wert then
+					wert = tostring(wert)
+					local wertBreite = DrawStringWidth(groesse - 1, "FIXED", wert)
+					label = design.KuerzeFarbcode(label, breite - wertBreite - 10, groesse - 1, "VAR")
+					design.Setze(farbe)
+					DrawString(0, lineY + 1, "LEFT", groesse - 1, "VAR", label)
+					design.Setze("text")
+					DrawString(breite, lineY, "RIGHT_X", groesse - 1, "FIXED", wert)
+				else
+					-- Abschnittstitel
+					design.Setze("goldHell")
+					DrawString(0, lineY + 2, "LEFT", 14, "VAR", label)
+				end
+				design.Flaeche("linie", 0, lineY + groesse, breite, 1)
+			end
+			lineY = lineY + groesse
+		end
+		-- Hover-Zeile wie gehabt bestimmen
+		self.hoveredLine = nil
+		local cursorX, cursorY = GetCursorPos()
+		if cursorX >= x + 2 and cursorX < x + width - 18 and cursorY >= y + 2 and cursorY < y + height - 2 then
+			local rowY = y - scrollBar.offset + 2
+			for _, lineInfo in ipairs(self.list) do
+				if cursorY >= rowY and cursorY < rowY + (lineInfo.height or 14) then
+					self.hoveredLine = { line = lineInfo, x = x, y = rowY, width = width }
+					break
+				end
+				rowY = rowY + (lineInfo.height or 14)
+			end
+		end
+		SetViewport()
+		return
+	end
 	for colIndex, colInfo in pairs(self.columns) do
 		local lineY = -scrollBar.offset
 		for _, lineInfo in ipairs(self.list) do

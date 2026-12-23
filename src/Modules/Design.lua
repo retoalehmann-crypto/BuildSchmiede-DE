@@ -140,4 +140,32 @@ function design.Status(name)
 	return design.RGB(name) ~= nil and name or "text"
 end
 
+-- Kuerzt Text auf eine Breite mit "...", ohne einen Farbcode (^xRRGGBB, ^7 ...) zu zerschneiden.
+function design.KuerzeFarbcode(text, maxBreite, groesse, font)
+	if type(text) ~= "string" or not maxBreite or maxBreite <= 0 or type(DrawStringWidth) ~= "function" then
+		return text
+	end
+	groesse = groesse or 14
+	font = font or "VAR"
+	local punkt = "..."
+	if DrawStringWidth(groesse, font, text) <= maxBreite then
+		return text
+	end
+	local lo, hi = 0, #text
+	while lo < hi do
+		local mitte = math.floor((lo + hi + 1) / 2)
+		if DrawStringWidth(groesse, font, text:sub(1, mitte) .. punkt) <= maxBreite then
+			lo = mitte
+		else
+			hi = mitte - 1
+		end
+	end
+	-- nicht mitten in einem Farbcode enden (z. B. "^xAF" oder "^")
+	local teil = text:sub(1, lo)
+	while teil:sub(-1) == "^" or teil:match("%^x?%x?%x?$") ~= nil do
+		teil = teil:sub(1, -2)
+	end
+	return teil .. punkt
+end
+
 return design

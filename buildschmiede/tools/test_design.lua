@@ -150,6 +150,45 @@ else
 	pruefe("Build-Fenster: Speichern ist Primaerknopf", bm.PrimaerknopfSpeichern or nil, true)
 end
 
+-- BuildSchmiede DE (0.3.5): farbcodessichere Kuerzung und Wertzeilen
+_G.DrawStringWidth = function(h, f, t)
+	if type(t) ~= "string" then
+		return 0
+	end
+	return #t * (h or 16) * 0.55
+end
+do
+	local lang = "^xAF6025% erhöhtes Leben durch Fertigkeitenbaum:"
+	pruefe("Farbcode-Kuerzung: kurzer Text unveraendert", design.KuerzeFarbcode("Leben:", 200, 15, "VAR"), "Leben:")
+	local kurz = design.KuerzeFarbcode(lang, 120, 15, "VAR")
+	pruefe("Farbcode-Kuerzung: endet mit Auslassung", kurz:sub(-3), "...")
+	pruefe("Farbcode-Kuerzung: Farbcode bleibt erhalten", kurz:sub(1, 8), "^xAF6025")
+	pruefe("Farbcode-Kuerzung: passt in Breite", DrawStringWidth(15, "VAR", kurz) <= 120, true)
+	local mitten = design.KuerzeFarbcode("Leben" .. ("a"):rep(20) .. "^xAF6025 Ende", 12 * 8 * 0.55, 15, "VAR")
+	pruefe("Farbcode-Kuerzung: kein zerschnittener Farbcode", mitten:find("%^x?%x?%x?$") == nil, true)
+	-- Wertzeilen: langes Label darf den Wert nicht ueberdecken
+	local tl = new("TextListControl"):TextListControl({"TOPLEFT"}, { 0, 0, 300, 200 }, { { x = 170, align = "RIGHT_X" }, { x = 174, align = "LEFT" } },
+		{ { height = 16, lang, "92%" }, { height = 18, "^7Minion:" } })
+	tl.wertzeilen = true
+	zuruecksetzen()
+	tl:Draw(main.viewPort)
+	local gezeichnetesLabel, gezeichneterWert
+	for _, a in ipairs(aufrufe) do
+		if a.art == "text" then
+			if a.text == "92%" then
+				gezeichneterWert = a.text
+			elseif a.text:find("Leben") then
+				gezeichnetesLabel = a.text
+			end
+		end
+	end
+	pruefe("Wertzeilen: Wert wird gezeichnet", gezeichneterWert, "92%")
+	pruefe("Wertzeilen: langes Label gekuerzt", gezeichnetesLabel ~= nil and gezeichnetesLabel:sub(-3), "...")
+	local labelBreite = DrawStringWidth(15, "VAR", gezeichnetesLabel or "")
+	local wertBreite = DrawStringWidth(15, "FIXED", "92%")
+	pruefe("Wertzeilen: Label und Wert passen nebeneinander", labelBreite + wertBreite + 8 <= 300 - 24, true)
+end
+
 if fehler == 0 then
 	print(string.format("Alle %d Design-Tests bestanden.", anzahl))
 	os.exit(0)
