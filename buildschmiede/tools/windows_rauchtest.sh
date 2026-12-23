@@ -166,7 +166,7 @@ if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	shot 8_experte_baum
 	klick "$(KX 100)" "$(KY 162)"; sleep 4      # Eintrag "Items"
 	shot 9_experte_items
-	klick "$(KX 100)" "$(KY 374)"; sleep 4      # Eintrag "Konfiguration"
+	klick "$(KX 100)" "$(KY 350)"; sleep 4      # Eintrag "Konfiguration"
 	shot 10_experte_konfiguration
 	pkill -f "Path of Building.exe" 2>/dev/null; sleep 3
 	pkill -f "timeout 2400" 2>/dev/null

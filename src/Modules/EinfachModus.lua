@@ -173,10 +173,10 @@ function em:anwenden()
 
 	-- BuildSchmiede DE: Gruppen-UEberschriften und Disclaimer der Navigationsleiste
 	if not c.navLabelBuild then
-		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x8Build"))
-		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x8Tools"))
-		c.navLabelSettings = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 300, 0, 16}, L("^x8Settings"))
-		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x8Unofficial - not affiliated with GGG"))
+		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x7D7466Build"))
+		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x7D7466Tools"))
+		c.navLabelSettings = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 300, 0, 16}, L("^x7D7466Settings"))
+		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x7D7466Unofficial - not affiliated with GGG"))
 		for _, name in ipairs({ "navLabelBuild", "navLabelTools", "navLabelSettings", "navDisclaimer" }) do
 			c[name].IsShown = function(control)
 				return not em.an and (control.anchor.other == nil or control.anchor.other:IsShown()) and control:GetProperty("shown")
