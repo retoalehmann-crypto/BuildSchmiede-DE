@@ -128,6 +128,21 @@ function em:anwenden()
 		end
 	end
 
+	-- BuildSchmiede DE: Gruppen-UEberschriften und Disclaimer der Navigationsleiste
+	if not c.navLabelBuild then
+		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x8Build"))
+		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x8Tools"))
+		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x8Unofficial - not affiliated with GGG"))
+		for _, name in ipairs({ "navLabelBuild", "navLabelTools", "navDisclaimer" }) do
+			c[name].IsShown = function(control)
+				return not em.an and (control.anchor.other == nil or control.anchor.other:IsShown()) and control:GetProperty("shown")
+			end
+		end
+	end
+	c.navLabelBuild.y = function() return 2 end
+	c.navLabelTools.y = function() return 110 end
+	c.navDisclaimer.y = function() return -6 end
+
 	if an then
 		-- Reihe 1 (0):    Baum | Fertigkeiten | Gegenstaende         (Original-Breiten 100/92/72)
 		-- Reihe 2 (26):   Berechnungen | Konfiguration                   (100/110)
@@ -151,15 +166,43 @@ function em:anwenden()
 		c.emStats.y = em.KASTEN_Y
 		c.mainSkillLabel.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
 	else
-		-- wie im Original
-		setzeKnopf(c.modeTree, "TOPLEFT", side, 0, 26)
-		c.modeCalcs:SetAnchor("LEFT", c.modeItems, "RIGHT")
-		c.modeCalcs.x = 4
-		c.modeCalcs.y = 0
-		c.modeConfig:SetAnchor("TOPRIGHT", side, "TOPLEFT")
-		c.modeConfig.x = 300
-		c.modeConfig.y = 0
-		c.mainSkillLabel.y = 80
+		-- BuildSchmiede DE: Navigationsleiste nach Designstudie 2.0
+		-- Abschnitt "Build":     Baum | Fertigkeiten, Items | Berechnungen, Konfiguration | Notizen
+		-- Abschnitt "Werkzeuge": Import/Export | Vergleich, Ziel-Build | Gruppe
+		local NAV_BREITE, NAV_ABSTAND = 148, 4
+		local NAV_HOEHE, NAV_REIHE = 24, 28
+		local Y_START, Y_WERKZEUGE = 20, 128
+		local function setzeNav(knopf, y, spalte)
+			knopf:SetAnchor("TOPLEFT", side, "TOPLEFT")
+			knopf.x = spalte * (NAV_BREITE + NAV_ABSTAND)
+			knopf.y = y
+			knopf.width = NAV_BREITE
+			knopf.height = NAV_HOEHE
+		end
+		setzeNav(c.modeTree, Y_START, 0)
+		setzeNav(c.modeSkills, Y_START, 1)
+		setzeNav(c.modeItems, Y_START + NAV_REIHE, 0)
+		setzeNav(c.modeCalcs, Y_START + NAV_REIHE, 1)
+		setzeNav(c.modeConfig, Y_START + 2 * NAV_REIHE, 0)
+		setzeNav(c.modeNotes, Y_START + 2 * NAV_REIHE, 1)
+		setzeNav(c.modeImport, Y_WERKZEUGE, 0)
+		setzeNav(c.modeCompare, Y_WERKZEUGE, 1)
+		setzeNav(c.modeZielBuild, Y_WERKZEUGE + NAV_REIHE, 0)
+		setzeNav(c.modeParty, Y_WERKZEUGE + NAV_REIHE, 1)
+		c.mainSkillLabel.y = Y_WERKZEUGE + 2 * NAV_REIHE + 8
+		-- aktiver Eintrag (Designstudie: gold hinterlegt mit linker Goldkante)
+		if not em.navAktivGesetzt or em.navAktivGesetzt ~= c then
+			em.navAktivGesetzt = c
+			for knopfName, modus in pairs({ modeTree = "TREE", modeSkills = "SKILLS", modeItems = "ITEMS",
+				modeCalcs = "CALCS", modeConfig = "CONFIG", modeNotes = "NOTES", modeImport = "IMPORT",
+				modeCompare = "COMPARE", modeZielBuild = "ZIELBUILD", modeParty = "PARTY" }) do
+				if c[knopfName] then
+					c[knopfName].aktiv = function()
+						return bm.viewMode == modus
+					end
+				end
+			end
+		end
 	end
 
 	-- verdeckten Bereich schliessen

@@ -124,6 +124,9 @@ function design.KnopfFarben(zustand, primaer)
 			return "goldDunkel", "goldDunkel", "tinte900", true
 		end
 		return "gold", "tinte800", "goldHell", false
+	elseif zustand == "aktiv" then
+		-- aktiver Eintrag der Navigationsleiste (Designstudie: hinterlegt mit linker Goldkante)
+		return "goldDunkel", "tinte700", "goldHell", false
 	end
 	-- gesperrt
 	if primaer then
