@@ -18,6 +18,8 @@ local t_insert = table.insert
 local buildImport = require("Modules.BuildImport")
 -- BuildSchmiede DE: Kennwerte-Kasten (Lebensbalken, Schaden, Ueberleben)
 local schnellansicht = require("Modules.Schnellansicht")
+-- BuildSchmiede DE (0.3.7): Karte "Naechste Schritte" unter den Kennwerten
+local naechsteSchritte = require("Modules.NaechsteSchritte")
 
 local em = { }
 
@@ -65,6 +67,15 @@ em.setzeKnopf = setzeKnopf
 
 function em:Aktiviere(bm)
 	self.bm = bm
+	-- BuildSchmiede DE (0.3.7): Testhaken fuer den Rauchtest
+	-- BUILDSCHMIEDE_ANSICHT=experte|einfach erzwingt die Ansicht, unabhaengig
+	-- von Settings.xml (unter Wine liegt die Datei an wechselnden Orten)
+	local ansicht = os.getenv("BUILDSCHMIEDE_ANSICHT")
+	if ansicht == "experte" then
+		self.an = false
+	elseif ansicht == "einfach" then
+		self.an = true
+	end
 	local c = bm.controls
 	if not c.modeTree then
 		return
@@ -123,6 +134,13 @@ function em:Aktiviere(bm)
 			return not em.an
 		end
 	end
+	if not c.emNaechste then
+		-- Karte "Naechste Schritte" (nur einfache Ansicht)
+		c.emNaechste = naechsteSchritte.kasten({"TOPLEFT", side, "TOPLEFT"}, {0, 0, 300, 0}, bm)
+		c.emNaechste.IsShown = function()
+			return em.an
+		end
+	end
 	self:anwenden()
 end
 
@@ -155,10 +173,10 @@ function em:anwenden()
 
 	-- BuildSchmiede DE: Gruppen-UEberschriften und Disclaimer der Navigationsleiste
 	if not c.navLabelBuild then
-		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x8Build"))
-		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x8Tools"))
-		c.navLabelSettings = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 300, 0, 16}, L("^x8Settings"))
-		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x8Unofficial - not affiliated with GGG"))
+		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x7D7466Build"))
+		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x7D7466Tools"))
+		c.navLabelSettings = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 300, 0, 16}, L("^x7D7466Settings"))
+		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x7D7466Unofficial - not affiliated with GGG"))
 		for _, name in ipairs({ "navLabelBuild", "navLabelTools", "navLabelSettings", "navDisclaimer" }) do
 			c[name].IsShown = function(control)
 				return not em.an and (control.anchor.other == nil or control.anchor.other:IsShown()) and control:GetProperty("shown")
@@ -191,7 +209,11 @@ function em:anwenden()
 		c.emStats:SetAnchor("TOPLEFT", side, "TOPLEFT")
 		c.emStats.x = 0
 		c.emStats.y = em.KASTEN_Y
+		c.emNaechste:SetAnchor("TOPLEFT", side, "TOPLEFT")
+		c.emNaechste.x = 0
+		c.emNaechste.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
 		c.mainSkillLabel.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
+			+ naechsteSchritte.hoeheAus(#naechsteSchritte.hinweise(c.emNaechste:Ausgabe(), c.emNaechste:Level())) + 8
 		-- einfache Ansicht: zentrierte Beschriftung wie bisher
 		for _, knopfName in pairs({ "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeParty",
 			"modeImport", "modeCompare", "modeZielBuild", "modeConfig", "modeNotes" }) do

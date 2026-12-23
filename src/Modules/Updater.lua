@@ -258,6 +258,12 @@ end
 
 -- Suche starten (manuell = true: Ergebnis immer melden, auch Fehler)
 function up:Prufen(manuell)
+	-- BuildSchmiede DE (0.3.7): Testhaken fuer den Rauchtest; der automatische
+	-- Update-Hinweis beim Start wuerde die Testklicks abfangen. "Update" im
+	-- Startfenster prueft weiterhin.
+	if not manuell and os.getenv("BUILDSCHMIEDE_KEIN_UPDATE") == "1" then
+		return false
+	end
 	if self.zustand == "prueft" or self.zustand == "laedt" then
 		return false
 	end

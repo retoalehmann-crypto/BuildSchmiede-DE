@@ -56,10 +56,26 @@ aufraeumen() {
 trap aufraeumen EXIT
 
 cd "$PAKET" || exit 2
-# Erststart richtet das Wine-Prefix ein (kann etwas dauern)
 # DEBUG_POPUP=reset: Testhaken in Main.lua oeffnet das Zuruecksetzen-Fenster
 DEBUG_POPUP="${DEBUG_POPUP:-}"
-timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+# BuildSchmiede DE 0.3.6: zusaetzlich die Experten-Ansicht mit Navigationsleiste
+# fotografieren (EXPERTE=0 schaltet das ab). PoB liest Settings.xml aus dem
+# Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building (Main.lua: userPath)
+EXPERTE="${EXPERTE:-1}"
+# BUILDSCHMIEDE_KEIN_UPDATE=1 unterdrueckt den Update-Hinweis beim Start (Blockiert die Klicks)
+SETTINGS_DIR="$WINEPREFIX/drive_c/users/$USER/Documents/Path of Building"
+schreibe_einfach() {
+	mkdir -p "$SETTINGS_DIR"
+	printf '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding>\n\t<EinfacheAnsicht an="%s"/>\n</PathOfBuilding>\n' "$1" > "$SETTINGS_DIR/Settings.xml"
+}
+ANSICHT_1="einfach"
+if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
+	schreibe_einfach false
+	# erzwingt die Experten-Ansicht (Testhaken in EinfachModus.lua, ab 0.3.7)
+	ANSICHT_1="experte"
+fi
+# Erststart richtet das Wine-Prefix ein (kann etwas dauern)
+timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 BUILDSCHMIEDE_ANSICHT="$ANSICHT_1" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -142,6 +158,35 @@ for i in $(seq 1 40); do
 done
 rm -f "$AUSGABE/ladung.png"
 sleep 3
+
+# BuildSchmiede DE 0.3.6: Experten-Ansicht (einspaltige Navigationsleiste links)
+if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
+	echo "Experten-Ansicht: Navigationsleiste links"
+	klick "$(KX 100)" "$(KY 126)"; sleep 4      # Eintrag "Baum" (Mitte)
+	shot 8_experte_baum
+	klick "$(KX 100)" "$(KY 182)"; sleep 4      # Eintrag "Items" (Mitte)
+	shot 9_experte_items
+	klick "$(KX 100)" "$(KY 394)"; sleep 4      # Eintrag "Konfiguration" (Mitte)
+	shot 10_experte_konfiguration
+	pkill -f "Path of Building.exe" 2>/dev/null; sleep 3
+	pkill -f "timeout 2400" 2>/dev/null
+	# zurueck zur einfachen Ansicht fuer die weiteren Screens
+	schreibe_einfach true
+	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 BUILDSCHMIEDE_ANSICHT="einfach" wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
+	sleep 45
+	for i in $(seq 1 40); do
+		pgrep -f "Path of Building.exe" > /dev/null || break
+		shot ladung
+		GR=$(gruen ladung)
+		echo "Ladebalken-Check (einfach) $i: g-r=${GR}"
+		if [ -n "$GR" ] && awk -v g="$GR" 'BEGIN { exit !(g < 0.05) }'; then
+			break
+		fi
+		sleep 30
+	done
+	rm -f "$AUSGABE/ladung.png"
+	sleep 3
+fi
 
 klick "$(KX 60)" "$(KY 88)"; sleep 4          # Tab "Baum"
 shot 1_baum

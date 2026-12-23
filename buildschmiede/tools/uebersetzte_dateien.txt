@@ -42,6 +42,7 @@ src/Modules/BuildDisplayStats.lua
 src/Modules/EinfachModus.lua
 src/Modules/Updater.lua
 src/Modules/BuildImport.lua
+src/Modules/NaechsteSchritte.lua
 src/Modules/Schnellansicht.lua
 src/Classes/CalcBreakdownControl.lua
 src/Classes/CompareCalcsHelpers.lua

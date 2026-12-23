@@ -100,7 +100,12 @@ local letztesY = 0
 if s1.mainSkillLabel then
 	letztesY = s1.mainSkillLabel[2]
 end
-pruefe("Einfach: Hauptfertigkeit unter dem Kasten", letztesY, s1.emStats[2] + s1.emStats[4] + 8)
+local karteUnter = 0
+if s1.emNaechste then
+	pruefe("Einfach: Naechste Schritte unter dem Kasten", s1.emNaechste[2], s1.emStats[2] + s1.emStats[4] + 8)
+	karteUnter = s1.emNaechste[4] + 8
+end
+pruefe("Einfach: Hauptfertigkeit unter dem Kasten", letztesY, s1.emStats[2] + s1.emStats[4] + 8 + karteUnter)
 
 -- Teil 2: Experte (Original-Layout)
 em:Umschalten()
@@ -159,7 +164,7 @@ local toggleKopf = { }
 for k, v in pairs(s3) do
 	toggleKopf[k] = v
 end
-toggleKopf.emCode, toggleKopf.emImport, toggleKopf.emStats, toggleKopf.emStatus = nil, nil, nil, nil
+toggleKopf.emCode, toggleKopf.emImport, toggleKopf.emStats, toggleKopf.emStatus, toggleKopf.emNaechste = nil, nil, nil, nil, nil
 toggleKopf.mainSkillLabel, toggleKopf.mainSocketGroup, toggleKopf.mainSkill, toggleKopf.mainSkillPart = nil, nil, nil, nil
 toggleKopf.modeTree, toggleKopf.modeSkills, toggleKopf.modeItems, toggleKopf.modeCalcs, toggleKopf.modeConfig = nil, nil, nil, nil
 pruefe("Kopfleiste: keine Ueberlappung", ueberlappungen(toggleKopf), "")
