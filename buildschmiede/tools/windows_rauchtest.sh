@@ -60,10 +60,10 @@ cd "$PAKET" || exit 2
 DEBUG_POPUP="${DEBUG_POPUP:-}"
 # BuildSchmiede DE 0.3.6: zusaetzlich die Experten-Ansicht mit Navigationsleiste
 # fotografieren (EXPERTE=0 schaltet das ab). PoB liest Settings.xml aus dem
-# Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building\Path of Building
+# Benutzerordner; unter Wine: C:\users\<user>\Documents\Path of Building (Main.lua: userPath)
 EXPERTE="${EXPERTE:-1}"
 # BUILDSCHMIEDE_KEIN_UPDATE=1 unterdrueckt den Update-Hinweis beim Start (Blockiert die Klicks)
-SETTINGS_DIR="$WINEPREFIX/drive_c/users/$USER/Documents/Path of Building/Path of Building"
+SETTINGS_DIR="$WINEPREFIX/drive_c/users/$USER/Documents/Path of Building"
 schreibe_einfach() {
 	mkdir -p "$SETTINGS_DIR"
 	printf '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding>\n\t<EinfacheAnsicht an="%s"/>\n</PathOfBuilding>\n' "$1" > "$SETTINGS_DIR/Settings.xml"
