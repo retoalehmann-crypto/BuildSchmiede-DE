@@ -71,8 +71,13 @@ do
 		rechtes = math.max(rechtes, px - sideX + w)
 	end
 	pruefe("Einfach: kein Knopf ragt aus der Seitenleiste", rechtes <= 300, true)
+	local ns = require("Modules.NaechsteSchritte")
+	local _, ny = c.emNaechste:GetPos()
+	pruefe("Einfach: Naechste Schritte unter dem Kasten", ny, sideY + 80 + 156 + 8)
+	pruefe("Einfach: Naechste Schritte sichtbar", c.emNaechste:IsShown(), true)
+	local nsHoehe = ns.hoeheAus(#ns.hinweise(c.emNaechste:Ausgabe(), c.emNaechste:Level()))
 	local _, my = c.mainSkillLabel:GetPos()
-	pruefe("Einfach: Hauptfertigkeit unter dem Kasten", my, sideY + em.KASTEN_Y + 156 + 8)
+	pruefe("Einfach: Hauptfertigkeit unter den Naechsten Schritten", my, sideY + em.KASTEN_Y + 156 + 8 + nsHoehe + 8)
 	local _, sy = c.emStats:GetPos()
 	pruefe("Einfach: Kasten unter dritter Reihe", sy, sideY + 80)
 	pruefe("Einfach: Original-Kennwertliste versteckt", c.statBox:IsShown(), false)
@@ -202,7 +207,9 @@ local kasten = c.emStats
 pruefe("Kennwerte: Kasten vorhanden", kasten ~= nil, true)
 pruefe("Kennwerte: in der einfachen Ansicht sichtbar", kasten:IsShown(), true)
 pruefe("Kennwerte: Kasten-Y", kasten.y, 80)
-pruefe("Kennwerte: Hauptfertigkeit unter Kasten", c.mainSkillLabel.y, 80 + 156 + 8)
+local nsK = require("Modules.NaechsteSchritte")
+pruefe("Kennwerte: Hauptfertigkeit unter Kasten und Naechsten Schritten", c.mainSkillLabel.y,
+	80 + 156 + 8 + nsK.hoeheAus(#nsK.hinweise(c.emNaechste:Ausgabe(), c.emNaechste:Level())) + 8)
 pruefe("Kennwerte: Umschalter nicht auf Klassenliste", c.emToggle.anchor.other == c.buildLoadouts, true)
 local r = sa.ressourcen({ Life = 6728, EnergyShield = 0, Mana = 1391 })
 pruefe("Kennwerte: leere Ressource uebersprungen", #r, 2)
@@ -234,10 +241,38 @@ kasten.Draw = function(self, viewPort) altDraw(self, viewPort) end
 kasten:Draw(nil)
 kasten.Draw = altDraw
 pruefe("Kennwerte: Zeichnen ohne Fehler", true, true)
+do
+	-- 0.3.7: Naechste Schritte - Zeichnen und Sichtbarkeit
+	local karte = c.emNaechste
+	local altDrawNs = karte.Draw
+	karte.Draw = function(self, viewPort) altDrawNs(self, viewPort) end
+	local okNs = pcall(function() karte:Draw(nil) end)
+	pruefe("Naechste Schritte: Zeichnen ohne Fehler", okNs, true)
+end
 em:Umschalten()
 pruefe("Kennwerte: Experte versteckt", kasten:IsShown(), false)
+pruefe("Naechste Schritte: Experte versteckt", c.emNaechste:IsShown(), false)
 em:Umschalten()
 pruefe("Kennwerte: einfach wieder sichtbar", kasten:IsShown(), true)
+pruefe("Naechste Schritte: einfach wieder sichtbar", c.emNaechste:IsShown(), true)
+
+-- Teil 8 (0.3.7): Hinweis-Logik der Naechsten Schritte
+do
+	local ns = require("Modules.NaechsteSchritte")
+	local h = ns.hinweise({ CombinedDPS = 1000, MissingFireResist = 10, MissingColdResist = 0, MissingLightningResist = 4, ChaosResist = -20, Life = 2000 }, 90)
+	pruefe("Hinweise: Widerstaende rot", h[1].status, "rot")
+	pruefe("Hinweise: groesster Fehlbetrag", h[1].wert, "-10%")
+	pruefe("Hinweise: Chaoswiderstand orange", h[2].status, "orange")
+	pruefe("Hinweise: wenig Leben rot", h[3].status, "rot")
+	local o = ns.hinweise({ CombinedDPS = 1000, ChaosResist = 20, Life = 3000 }, 90)
+	pruefe("Hinweise: Leben unter Richtwert orange", o[1].status, "orange")
+	local g = ns.hinweise({ CombinedDPS = 1000, MissingFireResist = 0, ChaosResist = 20, Life = 5000 }, 90)
+	pruefe("Hinweise: alles gut gruen", g[1].status, "gruen")
+	local k = ns.hinweise({ CombinedDPS = 0, Life = 5000 }, 90)
+	pruefe("Hinweise: keine Hauptfertigkeit", k[1].status, "rot")
+	pruefe("Hinweise: ohne Build", ns.hinweise(nil, 90)[1].status, "textSchwach")
+	pruefe("Hinweise: Hoehe je Zeile", ns.hoeheAus(2), ns.TITEL_HOEHE + 40 + 8)
+end
 
 -- Teil 7: Einstellung merken
 local neu = assert(loadfile("Modules/EinfachModus.lua"))()

@@ -140,6 +140,57 @@ function design.Status(name)
 	return design.RGB(name) ~= nil and name or "text"
 end
 
+-- BuildSchmiede DE (0.3.7): moderner Knopf
+-- Die Zeichen-Engine (SimpleGraphic) zeichnet nur Rechtecke und Bilder, ohne
+-- weiche Schatten oder Kurven. Umsetzbar ist: sanfter Verlauf in Baendern
+-- (oben heller, unten dunkler), helle Oberkante, 1-px-Schatten und optisch
+-- abgerundete Ecken (die Eckpixel bleiben frei, die Nachbarecken sind
+-- halbtransparent). Rueckgabe false, wenn zu klein -> Aufrufer zeichnet klassisch.
+function design.ModernKnopf(rahmen, fuell, x, y, width, height, eckigLinks)
+	local m_floor = math.floor
+	local m_max = math.max
+	if not rahmen or not fuell or width < 8 or height < 8 then
+		return false
+	end
+	-- Schatten direkt unter dem Knopf (1 px)
+	SetDrawColor(0, 0, 0, 0.45)
+	DrawImage(nil, x + 3, y + height, width - 6, 1)
+	-- Rahmen mit abgeschnittenen Ecken
+	design.Setze(rahmen)
+	DrawImage(nil, x + 1, y, width - 2, 1)
+	DrawImage(nil, x + 1, y + height - 1, width - 2, 1)
+	if eckigLinks then
+		DrawImage(nil, x, y, 1, height)
+	else
+		DrawImage(nil, x, y + 1, 1, height - 2)
+	end
+	DrawImage(nil, x + width - 2, y + 1, 1, height - 2)
+	-- Fuellung mit Verlauf in drei Baendern
+	local iy = y + 1
+	local ih = height - 2
+	local oben = m_max(1, m_floor(ih * 0.5))
+	local unten = m_max(1, m_floor(ih * 0.3))
+	design.Flaeche(fuell, x + 1, iy, width - 2, ih)
+	SetDrawColor(1, 1, 1, 0.07)
+	DrawImage(nil, x + 1, iy, width - 2, oben)
+	SetDrawColor(1, 1, 1, 0.03)
+	DrawImage(nil, x + 1, iy + oben, width - 2, ih - oben)
+	SetDrawColor(0, 0, 0, 0.14)
+	DrawImage(nil, x + 1, iy + ih - unten, width - 2, unten)
+	-- hellere Oberkante (Lichtreflex)
+	SetDrawColor(1, 1, 1, 0.12)
+	DrawImage(nil, x + 2, iy, width - 4, 1)
+	-- halbtransparente Nachbarecken -> optisch rund
+	SetDrawColor(design.RGB(fuell, 0.5))
+	DrawImage(nil, x + 1, iy, 1, 1)
+	DrawImage(nil, x + width - 2, iy, 1, 1)
+	DrawImage(nil, x + width - 2, iy + ih - 1, 1, 1)
+	if not eckigLinks then
+		DrawImage(nil, x + 1, iy + ih - 1, 1, 1)
+	end
+	return true
+end
+
 -- Kuerzt Text auf eine Breite mit "...", ohne einen Farbcode (^xRRGGBB, ^7 ...) zu zerschneiden.
 function design.KuerzeFarbcode(text, maxBreite, groesse, font)
 	if type(text) ~= "string" or not maxBreite or maxBreite <= 0 or type(DrawStringWidth) ~= "function" then

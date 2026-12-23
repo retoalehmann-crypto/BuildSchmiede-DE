@@ -63,8 +63,11 @@ function ButtonClass:Draw(viewPort, noTooltip)
 		rahmenFarbe, fuellFarbe, textFarbe, dunklerText = design.KnopfFarben(zustand, self:GetProperty("primaer"))
 	end
 	if rahmenFarbe then
-		design.Flaeche(rahmenFarbe, x, y, width, height)
-		design.Flaeche(fuellFarbe, x + 1, y + 1, width - 2, height - 2)
+		-- BuildSchmiede DE (0.3.7): moderner Knopf mit Verlauf, Schatten und runden Ecken
+		if not design.ModernKnopf(rahmenFarbe, fuellFarbe, x, y, width, height, aktiv or self:GetProperty("navEintrag")) then
+			design.Flaeche(rahmenFarbe, x, y, width, height)
+			design.Flaeche(fuellFarbe, x + 1, y + 1, width - 2, height - 2)
+		end
 		if aktiv then
 			-- linker Goldkante wie in der Navigationsleiste der Designstudie
 			design.Flaeche("gold", x, y + 1, 3, height - 2)

@@ -189,6 +189,32 @@ do
 	pruefe("Wertzeilen: Label und Wert passen nebeneinander", labelBreite + wertBreite + 8 <= 300 - 24, true)
 end
 
+-- 0.3.7: ModernKnopf (Verlauf, Schatten, runde Ecken)
+do
+	zuruecksetzen()
+	pruefe("ModernKnopf: gezeichnet", d.ModernKnopf("linieHell", "tinte700", 10, 20, 100, 20, false), true)
+	local hatTransparenz, schatten, rahmenZeilen = false, false, 0
+	for _, a in ipairs(aufrufe) do
+		if a.art == "farbe" and a.a and a.a < 1 then
+			hatTransparenz = true
+		end
+		if a.art == "flaeche" then
+			if a.y == 40 and a.h == 1 and a.w == 100 - 6 then
+				schatten = true
+			end
+			if a.y == 20 and a.x == 11 and a.w == 98 then
+				rahmenZeilen = rahmenZeilen + 1
+			end
+		end
+	end
+	pruefe("ModernKnopf: Verlauf und Ecken mit Transparenz", hatTransparenz, true)
+	pruefe("ModernKnopf: Schatten unter dem Knopf", schatten, true)
+	pruefe("ModernKnopf: obere Kante mit freien Ecken", rahmenZeilen, 1)
+	zuruecksetzen()
+	pruefe("ModernKnopf: zu klein -> klassisch", d.ModernKnopf("linieHell", "tinte700", 0, 0, 6, 6, false), false)
+	pruefe("ModernKnopf: ohne Farben -> klassisch", d.ModernKnopf(nil, nil, 0, 0, 100, 20, false), false)
+end
+
 if fehler == 0 then
 	print(string.format("Alle %d Design-Tests bestanden.", anzahl))
 	os.exit(0)

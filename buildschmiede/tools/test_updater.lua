@@ -167,6 +167,31 @@ up:Prufen(false)
 letzte.fertig(nil, "HTTP 503")
 pruefe("Hintergrundfehler: keine Meldung", m.popups[1], nil)
 
+-- 0.3.7: Testhaken BUILDSCHMIEDE_KEIN_UPDATE (Rauchtest)
+do
+	local altGetenv = os.getenv
+	os.getenv = function(name)
+		if name == "BUILDSCHMIEDE_KEIN_UPDATE" then
+			return "1"
+		end
+		return altGetenv(name)
+	end
+	up.zustand = "leer"
+	letzte = nil
+	pruefe("Testhaken: Hintergrundsuche aus", up:Prufen(false), false)
+	pruefe("Testhaken: kein Suchstart", letzte, nil)
+	pruefe("Testhaken: Zustand unveraendert", up.zustand, "leer")
+	pruefe("Testhaken: manuelle Suche weiterhin", up:Prufen(true), true)
+	os.getenv = altGetenv
+	if letzte then
+		letzte.fertig(nil, "HTTP 503")
+	end
+	if m.popups[1] then
+		m:ClosePopup()
+	end
+	up.zustand = "leer"
+end
+
 -- Teil 5: Download
 up.neues = n
 local echteZiel = up.ZielOrdner

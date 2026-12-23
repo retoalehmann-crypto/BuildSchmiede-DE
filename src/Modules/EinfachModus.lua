@@ -18,6 +18,8 @@ local t_insert = table.insert
 local buildImport = require("Modules.BuildImport")
 -- BuildSchmiede DE: Kennwerte-Kasten (Lebensbalken, Schaden, Ueberleben)
 local schnellansicht = require("Modules.Schnellansicht")
+-- BuildSchmiede DE (0.3.7): Karte "Naechste Schritte" unter den Kennwerten
+local naechsteSchritte = require("Modules.NaechsteSchritte")
 
 local em = { }
 
@@ -123,6 +125,13 @@ function em:Aktiviere(bm)
 			return not em.an
 		end
 	end
+	if not c.emNaechste then
+		-- Karte "Naechste Schritte" (nur einfache Ansicht)
+		c.emNaechste = naechsteSchritte.kasten({"TOPLEFT", side, "TOPLEFT"}, {0, 0, 300, 0}, bm)
+		c.emNaechste.IsShown = function()
+			return em.an
+		end
+	end
 	self:anwenden()
 end
 
@@ -191,7 +200,11 @@ function em:anwenden()
 		c.emStats:SetAnchor("TOPLEFT", side, "TOPLEFT")
 		c.emStats.x = 0
 		c.emStats.y = em.KASTEN_Y
+		c.emNaechste:SetAnchor("TOPLEFT", side, "TOPLEFT")
+		c.emNaechste.x = 0
+		c.emNaechste.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
 		c.mainSkillLabel.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
+			+ naechsteSchritte.hoeheAus(#naechsteSchritte.hinweise(c.emNaechste:Ausgabe(), c.emNaechste:Level())) + 8
 		-- einfache Ansicht: zentrierte Beschriftung wie bisher
 		for _, knopfName in pairs({ "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeParty",
 			"modeImport", "modeCompare", "modeZielBuild", "modeConfig", "modeNotes" }) do
