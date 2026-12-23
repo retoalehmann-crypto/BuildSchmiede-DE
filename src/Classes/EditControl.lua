@@ -252,7 +252,18 @@ function EditClass:Draw(viewPort, noTooltip)
 	local width, height = self:GetSize()
 	local enabled = self:IsEnabled()
 	local mOver = self:IsMouseOver()
-	if not enabled then
+	-- BuildSchmiede DE: Eingabefelder nach Designstudie 2.0
+	if design and not self.borderFunc then
+		if not enabled then
+			design.Setze("tinte600")
+		elseif self.hasFocus then
+			design.Setze("gold")
+		elseif mOver then
+			design.Setze("linieHell")
+		else
+			design.Setze("linieHell")
+		end
+	elseif not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOver then
 		SetDrawColor(1, 1, 1)
@@ -263,7 +274,15 @@ function EditClass:Draw(viewPort, noTooltip)
 		SetDrawColor(0.5, 0.5, 0.5)
 	end
 	DrawImage(nil, x, y, width, height)
-	if not enabled then
+	if design and not self.borderFunc then
+		if not enabled then
+			design.Setze("tinte850")
+		elseif self.hasFocus or mOver then
+			design.Setze("tinte600")
+		else
+			design.Setze("tinte700")
+		end
+	elseif not enabled then
 		SetDrawColor(0, 0, 0)
 	elseif self.hasFocus or mOver then
 		if self.lineHeight then

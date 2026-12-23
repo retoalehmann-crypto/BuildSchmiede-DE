@@ -257,6 +257,19 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	local dropExtra = self.dropHeight + 4
 	scrollBar:SetContentDimension(lineHeight * self:GetDropCount(), self.dropHeight)
 	local dropY = self.dropUp and y - dropExtra or y + height
+	if design then
+		-- BuildSchmiede DE: Auswahlfeld wie Knoepfe (Designstudie 2.0)
+		if not enabled then
+			design.Setze("tinte600")
+		elseif mOver or self.dropped then
+			design.Setze("gold")
+		elseif self.borderFunc then
+			local r, g, b = self.borderFunc()
+			SetDrawColor(r, g, b)
+		else
+			design.Setze("linieHell")
+		end
+	else
 	if not enabled then
 		SetDrawColor(0.33, 0.33, 0.33)
 	elseif mOver or self.dropped then
@@ -267,13 +280,22 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	else
 		SetDrawColor(0.5, 0.5, 0.5)
 	end
+	end
 	DrawImage(nil, x, y, width, height)
 	if self.dropped then
 		SetDrawLayer(nil, 5)
 		DrawImage(nil, x, dropY, self.droppedWidth, dropExtra)
 		SetDrawLayer(nil, 0)
 	end
-	if not enabled or self.dropped then
+	if design then
+		if not enabled then
+			design.Setze("tinte850")
+		elseif mOver or self.dropped then
+			design.Setze("tinte600")
+		else
+			design.Setze("tinte700")
+		end
+	elseif not enabled or self.dropped then
 		SetDrawColor(0, 0, 0)
 	elseif mOver then
 		SetDrawColor(0.33, 0.33, 0.33)
@@ -291,7 +313,11 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	main:DrawArrow(x + width - height/2, y + height/2, height/2, height/2, "DOWN")
 	if self.dropped then
 		SetDrawLayer(nil, 5)
-		SetDrawColor(0, 0, 0)
+		if design then
+			design.Setze("tinte850")
+		else
+			SetDrawColor(0, 0, 0)
+		end
 		DrawImage(nil, x + 1, dropY + 1, self.droppedWidth - 2, dropExtra - 2)
 		SetDrawLayer(nil, 0)
 	end
@@ -311,9 +337,17 @@ function DropDownClass:Draw(viewPort, noTooltip)
 				mOver and "BODY" or "OUT", self.selIndex, self.list[self.selIndex])
 			SetDrawLayer(nil, 0)
 		end
-		SetDrawColor(1, 1, 1)
+		if design then
+			design.Setze("goldHell")
+		else
+			SetDrawColor(1, 1, 1)
+		end
 	else
-		SetDrawColor(0.66, 0.66, 0.66)
+		if design then
+			design.Setze("textSchwach")
+		else
+			SetDrawColor(0.66, 0.66, 0.66)
+		end
 	end
 	-- draw selected label or search term
 	local selLabel = nil

@@ -36,9 +36,17 @@ function TextListClass:Draw(viewPort)
 		contentHeight = contentHeight + lineInfo.height
 	end
 	scrollBar:SetContentDimension(contentHeight, height - 4)
-	SetDrawColor(0.66, 0.66, 0.66)
+	if design then
+		design.Setze("linie")
+	else
+		SetDrawColor(0.66, 0.66, 0.66)
+	end
 	DrawImage(nil, x, y, width, height)
-	SetDrawColor(0.05, 0.05, 0.05)
+	if design then
+		design.Setze("tinte800")
+	else
+		SetDrawColor(0.05, 0.05, 0.05)
+	end
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	self:DrawControls(viewPort)
 	SetViewport(x + 2, y + 2, width - 20, height - 4)
@@ -99,7 +107,11 @@ function TextListClass:Draw(viewPort)
 					if align == "RIGHT_X" then
 						textX = textX - width
 					end
-					SetDrawColor(0.5, 0.5, 0.5)
+					if design then
+						design.Setze("linieHell")
+					else
+						SetDrawColor(0.5, 0.5, 0.5)
+					end
 					DrawImage(nil, textX, lineY + lineInfo.height, width, 1)
 				end
 			end

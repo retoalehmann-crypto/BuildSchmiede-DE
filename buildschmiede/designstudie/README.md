@@ -16,5 +16,6 @@ Grafiken: nur Original-Bilder von Grinding Gear Games (web.poecdn.com) und aus P
 - **Phase 1 (0.3.3):** Gestaltungsbausteine in `src/Modules/Design.lua` (Farben, Schriften, Raster, Karten, Knopfzustaende).
   Angewendet auf Knoepfe, Karten-Abschnitte (SectionControl), Kopfleiste und Seitenleiste im Build-Fenster,
   Tab-Leiste der offenen Builds und die Kennwert-Karte im Startfenster. „Speichern“ ist der Primaerknopf.
+  Listen, Auswahlfelder, Eingabefelder und Fenster (PopupDialog) ebenfalls im neuen Stil.
   Test: `buildschmiede/tools/test_design.lua`.
 - Phase 2 (Kopfbereiche), Phase 3 (Navigationsleiste links), Phase 4 (Kennwert-Karten) folgen.
