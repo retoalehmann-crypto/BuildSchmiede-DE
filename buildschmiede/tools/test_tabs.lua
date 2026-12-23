@@ -66,7 +66,7 @@ do
 	bm.einfachModus.an = false
 	bm.einfachModus:anwenden()
 	local x3, y3 = bm.controls.modeTree:GetPos()
-	pruefe("Experte: Baum in Navigationsleiste", y3, sideY + 20)
+	pruefe("Experte: Baum in Navigationsleiste", y3, sideY + bm.einfachModus.NAVI.eintraege.modeTree)
 	bm.einfachModus.an = true
 	bm.einfachModus:anwenden()
 	local okZ = pcall(function() tabs:zeichne() end)

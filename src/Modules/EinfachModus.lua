@@ -24,6 +24,30 @@ local em = { }
 em.KASTEN_Y = 80 -- Oberkante des Kennwerte-Kastens (einfache Ansicht)
 em.REIHE = 26 -- Abstand der Knopfreihen
 
+-- BuildSchmiede DE (0.3.6): Navigationsleiste im Experten-Modus nach Designstudie 2.0
+-- Eine Spalte links (208 px inkl. Trennlinie), Gruppen Build / Werkzeuge / Einstellungen,
+-- aktiver Eintrag gold hinterlegt mit linker Goldkante (Property "aktiv").
+em.NAVI = {
+	X = 6, -- linker Abstand der Knoepfe
+	BREITE = 196,
+	HOEHE = 24,
+	TRENNLINIE = 208, -- rechte Kante der Navigationsleiste
+	labels = { build = 4, tools = 166, settings = 272 },
+	eintraege = {
+		modeTree = 22,
+		modeSkills = 50,
+		modeItems = 78,
+		modeCalcs = 106,
+		modeParty = 134,
+		modeImport = 184,
+		modeCompare = 212,
+		modeZielBuild = 240,
+		modeConfig = 290,
+		modeNotes = 318,
+	},
+	mainSkill = 356, -- Oberkante des Labels "Hauptfertigkeit:"
+}
+
 em.an = true -- Standard: einfache Ansicht
 em.kopierZeit = 0 -- bis wann "Code kopiert" angezeigt wird
 em.KOPIER_DAUER = 4 -- Sekunden
@@ -133,15 +157,17 @@ function em:anwenden()
 	if not c.navLabelBuild then
 		c.navLabelBuild = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 2, 0, 16}, L("^x8Build"))
 		c.navLabelTools = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 110, 0, 16}, L("^x8Tools"))
+		c.navLabelSettings = new("LabelControl"):LabelControl({"TOPLEFT", side, "TOPLEFT"}, {6, 300, 0, 16}, L("^x8Settings"))
 		c.navDisclaimer = new("LabelControl"):LabelControl({"BOTTOMLEFT", main.anchorMain, "BOTTOMLEFT"}, {6, -6, 0, 16}, L("^x8Unofficial - not affiliated with GGG"))
-		for _, name in ipairs({ "navLabelBuild", "navLabelTools", "navDisclaimer" }) do
+		for _, name in ipairs({ "navLabelBuild", "navLabelTools", "navLabelSettings", "navDisclaimer" }) do
 			c[name].IsShown = function(control)
 				return not em.an and (control.anchor.other == nil or control.anchor.other:IsShown()) and control:GetProperty("shown")
 			end
 		end
 	end
-	c.navLabelBuild.y = function() return 2 end
-	c.navLabelTools.y = function() return 110 end
+	c.navLabelBuild.y = function() return em.NAVI.labels.build end
+	c.navLabelTools.y = function() return em.NAVI.labels.tools end
+	c.navLabelSettings.y = function() return em.NAVI.labels.settings end
 	c.navDisclaimer.y = function() return -6 end
 
 	if an then
@@ -166,31 +192,31 @@ function em:anwenden()
 		c.emStats.x = 0
 		c.emStats.y = em.KASTEN_Y
 		c.mainSkillLabel.y = em.KASTEN_Y + schnellansicht.hoehe(c.emStats, true) + 8
-	else
-		-- BuildSchmiede DE: Navigationsleiste nach Designstudie 2.0
-		-- Abschnitt "Build":     Baum | Fertigkeiten, Items | Berechnungen, Konfiguration | Notizen
-		-- Abschnitt "Werkzeuge": Import/Export | Vergleich, Ziel-Build | Gruppe
-		local NAV_BREITE, NAV_ABSTAND = 148, 4
-		local NAV_HOEHE, NAV_REIHE = 24, 28
-		local Y_START, Y_WERKZEUGE = 20, 128
-		local function setzeNav(knopf, y, spalte)
-			knopf:SetAnchor("TOPLEFT", side, "TOPLEFT")
-			knopf.x = spalte * (NAV_BREITE + NAV_ABSTAND)
-			knopf.y = y
-			knopf.width = NAV_BREITE
-			knopf.height = NAV_HOEHE
+		-- einfache Ansicht: zentrierte Beschriftung wie bisher
+		for _, knopfName in pairs({ "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeParty",
+			"modeImport", "modeCompare", "modeZielBuild", "modeConfig", "modeNotes" }) do
+			if c[knopfName] then
+				c[knopfName].navEintrag = false
+			end
 		end
-		setzeNav(c.modeTree, Y_START, 0)
-		setzeNav(c.modeSkills, Y_START, 1)
-		setzeNav(c.modeItems, Y_START + NAV_REIHE, 0)
-		setzeNav(c.modeCalcs, Y_START + NAV_REIHE, 1)
-		setzeNav(c.modeConfig, Y_START + 2 * NAV_REIHE, 0)
-		setzeNav(c.modeNotes, Y_START + 2 * NAV_REIHE, 1)
-		setzeNav(c.modeImport, Y_WERKZEUGE, 0)
-		setzeNav(c.modeCompare, Y_WERKZEUGE, 1)
-		setzeNav(c.modeZielBuild, Y_WERKZEUGE + NAV_REIHE, 0)
-		setzeNav(c.modeParty, Y_WERKZEUGE + NAV_REIHE, 1)
-		c.mainSkillLabel.y = Y_WERKZEUGE + 2 * NAV_REIHE + 8
+	else
+		-- BuildSchmiede DE: Navigationsleiste nach Designstudie 2.0 (eine Spalte, 196 px)
+		-- Build:       Baum, Fertigkeiten, Gegenstände, Berechnungen, Gruppe
+		-- Werkzeuge:   Import/Export, Vergleich, Ziel-Build
+		-- Einstellungen: Konfiguration, Notizen
+		local N = em.NAVI
+		for knopfName, y in pairs(N.eintraege) do
+			local knopf = c[knopfName]
+			if knopf then
+				knopf:SetAnchor("TOPLEFT", side, "TOPLEFT")
+				knopf.x = N.X
+				knopf.y = y
+				knopf.width = N.BREITE
+				knopf.height = N.HOEHE
+				knopf.navEintrag = true
+			end
+		end
+		c.mainSkillLabel.y = N.mainSkill
 		-- aktiver Eintrag (Designstudie: gold hinterlegt mit linker Goldkante)
 		if not em.navAktivGesetzt or em.navAktivGesetzt ~= c then
 			em.navAktivGesetzt = c

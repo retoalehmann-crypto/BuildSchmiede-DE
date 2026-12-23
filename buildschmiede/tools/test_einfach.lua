@@ -94,12 +94,12 @@ pruefe("Experte: Import-Knopf versteckt", c.emImport:IsShown(), false)
 do
 	local sideX, sideY = bm.anchorSideBar:GetPos()
 	local _, ty = c.modeTree:GetPos()
-	-- BuildSchmiede DE 0.3.4: Navigationsleiste (Baum in Reihe "Build", y = 20) unter der Gruppenueberschrift
-	pruefe("Experte: Baum in Navigationsleiste", ty, sideY + 20)
+	-- BuildSchmiede DE 0.3.6: einspaltige Navigationsleiste (Baum unter der Gruppenueberschrift BUILD)
+	pruefe("Experte: Baum in Navigationsleiste", ty, sideY + bm.einfachModus.NAVI.eintraege.modeTree)
 	local cx, cw = c.modeConfig:GetPos(), c.modeConfig:GetSize()
-	pruefe("Experte: Konfiguration in linker Spalte", cx + cw, sideX + 148)
+	pruefe("Experte: Konfiguration linksbuendig", cx, sideX + bm.einfachModus.NAVI.X)
 	local _, my = c.mainSkillLabel:GetPos()
-	pruefe("Experte: Hauptfertigkeit unter der Navigationsleiste", my, sideY + 192)
+	pruefe("Experte: Hauptfertigkeit unter der Navigationsleiste", my, sideY + bm.einfachModus.NAVI.mainSkill)
 	pruefe("Experte: Original-Kennwertliste sichtbar", c.statBox:IsShown(), true)
 -- BuildSchmiede DE 0.3.4: Navigationsleiste
 pruefe("Nav: Baum ist aktiver Eintrag", c.modeTree.aktiv and c.modeTree.aktiv(), true)
@@ -107,6 +107,29 @@ pruefe("Nav: Items nicht aktiv", c.modeItems.aktiv and c.modeItems.aktiv(), fals
 pruefe("Nav: Knopfhoehe 24", select(2, c.modeTree:GetSize()), 24)
 pruefe("Nav: Gruppenueberschrift Build", c.navLabelBuild:IsShown(), true)
 pruefe("Nav: Disclaimer unten", select(2, c.navDisclaimer:GetPos()) > main.screenH - 40, true)
+-- BuildSchmiede DE 0.3.6: einspaltige Navigationsleiste nach Designstudie
+pruefe("Nav: Gruppenueberschrift Einstellungen", c.navLabelSettings ~= nil and c.navLabelSettings:IsShown(), true)
+pruefe("Nav: Baum als Navigationseintrag", c.modeTree.navEintrag, true)
+local alleEintraege = true
+for name, _ in pairs(bm.einfachModus.NAVI.eintraege) do
+	if not c[name] or not c[name].navEintrag then
+		alleEintraege = false
+	end
+end
+pruefe("Nav: alle Eintraege als Navigationseintrag", alleEintraege, true)
+local reihenfolge = { "modeTree", "modeSkills", "modeItems", "modeCalcs", "modeParty", "modeImport", "modeCompare", "modeZielBuild", "modeConfig", "modeNotes" }
+local reihenfolgeOk, letzteY = true, 0
+for _, name in ipairs(reihenfolge) do
+	local _, ey = c[name]:GetPos()
+	if ey <= letzteY then
+		reihenfolgeOk = false
+	end
+	letzteY = ey
+end
+pruefe("Nav: 10 Eintraege untereinander", reihenfolgeOk, true)
+pruefe("Nav: Breite 196", select(1, c.modeNotes:GetSize()), 196)
+pruefe("Nav: Notizen unter Konfiguration", select(2, c.modeNotes:GetPos()) > select(2, c.modeConfig:GetPos()), true)
+pruefe("Nav: Einstellungen ueber Konfiguration", select(2, c.navLabelSettings:GetPos()) < select(2, c.modeConfig:GetPos()), true)
 	pruefe("Experte: Kasten versteckt", c.emStats:IsShown(), false)
 end
 
