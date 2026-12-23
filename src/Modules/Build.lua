@@ -1579,6 +1579,12 @@ function buildMode:OnFrame(inputEvents)
 		design.Flaeche("linieHell", main.screenW / 2, tabVersatz + 4, 1, 20)
 		design.Flaeche("tinte850", 0, 32 + tabVersatz, sideBarWidth - 4, main.screenH - 32 - tabVersatz)
 		design.Flaeche("linie", sideBarWidth - 4, 32 + tabVersatz, 1, main.screenH - 32 - tabVersatz)
+		-- BuildSchmiede DE: Navigationsleiste (Experten-Modus) etwas dunkler mit Trennlinie
+		if self.einfachModus and not self.einfachModus.an and self.einfachModus.NAVI then
+			local navBreite = self.einfachModus.NAVI.TRENNLINIE
+			design.Flaeche("tinte900", 0, 32 + tabVersatz, navBreite, main.screenH - 32 - tabVersatz)
+			design.Flaeche("linie", navBreite, 32 + tabVersatz, 1, main.screenH - 32 - tabVersatz)
+		end
 	else
 		-- Draw top bar background
 		design.SetzeGrau(0.2)

@@ -126,6 +126,32 @@ function ButtonClass:Draw(viewPort, noTooltip)
 	elseif label == "x" then
 		DrawImageQuad(nil, x + width * 0.2, y + height * 0.3, x + width * 0.3, y + height * 0.2, x + width * 0.8, y + height * 0.7, x + width * 0.7, y + height * 0.8)
 		DrawImageQuad(nil, x + width * 0.7, y + height * 0.2, x + width * 0.8, y + height * 0.3, x + width * 0.3, y + height * 0.8, x + width * 0.2, y + height * 0.7)
+	elseif design and self:GetProperty("navEintrag") and type(label) == "string" then
+		-- BuildSchmiede DE: Eintrag der Navigationsleiste nach Designstudie 2.0
+		-- kleine Raute als Symbol (einfache Form, keine Spielgrafik), Text linksbuendig
+		local overSize = self.overSizeText or 0
+		local textX = x + 26 + (aktiv and 3 or 0)
+		local symbolX = x + 15 + (aktiv and 3 or 0)
+		local mitteY = y + height / 2
+		design.Setze(aktiv and "gold" or (mOver and "goldHell" or "goldDunkel"))
+		DrawImageQuad(nil, symbolX, mitteY - 3, symbolX + 3, mitteY, symbolX, mitteY + 3, symbolX - 3, mitteY)
+		if enabled then
+			if dunklerText then
+				design.Setze("tinte900")
+			elseif textFarbe then
+				design.Setze(textFarbe)
+			else
+				design.SetzeGrau(1)
+			end
+		elseif textFarbe then
+			design.Setze(textFarbe)
+		else
+			design.SetzeGrau(0.33)
+		end
+		if design.KuerzeFarbcode then
+			label = design.KuerzeFarbcode(label, width - 34 - (aktiv and 3 or 0), height - 4 + overSize * 2, "VAR")
+		end
+		DrawString(textX, y + 2 - overSize, "LEFT", height - 4 + overSize * 2, "VAR", label)
 	else
 		local overSize = self.overSizeText or 0
 		DrawString(x + width / 2, y + 2 - overSize, "CENTER_X", height - 4 + overSize * 2, "VAR", label)
