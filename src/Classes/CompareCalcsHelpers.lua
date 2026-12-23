@@ -431,7 +431,7 @@ function M.DrawSkillBreakdownPanel(build, breakdownKey, label, cellX, cellY, cel
 
 	-- Draw background
 	SetDrawLayer(nil, 10)
-	SetDrawColor(0, 0, 0, 0.9)
+	design.SetzeGrau(0, 0.9)
 	DrawImage(nil, panelX + 2, panelY + 2, panelW - 4, panelH - 4)
 
 	-- Draw border
@@ -448,10 +448,10 @@ function M.DrawSkillBreakdownPanel(build, breakdownKey, label, cellX, cellY, cel
 	for i, col in ipairs(colDefs) do
 		col.x = colX
 		if i > 1 then
-			SetDrawColor(0.5, 0.5, 0.5)
+			design.SetzeGrau(0.5)
 			DrawImage(nil, colX - 2, panelY + 2, 1, panelH - 4)
 		end
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(colX, panelY + 2, "LEFT", 16, "VAR", col.label)
 		colX = colX + col.width
 	end
@@ -460,7 +460,7 @@ function M.DrawSkillBreakdownPanel(build, breakdownKey, label, cellX, cellY, cel
 	local rowY = panelY + headerRowH
 	for _, row in ipairs(rows) do
 		-- Row separator
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 		DrawImage(nil, panelX + 2, rowY - 1, panelW - 4, 1)
 		for _, col in ipairs(colDefs) do
 			if row[col.key] and row[col.key] ~= "" then

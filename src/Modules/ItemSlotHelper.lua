@@ -11,7 +11,7 @@ function M.DrawViewer(itemsTab, nodeId, x, y, w, h)
 	local node = itemsTab.build.spec.nodes[nodeId]
 	if not node then return end
 	SetDrawLayer(nil, 15)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 
 	local borderWidth = 1
 	DrawImage(nil, x, y, w + 2 * borderWidth, h + 2 * borderWidth)
@@ -29,7 +29,7 @@ function M.DrawViewer(itemsTab, nodeId, x, y, w, h)
 	-- draw the actual image
 	viewer:Draw(itemsTab.build, { x = 0, y = 0, width = w, height = h }, {})
 	SetDrawLayer(nil, 30)
-	SetDrawColor(1, 1, 1, 0.2)
+	design.SetzeGrau(1, 0.2)
 	-- draw crosshair
 	DrawImage(nil, math.floor(w / 2) - 1, 0, 2, h)
 	DrawImage(nil, 0, math.floor(h / 2) - 1, w, 2)

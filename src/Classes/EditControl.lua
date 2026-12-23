@@ -264,14 +264,14 @@ function EditClass:Draw(viewPort, noTooltip)
 			design.Setze("linieHell")
 		end
 	elseif not enabled then
-		SetDrawColor(0.33, 0.33, 0.33)
+		design.SetzeGrau(0.33)
 	elseif mOver then
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	elseif self.borderFunc then
 		local r, g, b = self.borderFunc()
 		SetDrawColor(r, g, b)
 	else
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 	end
 	DrawImage(nil, x, y, width, height)
 	if design and not self.borderFunc then
@@ -283,15 +283,15 @@ function EditClass:Draw(viewPort, noTooltip)
 			design.Setze("tinte700")
 		end
 	elseif not enabled then
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	elseif self.hasFocus or mOver then
 		if self.lineHeight then
-			SetDrawColor(0.1, 0.1, 0.1)
+			design.SetzeGrau(0.1)
 		else
-			SetDrawColor(0.15, 0.15, 0.15)
+			design.SetzeGrau(0.15)
 		end
 	else
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 	end
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
 	local textX = x + 2

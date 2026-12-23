@@ -18,7 +18,7 @@ import sys
 WURZEL = pathlib.Path(__file__).resolve().parents[2]
 SRC = WURZEL / "src"
 CSV = WURZEL / "uebersetzungen" / "de.csv"
-RAND = 10      # Text darf den Knopfrand nicht beruehren
+RAND = 6       # Text darf den Knopfrand nicht beruehren (zentriert: 3 px je Seite)
 HOEHE = 16
 ZEICHEN = 0.434
 

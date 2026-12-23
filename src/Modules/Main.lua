@@ -504,16 +504,16 @@ function main:OnFrame()
 
 	-- Draw main controls (Fussleiste nur im Startfenster)
 	if self.mode ~= "BUILD" then
-		SetDrawColor(0.85, 0.85, 0.85)
+		design.SetzeGrau(0.85)
 		DrawImage(nil, 0, self.screenH - 58, 312, 58)
-		SetDrawColor(0.1, 0.1, 0.1)
+		design.SetzeGrau(0.1)
 		DrawImage(nil, 0, self.screenH - 54, 308, 54)
 	end
 	self:DrawControls(self.viewPort)
 
 	if self.popups[1] then
 		SetDrawLayer(10)
-		SetDrawColor(0, 0, 0, 0.5)
+		design.SetzeGrau(0, 0.5)
 		DrawImage(nil, 0, 0, self.screenW, self.screenH)
 		self.popups[1]:Draw(self.viewPort)
 		SetDrawLayer(0)
@@ -523,9 +523,9 @@ function main:OnFrame()
 		local cursorX, cursorY = GetCursorPos()
 		local strWidth = DrawStringWidth(16, "VAR", self.showDragText)
 		SetDrawLayer(20, 0)
-		SetDrawColor(0.15, 0.15, 0.15, 0.75)
+		design.SetzeGrau(0.15, 0.75)
 		DrawImage(nil, cursorX, cursorY - 8, strWidth + 2, 18)
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(cursorX + 1, cursorY - 7, "LEFT", 16, "VAR", self.showDragText)
 		self.showDragText = nil
 	end
@@ -546,7 +546,7 @@ function main:OnFrame()
 			DrawImage(nil, x + 500, y + 200, 1, 1)
 		end
 	end
-	SetDrawColor(0, 0, 0)
+	design.SetzeGrau(0)
 	DrawImage(nil, par + 500, 200, 2, 750)
 	DrawImage(nil, 500, par + 200, 759, 2)]]
 	
@@ -1661,7 +1661,7 @@ end
 
 function main:DrawBackground(viewPort)
 	SetDrawLayer(nil, -100)
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	if self.tree[latestTreeVersion].assets.Background2 then
 		DrawImage(self.tree[latestTreeVersion].assets.Background2.handle, viewPort.x, viewPort.y, viewPort.width, viewPort.height, 0, 0, viewPort.width / 100, viewPort.height / 100)
 	else

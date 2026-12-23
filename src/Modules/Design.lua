@@ -187,4 +187,42 @@ function design.KnopfBreite(text, mindest, groesse)
 	return mindest
 end
 
+-- BuildSchmiede DE: Die Original-Oberflaeche zeichnet Flaechen und Rahmen mit
+-- grauen Toenen (SetDrawColor(g, g, g)). Diese Abbildung uebertraegt sie auf die
+-- warme Tinte-/Linien-Skala der Designstudie 2.0. Nicht gelistete Werte bleiben.
+local grauTabelle = {
+	[0] = "tinte900",
+	[0.05] = "tinte850",
+	[0.08] = "tinte850",
+	[0.1] = "tinte800",
+	[0.12] = "tinte800",
+	[0.15] = "tinte700",
+	[0.17] = "tinte700",
+	[0.18] = "tinte700",
+	[0.2] = "tinte700",
+	[0.25] = "tinte600",
+	[0.3] = "tinte600",
+	[0.33] = "textSchwach",
+	[0.4] = "linie",
+	[0.5] = "linieHell",
+	[0.6] = "linieHell",
+	[0.66] = "linie",
+	[0.7] = "linieHell",
+	[0.75] = "linieHell",
+	[0.8] = "linieHell",
+	[0.85] = "linieHell",
+	[0.9] = "linieHell",
+	[1] = "text",
+}
+
+function design.SetzeGrau(wert, alpha)
+	wert = tonumber(wert) or 0
+	local name = grauTabelle[wert]
+	if name then
+		design.Setze(name, alpha)
+	else
+		SetDrawColor(wert, wert, wert, alpha)
+	end
+end
+
 return design

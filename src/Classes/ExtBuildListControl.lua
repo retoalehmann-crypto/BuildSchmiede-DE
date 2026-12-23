@@ -259,13 +259,13 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 	local width, height = self:GetSize()
 
 	-- drawing area
-	-- SetDrawColor(0.5, 0.5, 0.5)
-	SetDrawColor(1, 1, 1)
+	-- design.SetzeGrau(0.5)
+	design.SetzeGrau(1)
 	DrawImage(nil, x, y, width, height)
 	-- borders
-	SetDrawColor(0, 0, 0)
+	design.SetzeGrau(0)
 	DrawImage(nil, x + 1, y + 1, width - 2, height - 2)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 
 	-- apply padding
 	x = x + 10;
@@ -290,10 +290,10 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 
 	local function addSeparator(y, fillH)
 		y = y + 4
-		SetDrawColor(0.5, 0.5, 0.5)
+		design.SetzeGrau(0.5)
 		self:DrawImage(nil, x - 9, y, self.width() - (y > fillH and 2 or 115), 1)
 		y = y + 8
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		return y
 	end
 
@@ -305,9 +305,9 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			if build.ascendancy or build.class then
 				image = self:GetAscendancyImageHandle(build.ascendancy or build.class)
 				if image then
-					SetDrawColor(0.5, 0.5, 0.5)
+					design.SetzeGrau(0.5)
 					self:DrawImage(nil, x + self.width() - 115, currentHeight - 1, 82, 82)
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 					self:DrawImage(image, x + self.width() - 114, currentHeight, 80, 80)
 				end
 			end
@@ -325,7 +325,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			currentHeight = addSeparator(currentHeight, portraitHeight)
 
 			-- main skill
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			if build.mainSkill and build.mainSkill ~= "" then
 				for _, line in pairs(self:splitStringByWidth(build.mainSkill, self.width() - 125, self.font)) do
 					self:DrawString(x, currentHeight, "LEFT", 16, self.font, line)
@@ -344,7 +344,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			if build.version then
 				local authorWidth = build.author and DrawStringWidth(14, self.font, s_format('%s', build.author)) or 0
 				self:DrawString(x + authorWidth + 20, currentHeight, "LEFT", 14, self.font, s_format('%s', build.version))
-				SetDrawColor(0.5, 0.5, 0.5)
+				design.SetzeGrau(0.5)
 				if authorWidth then
 					self:DrawImage(nil, x + authorWidth + 10, currentHeight - 7, 1, 28)
 					self:DrawImage(nil, x + authorWidth + DrawStringWidth(14, self.font, build.version) + 30, currentHeight - 7, 1, 28)
@@ -379,14 +379,14 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			local ehpWidth = DrawStringWidth(14, self.font, ehpText)
 			if (dpsWidth + lifeWidth + ehpWidth < self.width() - 30) then
 				self:DrawString(x, currentHeight, "LEFT", 14, self.font, dpsText)
-				SetDrawColor(0.5, 0.5, 0.5)
+				design.SetzeGrau(0.5)
 				self:DrawImage(nil, x + dpsWidth + 10, currentHeight - 7, 1, 28)
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 				self:DrawString(x + dpsWidth + 20, currentHeight, "LEFT", 14, self.font, lifeText)
-				SetDrawColor(0.5, 0.5, 0.5)
+				design.SetzeGrau(0.5)
 				self:DrawImage(nil, x + dpsWidth + lifeWidth + 30, currentHeight - 7, 1, 28)
 				self:DrawImage(nil, x + dpsWidth + lifeWidth + ehpWidth + 50, currentHeight - 7, 1, 28)
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 				self:DrawString(x + dpsWidth + lifeWidth + 40, currentHeight, "LEFT", 14, self.font, ehpText)
 				currentHeight = currentHeight + 16
 				-- decorator line
@@ -397,7 +397,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			if build.metadata then
 				currentHeight = currentHeight + 4
 				for _, metadata in pairs(build.metadata) do
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 					self:DrawString(x, currentHeight, "LEFT", 14, self.font, metadata.key .. ": " .. metadata.value)
 					currentHeight = currentHeight + 16
 					currentHeight = addSeparator(currentHeight, portraitHeight)
@@ -426,7 +426,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			end
 
 			-- bottom border
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			currentHeight = currentHeight + 24
 			self:DrawImage(nil, x - 9, currentHeight, self.width() - 1, 3)
 			currentHeight = currentHeight + 16

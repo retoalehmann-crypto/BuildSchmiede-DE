@@ -1115,7 +1115,7 @@ holding Shift will put it in the second.]]))
 	box.RealDraw = box.Draw
 	function box:Draw(...)
 		local x, y = self:GetPos()
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawImage(foulbornIcon, x - 24, y - 1, 20, 20)
 		return box:RealDraw(...)
 	end
@@ -1198,7 +1198,7 @@ holding Shift will put it in the second.]]))
 		box.RealDraw = box.Draw
 		function box:Draw(...)
 			local x, y = self:GetPos()
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(foulbornIcon, x - 24, y, 20, 20)
 			return box:RealDraw(...)
 		end
@@ -1620,9 +1620,9 @@ function ItemsTabClass:Draw(viewPort, inputEvents)
 			if line.modLine and line.bounds then
 				local b = line.bounds
 				if cursorX >= b.x and cursorX <= b.x + b.width and cursorY >= b.y and cursorY <= b.y + b.height then
-					SetDrawColor(1, 1, 1, 0.15)
+					design.SetzeGrau(1, 0.15)
 					DrawImage(nil, b.x, b.y, b.width, b.height)
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 
 					for id, event in ipairs(inputEvents) do
 						if event.type == "KeyDown" and event.key:match("BUTTON") then

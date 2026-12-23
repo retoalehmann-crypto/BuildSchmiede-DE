@@ -557,7 +557,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 	if bg.width > 0 then
 		local bgSize = bg.width * scale * 1.33 * 2.5
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawImage(bg.handle, viewPort.x, viewPort.y, viewPort.width, viewPort.height, (self.zoomX + viewPort.width/2) / -bgSize, (self.zoomY + viewPort.height/2) / -bgSize, (viewPort.width/2 - self.zoomX) / bgSize, (viewPort.height/2 - self.zoomY) / bgSize)
 	end
 
@@ -588,7 +588,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if group.isAscendancyStart then
 				local isSelectedAscendancy = group.ascendancyName == spec.curAscendClassBaseName or (spec.curSecondaryAscendClass and group.ascendancyName == spec.curSecondaryAscendClass.id)
 				if not isSelectedAscendancy then
-					SetDrawColor(1, 1, 1, 0.50)
+					design.SetzeGrau(1, 0.50)
 				end
 				self:DrawAsset(tree.assets["Classes"..group.ascendancyName], scrX, scrY, scale)
 
@@ -642,7 +642,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				else
 					ConPrintTable(tree.classes)
 				end
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 			end
 		elseif group.oo[3] then
 			self:DrawAsset(tree.assets[isExpansion and "GroupBackgroundLargeHalfAlt" or "PSGroupBackground3"], scrX, scrY, scale, true)
@@ -668,7 +668,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if not spec.subGraphs[subGraphId] then
 				SetDrawColor(0, 1, 0, 0.6)
 				renderGroup(subGraph.group, true)
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 			end
 		end
 	end
@@ -786,7 +786,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				end
 			end
 		end
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 	end
 
 	if self.showHeatMap then
@@ -966,7 +966,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			elseif node.unknown then
 				SetDrawColor(0, 1, 1)
 			else
-				SetDrawColor(0, 0, 0)
+				design.SetzeGrau(0)
 			end
 		else
 			SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build, nodeDefaultColor))
@@ -984,7 +984,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if node.type == "Socket" and hoverDep and hoverDep[node] then
 				SetDrawColor(1, 0, 0);
 				self:DrawAsset(base, scrX, scrY, scale)
-				SetDrawColor(1, 1, 1);
+				design.SetzeGrau(1);
 			else
 				self:DrawAsset(base, scrX, scrY, scale)
 			end
@@ -1029,7 +1029,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				end
 			end
 			self:DrawAsset(tree.assets[overlay], scrX, scrY, scale)
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 		end
 		if self.searchStrResults[nodeId] then
 			-- Node matches the search string, show the highlight circle
@@ -1163,7 +1163,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if overlay then
 					self:DrawAsset(tree.assets[overlay], scrX, scrY, scale)
 				end
-				SetDrawColor(1, 1, 1)
+				design.SetzeGrau(1)
 				-- Draw tooltip for hovered compare-only node
 				if compareNode == hoverCompareNode and (compareNode.type ~= "Mastery" or compareNode.masteryEffects) and not IsKeyDown("CTRL") and not main.popups[1] then
 					SetDrawLayer(nil, 100)

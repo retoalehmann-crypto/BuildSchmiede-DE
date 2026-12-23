@@ -472,22 +472,22 @@ function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, slotMissing, copyB
 		local pressed = hover and IsKeyDown("LEFTBUTTON")
 		-- Outer border
 		if hover then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 		else
-			SetDrawColor(0.5, 0.5, 0.5)
+			design.SetzeGrau(0.5)
 		end
 		DrawImage(nil, x, btnY, w, btnH)
 		-- Inner fill
 		if pressed then
-			SetDrawColor(0.5, 0.5, 0.5)
+			design.SetzeGrau(0.5)
 		elseif hover then
-			SetDrawColor(0.33, 0.33, 0.33)
+			design.SetzeGrau(0.33)
 		else
-			SetDrawColor(0, 0, 0)
+			design.SetzeGrau(0)
 		end
 		DrawImage(nil, x + 1, btnY + 1, w - 2, btnH - 2)
 		-- Label
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(x + w / 2, btnY + 1, "CENTER_X", 14, "VAR", label)
 	end
 
@@ -504,7 +504,7 @@ function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, slotMissing, copyB
 	local b2Hover
 	if slotMissing then
 		-- Show "Missing slot" label instead of Equip button
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(btn2X + equipW / 2, btnY + 1, "CENTER_X", 14, "VAR", L("^xBBBBBBMissing slot"))
 		b2Hover = false
 	else
@@ -573,7 +573,7 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 		and cursorY >= drawY and cursorY < drawY + ITEM_BOX_H
 
 	-- Draw slot label
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	local labelText = "^7" .. slotLabel .. ":"
 	DrawString(labelX, drawY + 2, "LEFT", 16, "VAR", labelText)
 
@@ -586,9 +586,9 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 	local pBorderGray = pHover and 0.5 or 0.33
 	SetDrawColor(pBorderGray, pBorderGray, pBorderGray)
 	DrawImage(nil, pBoxX, drawY, pBoxW, ITEM_BOX_H)
-	SetDrawColor(0.05, 0.05, 0.05)
+	design.SetzeGrau(0.05)
 	DrawImage(nil, pBoxX + 1, drawY + 1, pBoxW - 2, ITEM_BOX_H - 2)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(pBoxX + 4, drawY + 2, "LEFT", 16, "VAR", fitItemName(pColor, pName, pBoxW - 8))
 
 	-- Draw diff indicator (between the two item boxes)
@@ -598,9 +598,9 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 	local cBorderGray = cHover and 0.5 or 0.33
 	SetDrawColor(cBorderGray, cBorderGray, cBorderGray)
 	DrawImage(nil, cBoxX, drawY, cBoxW, ITEM_BOX_H)
-	SetDrawColor(0.05, 0.05, 0.05)
+	design.SetzeGrau(0.05)
 	DrawImage(nil, cBoxX + 1, drawY + 1, cBoxW - 2, ITEM_BOX_H - 2)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(cBoxX + 4, drawY + 2, "LEFT", 16, "VAR", fitItemName(cColor, cName, cBoxW - 8))
 
 	-- Draw buttons

@@ -1659,7 +1659,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 
 	-- Draw dividers between top-bar sections when a comparison is loaded
 	if #self.compareEntries > 0 then
-		SetDrawColor(0.25, 0.25, 0.25)
+		design.SetzeGrau(0.25)
 		DrawImage(nil, viewPort.x + 4, viewPort.y + 32, viewPort.width - 8, 2)
 		DrawImage(nil, viewPort.x + 4, viewPort.y + 88, viewPort.width - 8, 2)
 		DrawImage(nil, viewPort.x + 4, viewPort.y + 122, viewPort.width - 8, 2)
@@ -1715,7 +1715,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 
 	-- Draw calcs skill header background
 	if self.compareViewMode == "CALCS" and self.calcsSkillHeaderHeight > 0 then
-		SetDrawColor(0.05, 0.05, 0.05)
+		design.SetzeGrau(0.05)
 		DrawImage(nil, contentVP.x, contentVP.y, contentVP.width, self.calcsSkillHeaderHeight)
 	end
 
@@ -1774,16 +1774,16 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		-- tree artifacts that bled into those regions via high sublayers
 		local layout = self.treeLayout
 		if layout then
-			SetDrawColor(0.05, 0.05, 0.05)
+			design.SetzeGrau(0.05)
 			DrawImage(nil, contentVP.x, contentVP.y, contentVP.width, layout.headerHeight)
-			SetDrawColor(0.85, 0.85, 0.85)
+			design.SetzeGrau(0.85)
 			DrawImage(nil, contentVP.x, contentVP.y + layout.headerHeight - 2, contentVP.width, 2)
-			SetDrawColor(0.05, 0.05, 0.05)
+			design.SetzeGrau(0.05)
 			DrawImage(nil, contentVP.x, layout.footerY, contentVP.width, layout.footerHeight)
-			SetDrawColor(0.85, 0.85, 0.85)
+			design.SetzeGrau(0.85)
 			DrawImage(nil, contentVP.x, layout.footerY, contentVP.width, 2)
 		end
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(self.controls.leftSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
 			colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 		DrawString(self.controls.rightSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
@@ -1793,7 +1793,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 	if not compareEntry then
 		-- No comparison build loaded - show instructions
 		SetViewport(contentVP.x, contentVP.y, contentVP.width, contentVP.height)
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(0, 40, "CENTER", 20, "VAR",
 			L("^7No comparison build loaded."))
 		DrawString(0, 70, "CENTER", 16, "VAR",
@@ -1826,12 +1826,12 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 			self.controls.compareItemSetSelect2.x = contentVP.x + scrollOffsetX + colWidth + 10 + itemSetLabelW
 			self.controls.compareItemSetSelect2.y = row1Y
 
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawString(self.controls.primaryItemSetLabel.x, buildLabelY, "LEFT", 18, "VAR",
 				colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 			DrawString(self.controls.compareItemSetLabel2.x, buildLabelY, "LEFT", 18, "VAR",
 				colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
-			SetDrawColor(0.5, 0.5, 0.5)
+			design.SetzeGrau(0.5)
 			DrawImage(nil, contentVP.x + 4, contentVP.y + LAYOUT.itemsCheckboxOffset - 2, contentVP.width - 8, 2)
 
 			-- Populate primary build item set list
@@ -1913,15 +1913,15 @@ function CompareTabClass:LayoutTreeView(contentVP, compareEntry)
 		}
 
 		-- Header background + separator
-		SetDrawColor(0.05, 0.05, 0.05)
+		design.SetzeGrau(0.05)
 		DrawImage(nil, contentVP.x, contentVP.y, contentVP.width, headerHeight)
-		SetDrawColor(0.85, 0.85, 0.85)
+		design.SetzeGrau(0.85)
 		DrawImage(nil, contentVP.x, contentVP.y + headerHeight - 2, contentVP.width, 2)
 
 		-- Footer background
-		SetDrawColor(0.05, 0.05, 0.05)
+		design.SetzeGrau(0.05)
 		DrawImage(nil, contentVP.x, footerY, contentVP.width, footerHeight)
-		SetDrawColor(0.85, 0.85, 0.85)
+		design.SetzeGrau(0.85)
 		DrawImage(nil, contentVP.x, footerY, contentVP.width, 2)
 
 		-- Position spec/version in header row 1
@@ -1958,16 +1958,16 @@ function CompareTabClass:LayoutTreeView(contentVP, compareEntry)
 		}
 
 		-- Header background + separator
-		SetDrawColor(0.05, 0.05, 0.05)
+		design.SetzeGrau(0.05)
 		DrawImage(nil, contentVP.x, contentVP.y, contentVP.width, headerHeight)
-		SetDrawColor(0.85, 0.85, 0.85)
+		design.SetzeGrau(0.85)
 		DrawImage(nil, contentVP.x, contentVP.y + headerHeight - 2, contentVP.width, 2)
 
 		-- Footer backgrounds (two halves)
-		SetDrawColor(0.05, 0.05, 0.05)
+		design.SetzeGrau(0.05)
 		DrawImage(nil, contentVP.x, footerY, halfWidth, footerHeight)
 		DrawImage(nil, rightAbsX, footerY, halfWidth, footerHeight)
-		SetDrawColor(0.85, 0.85, 0.85)
+		design.SetzeGrau(0.85)
 		DrawImage(nil, contentVP.x, footerY, halfWidth, 2)
 		DrawImage(nil, rightAbsX, footerY, halfWidth, 2)
 
@@ -3211,13 +3211,13 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	local col4 = col3R + 20
 
 	SetViewport(vp.x, vp.y, vp.width, headerReserve)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(col1, 4, "LEFT", headerHeight, "VAR", L("^7Stat"))
 	DrawString(col2R, 4, "RIGHT_X", headerHeight, "VAR", colorCodes.POSITIVE .. primaryName)
 	DrawString(col3R, 4, "RIGHT_X", headerHeight, "VAR",
 		colorCodes.WARNING .. compareName)
 	DrawString(col4, 4, "LEFT", headerHeight, "VAR", L("^7Difference"))
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, 4, headerHeight + 8, vp.width - 8, 2)
 
 	SetViewport(vp.x, vp.y + headerReserve, vp.width, scrollViewH)
@@ -3236,12 +3236,12 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	drawY = drawY + 16
 
 	-- Separator
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, 4, drawY, vp.width - 8, 2)
 	drawY = drawY + 8
 
 	-- Header
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 20, "VAR", L("^7Compare Power Report"))
 	drawY = drawY + 24
 
@@ -3456,7 +3456,7 @@ function CompareTabClass:DrawTree(vp, inputEvents, compareEntry)
 	local treeHeight = vp.height - headerHeight - footerHeight
 
 	-- Divider (from header bottom to viewport bottom)
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, vp.x + halfWidth, vp.y + headerHeight, 4, vp.height - headerHeight)
 
 	-- Route input events to the panel containing the mouse
@@ -3860,7 +3860,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local function drawSlotEntry(label, pItem, cItem, copySlotName, equipSlotName, labelW, pWarn, cWarn, slotMissing)
 		if self.itemsExpandedMode then
 			-- === EXPANDED MODE ===
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", "^7" .. label .. ":" .. (pWarn or ""))
 			local labelEndW = DrawStringWidth(16, "VAR", "^7" .. label .. ":" .. (pWarn or ""))
 			DrawString(scrollOffsetX + 10 + labelEndW + 8, drawY + 2, "LEFT", 14, "VAR", tradeHelpers.getSlotDiffLabel(pItem, cItem))
@@ -3878,7 +3878,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 			local leftHeight = self:DrawItemExpanded(pItem, scrollOffsetX + 20, drawY, colWidth - 30, cModMap)
 			local rightHeight = self:DrawItemExpanded(cItem, scrollOffsetX + colWidth + 20, drawY, colWidth - 30, pModMap)
 
-			SetDrawColor(0.25, 0.25, 0.25)
+			design.SetzeGrau(0.25)
 			local maxH = m_max(leftHeight, rightHeight)
 			DrawImage(nil, scrollOffsetX + colWidth, itemStartY, 1, maxH)
 
@@ -3968,7 +3968,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	-- === JEWELS SECTION ===
 	if #jewelSlots > 0 then
 		-- Section header
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", L("^7-- Jewels --"))
 		drawY = drawY + 20
 
@@ -4358,7 +4358,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 		local icon = getGroupSlotIcon(skillsTab, idx, group)
 		local textX = x + groupHeaderTextIndent
 		if icon then
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawImage(icon, x, y, groupHeaderIconSize, groupHeaderIconSize)
 		end
 		DrawString(textX, y, "LEFT", 18, "VAR", "^7" .. getGroupLabel(group, idx))
@@ -4407,10 +4407,10 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 	local scrollViewH = vp.height - headerReserve - bottomReserve
 	local scrollOffsetX = -self.skillsScrollX
 
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(vp.x + scrollOffsetX + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(vp.x + scrollOffsetX + colWidth + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, vp.x + 4, vp.y + headerReserve, vp.width - 8, 2)
 
 	SetViewport(vp.x, vp.y + headerReserve, vp.width, scrollViewH)
@@ -4470,7 +4470,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 	-- Draw pass
 	for idx, pair in ipairs(renderPairs) do
 		if idx > 1 then
-			SetDrawColor(0.3, 0.3, 0.3)
+			design.SetzeGrau(0.3)
 			-- Divider spans the viewport width, independent of horizontal scroll
 			DrawImage(nil, 0, drawY, vp.width, 1)
 			drawY = drawY + 2
@@ -4527,7 +4527,7 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	local y = vp.y + 4
 
 	-- Build name headers
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(leftX, y + 2, "LEFT", 18, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(rightX, y + 2, "LEFT", 18, "VAR",
@@ -4644,7 +4644,7 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	end
 
 	-- Separator line
-	SetDrawColor(0.4, 0.4, 0.4)
+	design.SetzeGrau(0.4)
 	DrawImage(nil, vp.x + 2, vp.y + headerHeight - 2, vp.width - 4, 2)
 end
 
@@ -4829,7 +4829,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 			SetDrawColor(sec.colour)
 			DrawImage(nil, x, y, cardWidth, sec.height)
 			-- Draw background
-			SetDrawColor(0.10, 0.10, 0.10)
+			design.SetzeGrau(0.10)
 			DrawImage(nil, x + 2, y + 2, cardWidth - 4, sec.height - 4)
 			SetDrawLayer(nil, 0)
 
@@ -4955,18 +4955,18 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 
 	-- Fixed header area: row 1 = buttons, row 2 = search/dropdowns, then column headers + separator
 	SetViewport(vp.x, vp.y, vp.width, fixedHeaderHeight)
-	SetDrawColor(0.05, 0.05, 0.05)
+	design.SetzeGrau(0.05)
 	DrawImage(nil, 0, 0, vp.width, fixedHeaderHeight)
 	-- Controls are drawn by ControlHost (positioned in LayoutConfigView)
 	local colHeaderY = 54
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	-- Column headers aligned with first column's control offsets
 	local headerBaseX = 10
 	DrawString(headerBaseX + LAYOUT.configCol3 - 8, colHeaderY, "RIGHT_X", columnHeaderHeight, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(headerBaseX + LAYOUT.configCol3, colHeaderY, "LEFT", columnHeaderHeight, "VAR",
 		colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, 4, colHeaderY + columnHeaderHeight + 4, vp.width - 8, 2)
 	if headerOnly then
 		SetViewport()
@@ -4991,9 +4991,9 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 		if boxY + boxH >= 0 and boxY < scrollH then
 			-- Draw section box
 			SetDrawLayer(nil, -10)
-			SetDrawColor(0.66, 0.66, 0.66)
+			design.SetzeGrau(0.66)
 			DrawImage(nil, boxX, boxY, sectionWidth, boxH)
-			SetDrawColor(0.1, 0.1, 0.1)
+			design.SetzeGrau(0.1)
 			DrawImage(nil, boxX + 2, boxY + 2, sectionWidth - 4, boxH - 4)
 			SetDrawLayer(nil, 0)
 
@@ -5003,11 +5003,11 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 				labelText = labelText .. "  (" .. sec.diffCount .. " diff)"
 			end
 			local labelWidth = DrawStringWidth(14, "VAR", labelText)
-			SetDrawColor(0.66, 0.66, 0.66)
+			design.SetzeGrau(0.66)
 			DrawImage(nil, boxX + 6, boxY - 8, labelWidth + 6, 18)
-			SetDrawColor(0, 0, 0)
+			design.SetzeGrau(0)
 			DrawImage(nil, boxX + 7, boxY - 7, labelWidth + 4, 16)
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			DrawString(boxX + 9, boxY - 6, "LEFT", 14, "VAR", labelText)
 
 			-- Draw rows inside section
@@ -5025,7 +5025,7 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 					-- Label (reduce font size for long labels, matching ConfigTab behavior)
 					local labelStr = varData.label or varData.var
 					local labelSize = DrawStringWidth(14, "VAR", labelStr) > 228 and 12 or 14
-					SetDrawColor(1, 1, 1)
+					design.SetzeGrau(1)
 					DrawString(boxX + labelOffset, rowY + 2, "LEFT", labelSize, "VAR",
 						"^7" .. labelStr)
 					-- Controls are drawn by ControlHost (positioned in LayoutConfigView)

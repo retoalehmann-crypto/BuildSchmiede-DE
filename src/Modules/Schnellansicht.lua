@@ -121,11 +121,11 @@ function SchnellansichtClass:Draw(viewPort)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
 	-- Hintergrund und goldene Oberkante wie die Karte im Startfenster
-	SetDrawColor(0.08, 0.08, 0.08)
+	design.SetzeGrau(0.08)
 	DrawImage(nil, x, y, width, height)
 	SetDrawColor(0.78, 0.64, 0.36)
 	DrawImage(nil, x, y, width, 3)
-	SetDrawColor(1, 1, 1)
+	design.SetzeGrau(1)
 	DrawString(x + 8, y + 8, "LEFT", 14, "VAR", L("^7Stats at a glance"))
 
 	local innen = width - 16
@@ -137,21 +137,21 @@ function SchnellansichtClass:Draw(viewPort)
 	end
 	local yy = y + sa.TITEL_HOEHE
 	for _, r in ipairs(balken) do
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(x + 8, yy, "LEFT", 12, "VAR", hex(r.farbe) .. r.label)
 		DrawString(x + width - 8, yy, "RIGHT_X", 12, "VAR", "^7" .. hub.zahl(r.wert))
-		SetDrawColor(0.2, 0.2, 0.2)
+		design.SetzeGrau(0.2)
 		DrawImage(nil, x + 8, yy + 15, innen, 7)
 		local anteil = groesster > 0 and (r.wert / groesster) or 0
 		SetDrawColor(r.farbe[1], r.farbe[2], r.farbe[3])
 		DrawImage(nil, x + 8, yy + 15, m_max(2, innen * anteil), 7)
 		yy = yy + hoeheBalken
 	end
-	SetDrawColor(0.5, 0.5, 0.5)
+	design.SetzeGrau(0.5)
 	DrawImage(nil, x + 8, yy + 4, innen, 1)
 	yy = yy + sa.TRENNER + 2
 	for _, z in ipairs(self:Zeilen()) do
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawString(x + 8, yy, "LEFT", 12, "VAR", "^7" .. z.label)
 		DrawString(x + width - 8, yy, "RIGHT_X", 12, "VAR", z.text)
 		yy = yy + sa.ZEILEN_HOEHE

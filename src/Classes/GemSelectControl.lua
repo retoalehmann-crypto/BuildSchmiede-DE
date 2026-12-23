@@ -529,16 +529,16 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 	scrollBar:SetContentDimension((height - 4) * #self.list, dropHeight)
 	if self.dropped then
 		SetDrawLayer(nil, 5)
-		SetDrawColor(1, 1, 1)
+		design.SetzeGrau(1)
 		DrawImage(nil, x, y + height, width, dropHeight + 4)
-		SetDrawColor(0, 0, 0)
+		design.SetzeGrau(0)
 		DrawImage(nil, x + 1, y + height + 1, width - 2, dropHeight + 2)
 		SetDrawLayer(nil, 0)
 	end
 	if self.dropped then
 		SetDrawLayer(nil, 5)
 		if self.dpsBuilder then
-			SetDrawColor(0.75, 0.75, 0.75)
+			design.SetzeGrau(0.75)
 			DrawString(x + width - 4, y, "RIGHT_X", height - 2, "VAR", "Sorting " .. self.sortPercentage)
 		end
 		local cursorX, cursorY = GetCursorPos()
@@ -552,10 +552,10 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 		for index = minIndex, maxIndex do
 			local y = (index - 1) * (height - 4) - scrollBar.offset
 			if index == self.hoverSel or index == self.selIndex or (index == 1 and self.selIndex == 0) then
-				SetDrawColor(0.2, 0.2, 0.2)
+				design.SetzeGrau(0.2)
 				DrawImage(nil, 0, y, width - 4, height - 4)
 			end
-			SetDrawColor(1, 1, 1)
+			design.SetzeGrau(1)
 			local gemId = self.list[index]
 			local gemData = self.gems[gemId]
 			if gemData then
@@ -676,7 +676,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 				sx = x + width - 16 - 2
 				SetDrawColor(colorS,colorS,colorS)
 				DrawImage(nil, sx, y+2, 16, height-4)
-				SetDrawColor(0,0,0)
+				design.SetzeGrau(0)
 				DrawImage(nil, sx+1, y+2, 16-2, height-4)
 				SetDrawColor(colorS,colorS,colorS)
 				DrawString(sx + 8, y, "CENTER_X", height - 2, "VAR", "S")
@@ -685,7 +685,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 				sx = x + width - (16*2) - (2*2)
 				SetDrawColor(colorA,colorA,colorA)
 				DrawImage(nil, sx, y+2, 16, height-4)
-				SetDrawColor(0,0,0)
+				design.SetzeGrau(0)
 				DrawImage(nil, sx+1, y+2, 16-2, height-4)
 				SetDrawColor(colorA,colorA,colorA)
 				DrawString(sx + 8, y, "CENTER_X", height - 2, "VAR", "A")
