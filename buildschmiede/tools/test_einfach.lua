@@ -274,6 +274,31 @@ do
 	pruefe("Hinweise: Hoehe je Zeile", ns.hoeheAus(2), ns.TITEL_HOEHE + 40 + 8)
 end
 
+-- 0.3.7: Testhaken BUILDSCHMIEDE_ANSICHT (Rauchtest)
+do
+	local altGet = os.getenv
+	os.getenv = function(name)
+		if name == "BUILDSCHMIEDE_ANSICHT" then
+			return "experte"
+		end
+		return altGet(name)
+	end
+	em.an = true
+	em:Aktiviere(bm)
+	pruefe("Testhaken: Experte erzwungen", em.an, false)
+	os.getenv = function(name)
+		if name == "BUILDSCHMIEDE_ANSICHT" then
+			return "einfach"
+		end
+		return altGet(name)
+	end
+	em:Aktiviere(bm)
+	pruefe("Testhaken: Einfach erzwungen", em.an, true)
+	os.getenv = altGet
+	em:Aktiviere(bm)
+	pruefe("Testhaken: ohne Variable unveraendert", em.an, true)
+end
+
 -- Teil 7: Einstellung merken
 local neu = assert(loadfile("Modules/EinfachModus.lua"))()
 pruefe("Neue Instanz: Standard einfach", neu.an, true)

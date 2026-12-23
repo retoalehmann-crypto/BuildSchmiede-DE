@@ -68,11 +68,14 @@ schreibe_einfach() {
 	mkdir -p "$SETTINGS_DIR"
 	printf '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding>\n\t<EinfacheAnsicht an="%s"/>\n</PathOfBuilding>\n' "$1" > "$SETTINGS_DIR/Settings.xml"
 }
+ANSICHT_1="einfach"
 if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	schreibe_einfach false
+	# erzwingt die Experten-Ansicht (Testhaken in EinfachModus.lua, ab 0.3.7)
+	ANSICHT_1="experte"
 fi
 # Erststart richtet das Wine-Prefix ein (kann etwas dauern)
-timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
+timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 BUILDSCHMIEDE_ANSICHT="$ANSICHT_1" wine "Path of Building.exe" > "$AUSGABE/wine.log" 2>&1 &
 sleep "$WARTEN"
 
 echo "Start-Wartezeit ${WARTEN}s"
@@ -169,7 +172,7 @@ if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	pkill -f "timeout 2400" 2>/dev/null
 	# zurueck zur einfachen Ansicht fuer die weiteren Screens
 	schreibe_einfach true
-	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
+	timeout 2400 env BUILDSCHMIEDE_DEBUG_POPUP="$DEBUG_POPUP" BUILDSCHMIEDE_KEIN_UPDATE=1 BUILDSCHMIEDE_ANSICHT="einfach" wine "Path of Building.exe" > "$AUSGABE/wine2.log" 2>&1 &
 	sleep 45
 	for i in $(seq 1 40); do
 		pgrep -f "Path of Building.exe" > /dev/null || break

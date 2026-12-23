@@ -67,6 +67,15 @@ em.setzeKnopf = setzeKnopf
 
 function em:Aktiviere(bm)
 	self.bm = bm
+	-- BuildSchmiede DE (0.3.7): Testhaken fuer den Rauchtest
+	-- BUILDSCHMIEDE_ANSICHT=experte|einfach erzwingt die Ansicht, unabhaengig
+	-- von Settings.xml (unter Wine liegt die Datei an wechselnden Orten)
+	local ansicht = os.getenv("BUILDSCHMIEDE_ANSICHT")
+	if ansicht == "experte" then
+		self.an = false
+	elseif ansicht == "einfach" then
+		self.an = true
+	end
 	local c = bm.controls
 	if not c.modeTree then
 		return
