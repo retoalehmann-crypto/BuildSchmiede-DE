@@ -162,11 +162,11 @@ sleep 3
 # BuildSchmiede DE 0.3.6: Experten-Ansicht (einspaltige Navigationsleiste links)
 if [ "$EXPERTE" = "1" ] && [ "$DEBUG_POPUP" != "reset" ]; then
 	echo "Experten-Ansicht: Navigationsleiste links"
-	klick "$(KX 100)" "$(KY 106)"; sleep 4      # Eintrag "Fertigkeitenbaum"
+	klick "$(KX 100)" "$(KY 126)"; sleep 4      # Eintrag "Baum" (Mitte)
 	shot 8_experte_baum
-	klick "$(KX 100)" "$(KY 162)"; sleep 4      # Eintrag "Items"
+	klick "$(KX 100)" "$(KY 182)"; sleep 4      # Eintrag "Items" (Mitte)
 	shot 9_experte_items
-	klick "$(KX 100)" "$(KY 350)"; sleep 4      # Eintrag "Konfiguration"
+	klick "$(KX 100)" "$(KY 394)"; sleep 4      # Eintrag "Konfiguration" (Mitte)
 	shot 10_experte_konfiguration
 	pkill -f "Path of Building.exe" 2>/dev/null; sleep 3
 	pkill -f "timeout 2400" 2>/dev/null
